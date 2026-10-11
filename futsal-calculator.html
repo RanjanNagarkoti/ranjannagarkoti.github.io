@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
@@ -13,6 +12,80 @@
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
      crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <title>Futsal Split Calculator — Ranjan Nagarkoti | Shopify Developer Tool</title>
+    <meta name="description"
+        content="Futsal Split Calculator - Split futsal ground charges per player and calculate exactly how much the collector needs to add before paying the ground. Built by Shopify developer Ranjan Nagarkoti.">
+
+    <!-- SEO Enhancements -->
+    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/futsal-calculator.html">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Futsal Split Calculator — Ranjan Nagarkoti | Shopify Developer Tool">
+    <meta property="og:description" content="Futsal Split Calculator - Split futsal ground charges per player and calculate exactly how much the collector needs to add before paying the ground. Built by Shopify developer Ranjan Nagarkoti.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/futsal-calculator.html">
+    <meta property="og:site_name" content="Ranjan Nagarkoti Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Futsal Split Calculator — Ranjan Nagarkoti | Shopify Developer Tool">
+    <meta name="twitter:description" content="Futsal Split Calculator - Split futsal ground charges per player and calculate exactly how much the collector needs to add before paying the ground. Built by Shopify developer Ranjan Nagarkoti.">
+
+    <!-- Schema.org Structured Data for WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Futsal Split Calculator",
+      "description": "Utility for splitting futsal ground charges among players with real-time calculations for cash, online, and direct payments",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web-based",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ranjan Nagarkoti",
+        "url": "https://www.ranjannagarkoti.com.np/"
+      },
+      "datePublished": "2026-10-11",
+      "keywords": "futsal, calculator, split, payment, ground charge, sports utility"
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ranjannagarkoti.com.np/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.ranjannagarkoti.com.np/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Futsal Split Calculator",
+          "item": "https://www.ranjannagarkoti.com.np/futsal-calculator.html"
+        }
+      ]
+    }
+    </script>
+
     <meta charset="UTF-8">
     <title>Futsal Split Calculator — Ranjan Nagarkoti</title>
     <meta name="description"
@@ -450,7 +523,7 @@
                 </div>
                 <div class="stat direct">
                     <span class="label">Sent direct to futsal QR</span>
-                    <span class="value" id="directTotal">₹0</span>
+                    <span class="value" id="directTotal">₹0</span
                 </div>
                 <div class="stat outstanding">
                     <span class="label">Still owed by other players</span>
@@ -546,17 +619,17 @@
                 }
 
                 row.innerHTML = `
-        <input type="text" placeholder="Name" value="${p.name.replace(/"/g, '&quot;')}" data-field="name" />
-        <input type="text" placeholder="Amount" value="${p.amount}" data-field="amount" inputmode="decimal" ${isCollector ? 'disabled' : ''} />
-        <select data-field="method">
-          <option value="cash" ${p.method === 'cash' ? 'selected' : ''}>Cash</option>
-          <option value="online" ${p.method === 'online' ? 'selected' : ''}>Online — to me</option>
-          <option value="direct" ${p.method === 'direct' ? 'selected' : ''}>Online — direct to futsal</option>
-          <option value="collector" ${isCollector ? 'selected' : ''}>Collector — my share</option>
-        </select>
-        <button class="remove-btn" type="button" aria-label="Remove player">×</button>
-        ${tag}
-      `;
+            <input type="text" placeholder="Name" value="${p.name.replace(/"/g, '&quot;')}" data-field="name" />
+            <input type="text" placeholder="Amount" value="${p.amount}" data-field="amount" inputmode="decimal" ${isCollector ? 'disabled' : ''} />
+            <select data-field="method">
+              <option value="cash" ${p.method === 'cash' ? 'selected' : ''}>Cash</option>
+              <option value="online" ${p.method === 'online' ? 'selected' : ''}>Online — to me</option>
+              <option value="direct" ${p.method === 'direct' ? 'selected' : ''}>Online — direct to futsal</option>
+              <option value="collector" ${isCollector ? 'selected' : ''}>Collector — my share</option>
+            </select>
+            <button class="remove-btn" type="button" aria-label="Remove player">×</button>
+            ${tag}
+          `;
 
                 row.querySelectorAll('[data-field]').forEach(inp => {
                     inp.addEventListener('input', () => updatePlayer(p.id, inp.dataset.field, inp.value));
