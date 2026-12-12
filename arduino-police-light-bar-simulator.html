@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-METZ5B5FQX');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
+        crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <title>Arduino Police Light Bar Simulator — Ranjan Nagarkoti</title>
+    <meta name="description"
+        content="Interactive Arduino police light bar simulator with a push button, a realistic breadboard wiring diagram with resistors, adjustable speed and brightness, and a ready-to-upload C++ sketch.">
+
+    <!-- SEO Enhancements -->
+    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/arduino-police-light-bar-simulator.html">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Arduino Police Light Bar Simulator — Ranjan Nagarkoti">
+    <meta property="og:description"
+        content="Simulate an 8-LED Arduino police light bar with a push button, see the breadboard wiring with resistors, and copy the working sketch.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/arduino-police-light-bar-simulator.html">
+    <meta property="og:site_name" content="Ranjan Nagarkoti Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arduino Police Light Bar Simulator — Ranjan Nagarkoti">
+    <meta name="twitter:description"
+        content="Simulate an 8-LED Arduino police light bar with a push button, see the breadboard wiring with resistors, and copy the working sketch.">
+
+    <!-- Schema.org Structured Data for WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Arduino Police Light Bar Simulator",
+      "description": "Interactive simulator for an 8-LED Arduino police light bar with push-button mode cycling, breadboard wiring diagram and a copyable C++ sketch",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web-based",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ranjan Nagarkoti",
+        "url": "https://www.ranjannagarkoti.com.np/"
+      },
+      "datePublished": "2026-12-12",
+      "keywords": "arduino, police light bar, led simulator, breadboard, push button, wig-wag, strobe"
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ranjannagarkoti.com.np/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.ranjannagarkoti.com.np/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Arduino Police Light Bar Simulator",
+          "item": "https://www.ranjannagarkoti.com.np/arduino-police-light-bar-simulator.html"
+        }
+      ]
+    }
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Same design tokens as index.html, tools.html and futsal-calculator.html */
+        :root {
+            --ink: #0f1720;
+            --panel: #161f2b;
+            --panel-line: #26313f;
+            --paper: #eeeae1;
+            --paper-dim: #a9b0ab;
+            --amber: #e8a33d;
+            --amber-light: #f0ae4c;
+            --teal: #5aa89a;
+            --red: #d97066;
+            --blue: #7fb0e0;
+            --radius: 10px;
+            --maxw: 920px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Green self-healing cutting mat: 5 mm fine grid, bolder line every 5 cm, speckled PVC surface */
+        body {
+            margin: 0;
+            background-color: #24634a;
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, .12), transparent 60%),
+                linear-gradient(to right, rgba(255, 255, 255, .32) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .32) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(255, 255, 255, .11) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .11) 1px, transparent 1px),
+                radial-gradient(rgba(0, 0, 0, .12) 1px, transparent 1.2px);
+            background-size: 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px, 4px 4px;
+            color: var(--paper);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            margin: 0 0 .3em;
+            letter-spacing: -0.01em;
+        }
+
+        .mono {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        a {
+            color: var(--amber);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        pre:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 32px 20px 80px;
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            text-decoration: none;
+            margin-bottom: 18px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 32, .9);
+            border: 1px solid var(--panel-line);
+        }
+
+        .back:hover {
+            color: var(--paper);
+        }
+
+        header.top {
+            margin-bottom: 24px;
+            padding: 20px 22px;
+            border-radius: var(--radius);
+            background: rgba(15, 23, 32, .92);
+            border: 1px solid var(--panel-line);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        header.top p {
+            color: var(--paper-dim);
+            max-width: 62ch;
+            margin: 6px 0 0;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--panel-line);
+            border-radius: var(--radius);
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .card .card-sub {
+            color: var(--paper-dim);
+            font-size: .85rem;
+            margin: 0 0 16px;
+            max-width: 70ch;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .grid-2>.card {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 760px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-gap {
+            margin-bottom: 20px;
+        }
+
+        /* ---------- Stage header ---------- */
+        .stage-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px 16px;
+        }
+
+        .mode-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 0;
+        }
+
+        .mode-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .8rem;
+            color: var(--paper-dim);
+        }
+
+        .mode-desc {
+            color: var(--paper-dim);
+            font-size: .9rem;
+            margin: 4px 0 16px;
+            min-height: 2.8em;
+        }
+
+        /* ---------- Light bar ---------- */
+        .lightbar {
+            position: relative;
+            background: linear-gradient(#1c2531, #0a0f16);
+            border: 1px solid var(--panel-line);
+            border-radius: 16px;
+            padding: 18px 14px 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 30px rgba(0, 0, 0, .35);
+        }
+
+        /* mounting feet */
+        .lightbar::before,
+        .lightbar::after {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            width: 54px;
+            height: 9px;
+            background: #262f3b;
+            border: 1px solid var(--panel-line);
+            border-top: 0;
+            border-radius: 0 0 6px 6px;
+        }
+
+        .lightbar::before {
+            left: 12%;
+        }
+
+        .lightbar::after {
+            right: 12%;
+        }
+
+        .pods {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+        }
+
+        .pod {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        /* --on (0..1) and --rgb are set per lens from JS */
+        .lens {
+            --on: 0;
+            --rgb: 239, 68, 68;
+            position: relative;
+            width: 100%;
+            height: 96px;
+            border-radius: 14px 14px 8px 8px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .1);
+            background: rgba(var(--rgb), calc(.14 + var(--on) * .66));
+            box-shadow: 0 0 calc(var(--on) * 34px) calc(var(--on) * 5px) rgba(var(--rgb), calc(var(--on) * .6));
+            transition: background-color 60ms linear, box-shadow 60ms linear;
+        }
+
+        .lens.blue {
+            --rgb: 59, 130, 246;
+        }
+
+        /* glossy lens cover */
+        .lens::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(158deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 38%),
+                linear-gradient(0deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0) 45%);
+        }
+
+        /* 3x3 LED chips behind the lens */
+        .chips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            width: 58%;
+        }
+
+        .chips i {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, calc(.1 + var(--on) * .88));
+            box-shadow: 0 0 calc(var(--on) * 9px) rgba(var(--rgb), var(--on));
+            transition: background-color 60ms linear, box-shadow 60ms linear;
+        }
+
+        .pin {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            color: var(--paper-dim);
+            white-space: nowrap;
+        }
+
+        .bank-labels {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--panel-line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            color: var(--paper-dim);
+        }
+
+        @media (max-width: 560px) {
+            .pods {
+                grid-template-columns: repeat(4, 1fr);
+                row-gap: 12px;
+            }
+
+            .lens {
+                height: 72px;
+            }
+
+            .bank-labels {
+                flex-direction: column;
+                gap: 2px;
+            }
+        }
+
+        /* ---------- Mode selector ---------- */
+        .modes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+        }
+
+        .mode-btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--panel-line);
+            background: transparent;
+            color: var(--paper);
+            transition: .2s ease;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .mode-btn[aria-pressed="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #1a1206;
+        }
+
+        .mode-btn[aria-pressed="true"]:hover {
+            background: var(--amber-light);
+        }
+
+        /* ---------- Breadboard card ---------- */
+        .bb-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 16px;
+        }
+
+        .button-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .push {
+            width: 112px;
+            height: 112px;
+            border-radius: 22px;
+            padding: 0;
+            cursor: pointer;
+            background: #1b2431;
+            border: 2px solid var(--panel-line);
+            box-shadow: 0 6px 0 #0a0f16, 0 12px 20px rgba(0, 0, 0, .35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 75ms ease, box-shadow 75ms ease;
+        }
+
+        .push:active,
+        .push.is-pressed {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #0a0f16, 0 4px 10px rgba(0, 0, 0, .35);
+        }
+
+        .push span {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(#f0ae4c, #c98420);
+            border: 2px solid rgba(255, 233, 190, .7);
+            color: #1a1206;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+        }
+
+        .push-hint {
+            font-size: .8rem;
+            color: var(--paper-dim);
+            max-width: 22ch;
+        }
+
+        .readouts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 16px;
+            margin-top: 0;
+            flex: 1;
+            min-width: 260px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: var(--ink);
+            border: 1px dashed var(--panel-line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--paper-dim);
+        }
+
+        .readouts strong {
+            color: var(--paper);
+            font-weight: 500;
+        }
+
+        .readouts [data-hi="1"] {
+            color: var(--teal);
+        }
+
+        #pinStatus[data-state="ignored"] {
+            color: var(--red);
+        }
+
+        #pinStatus[data-state="accepted"] {
+            color: var(--teal);
+        }
+
+        .bb-scroll {
+            overflow-x: auto;
+            border-radius: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .bb-scroll svg {
+            width: 100%;
+            min-width: 760px;
+            height: auto;
+            display: block;
+        }
+
+        .pinstates {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pinstates .lbl {
+            margin-right: 4px;
+        }
+
+        .pinchip {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--panel-line);
+            color: var(--paper-dim);
+            transition: background-color 60ms linear, border-color 60ms linear;
+        }
+
+        .pinchip.red[data-hi="1"] {
+            border-color: var(--red);
+            background: rgba(217, 112, 102, .22);
+            color: #fff;
+        }
+
+        .pinchip.blue[data-hi="1"] {
+            border-color: var(--blue);
+            background: rgba(127, 176, 224, .22);
+            color: #fff;
+        }
+
+        /* SVG styling driven by CSS variables */
+        .bb-text {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            fill: #4f4938;
+        }
+
+        .bb-text-light {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            fill: #eeeae1;
+        }
+
+        .bb-holes rect {
+            fill: #6e6857;
+        }
+
+        .bb-led {
+            --on: 0;
+        }
+
+        .bb-led .bb-glow {
+            opacity: var(--on);
+            transition: opacity 60ms linear;
+        }
+
+        .bb-led .bb-dome {
+            fill: rgba(var(--rgb), calc(.3 + var(--on) * .7));
+            transition: fill 60ms linear;
+        }
+
+        #bbButton {
+            cursor: pointer;
+        }
+
+        #bbCap {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 75ms ease;
+        }
+
+        .bb-pressed #bbCap {
+            transform: translateY(2px) scale(.9);
+        }
+
+        .pinchip.amber[data-hi="1"] {
+            border-color: var(--amber);
+            background: rgba(232, 163, 61, .22);
+            color: #fff;
+        }
+
+        /* piezo on the breadboard: waves appear and the disc shakes while the siren sounds */
+        .bb-piezo .waves {
+            opacity: 0;
+        }
+
+        .bb-piezo[data-sound="1"] .waves {
+            opacity: 1;
+            animation: waves .5s ease-in-out infinite alternate;
+        }
+
+        .bb-piezo[data-sound="1"] .disc {
+            animation: buzz .08s linear infinite;
+        }
+
+        @keyframes waves {
+            from {
+                opacity: .25;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes buzz {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(.7px, 0);
+            }
+
+            100% {
+                transform: translate(-.7px, 0);
+            }
+        }
+
+        /* ---------- Controls ---------- */
+        .control {
+            margin-top: 18px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+            font-size: .9rem;
+        }
+
+        .control-row label {
+            color: var(--paper);
+        }
+
+        .control-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--amber);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--amber);
+            cursor: pointer;
+        }
+
+        .range-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: .75rem;
+            color: var(--paper-dim);
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .link-btn {
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            font-size: .82rem;
+            color: var(--paper-dim);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            color: var(--amber);
+        }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--panel-line);
+        }
+
+        .switch-row p {
+            margin: 0;
+            font-size: .9rem;
+        }
+
+        .switch-row .hint {
+            font-size: .78rem;
+            color: var(--paper-dim);
+        }
+
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 999px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--paper-dim);
+            transition: transform .15s ease, background .15s ease;
+        }
+
+        .switch[aria-checked="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .switch[aria-checked="true"]::after {
+            transform: translateX(20px);
+            background: #1a1206;
+        }
+
+        /* ---------- Mode reference ---------- */
+        .ref-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ref-list li {
+            padding: 12px 14px;
+            border: 1px solid var(--panel-line);
+            border-radius: 8px;
+            background: var(--ink);
+        }
+
+        .ref-list li[aria-current="true"] {
+            border-color: var(--amber);
+            background: rgba(232, 163, 61, .08);
+        }
+
+        .ref-list strong {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            font-size: .95rem;
+        }
+
+        .ref-list span {
+            color: var(--paper-dim);
+            font-size: .84rem;
+        }
+
+        /* ---------- Wiring table + code ---------- */
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table.wiring {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .88rem;
+            min-width: 520px;
+        }
+
+        table.wiring th,
+        table.wiring td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--panel-line);
+        }
+
+        table.wiring th {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .8rem;
+            color: var(--paper-dim);
+            font-weight: 600;
+        }
+
+        table.wiring td:first-child {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        table.wiring code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .82rem;
+            color: var(--amber);
+        }
+
+        .note {
+            font-size: .8rem;
+            color: var(--paper-dim);
+            margin-top: 12px;
+        }
+
+        .note strong {
+            color: var(--paper);
+        }
+
+        pre {
+            margin: 0;
+            padding: 16px;
+            overflow: auto;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+            border-radius: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            line-height: 1.55;
+            color: var(--paper);
+            tab-size: 2;
+        }
+
+        #arduinoCodeBlock {
+            max-height: 420px;
+        }
+
+        .code-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 22px 0 8px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .code-head h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: var(--radius);
+            font-family: 'Space Grotesk';
+            font-weight: 600;
+            font-size: .92rem;
+            background: var(--amber);
+            color: #1a1206;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .cta:hover {
+            background: var(--amber-light);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--amber);
+            color: #1a1206;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-size: .88rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .15s ease;
+            z-index: 10;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        footer {
+            width: fit-content;
+            max-width: calc(100% - 40px);
+            margin: 0 auto 32px;
+            padding: 10px 18px;
+            text-align: center;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 32, .92);
+            border: 1px solid var(--panel-line);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <a class="back" href="tools.html">← Back to tools</a>
+        <header class="top">
+            <h1>Arduino Police Light Bar Simulator</h1>
+            <p>Try five light patterns on an 8-LED bar, see exactly how the push button, resistors and LEDs are wired
+                on a breadboard, turn on the siren, then copy the sketch to run the same thing on a real Uno or Nano.
+            </p>
+        </header>
+
+        <!-- Light bar -->
+        <div class="card" aria-labelledby="stageTitle">
+            <h2 id="stageTitle" class="sr-only">Light bar</h2>
+            <div class="stage-head">
+                <p class="mode-name" id="activeModeName">Wig-wag alternating</p>
+                <span class="mode-meta"><span id="modeCounterPill">Mode 1 of 5</span> · <span id="sirenMeta">Siren:
+                        off</span></span>
+            </div>
+            <p class="mode-desc" id="activeModeDesc"></p>
+
+            <div class="lightbar">
+                <div class="pods" id="lightbarPods"></div>
+                <div class="bank-labels">
+                    <span>Red: D3, D4, D5, D6</span>
+                    <span id="tickCounterText">Step 1 of 4</span>
+                    <span>Blue: D7, D8, D9, D10</span>
+                </div>
+            </div>
+
+            <div class="modes" id="modeButtonsGrid" role="group" aria-label="Choose a light mode"></div>
+        </div>
+
+        <!-- Breadboard + push button -->
+        <div class="card">
+            <h2>Breadboard and push button</h2>
+            <p class="card-sub">Press the button on pin D2 (internal pull-up, 50 ms debounce) to change mode. The
+                breadboard shows all eight LEDs: four red on D3 to D6 and four blue on D7 to D10. Each has its own
+                220 Ω resistor, and every LED cathode returns to the GND rail. The piezo buzzer on D11 plays the siren.
+            </p>
+
+            <div class="bb-top">
+                <div class="button-col">
+                    <button id="pushButton" class="push" type="button"
+                        aria-label="Press to switch to the next mode"><span>MODE</span></button>
+                    <span class="push-hint">Click, tap or press Space to change mode</span>
+                </div>
+                <div class="readouts" aria-live="off">
+                    <div>Presses: <strong id="buttonPressCount">0</strong></div>
+                    <div>Pin 2 (button): <strong id="pinStatus" data-state="ready">ready</strong></div>
+                    <div class="pinstates" id="pinStates" style="grid-column:1/-1"></div>
+                </div>
+            </div>
+
+            <div class="bb-scroll">
+                <svg id="breadboardSvg" viewBox="0 0 876 420" role="img"
+                    aria-label="Breadboard diagram: pin D2 to a push button to ground; pins D3 to D6 each through a 220 ohm resistor to a red LED and pins D7 to D10 each through a 220 ohm resistor to a blue LED, all LED cathodes to ground, and a piezo buzzer on pin D11 to ground">
+                    <defs>
+                        <radialGradient id="glowRed">
+                            <stop offset="0" stop-color="#ff5a4d" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#ff5a4d" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowBlue">
+                            <stop offset="0" stop-color="#4a8cff" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#4a8cff" stop-opacity="0" />
+                        </radialGradient>
+                        <linearGradient id="boardShade" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#efeadb" />
+                            <stop offset="1" stop-color="#ddd6c1" />
+                        </linearGradient>
+                    </defs>
+
+                    <g transform="translate(0 20)">
+                        <!-- Arduino digital header -->
+                        <rect x="336" y="14" width="168" height="34" rx="4" fill="#0e5f66" stroke="#0a4448" />
+                        <text class="bb-text-light" x="342" y="27" style="font-size:9px">ARDUINO UNO</text>
+                        <g id="headerPins" fill="#d4af37"></g>
+                        <g id="headerLabels" class="bb-text-light" style="font-size:9px"></g>
+
+                        <!-- Breadboard body -->
+                        <rect x="10" y="72" width="856" height="320" rx="10" fill="url(#boardShade)" stroke="#b8b19b" />
+                        <rect x="10" y="226" width="856" height="24" fill="#cfc8b4" />
+                        <line x1="10" y1="226" x2="866" y2="226" stroke="#b8b19b" />
+                        <line x1="10" y1="250" x2="866" y2="250" stroke="#b8b19b" />
+                        <!-- power rails -->
+                        <line x1="24" y1="90" x2="850" y2="90" stroke="#d9534f" stroke-width="2" />
+                        <line x1="24" y1="122" x2="850" y2="122" stroke="#3b82c4" stroke-width="2" />
+                        <text class="bb-text" x="14" y="103" style="font-size:9px">+</text>
+                        <text class="bb-text" x="14" y="116" style="font-size:9px">−</text>
+                        <!-- bottom rail, tied to the top GND rail by a jumper on the right -->
+                        <line x1="24" y1="346" x2="850" y2="346" stroke="#3b82c4" stroke-width="2" />
+                        <line x1="24" y1="380" x2="850" y2="380" stroke="#d9534f" stroke-width="2" />
+                        <text class="bb-text" x="14" y="361" style="font-size:9px">−</text>
+                        <text class="bb-text" x="14" y="374" style="font-size:9px">+</text>
+                        <g class="bb-holes" id="bbHoles"></g>
+
+                        <!-- Tactile push button (4 legs, straddles the centre gap) -->
+                        <g id="bbButton">
+                            <g stroke="#b9b9c1" stroke-width="3" stroke-linecap="round">
+                                <line x1="94" y1="216" x2="94" y2="226" />
+                                <line x1="136" y1="216" x2="136" y2="226" />
+                                <line x1="94" y1="252" x2="94" y2="262" />
+                                <line x1="136" y1="252" x2="136" y2="262" />
+                            </g>
+                            <rect x="86" y="222" width="58" height="34" rx="6" fill="#26262c" stroke="#101014" />
+                            <rect x="90" y="226" width="50" height="3" rx="1.5" fill="#fff" opacity=".08" />
+                            <circle id="bbCap" cx="115" cy="239" r="11.5" fill="#e8a33d" stroke="#b27419"
+                                stroke-width="1.5" />
+                            <circle cx="115" cy="239" r="5" fill="#f4c46f" opacity=".6" />
+                            <rect x="86" y="222" width="58" height="34" fill="transparent" />
+                        </g>
+
+                        <!-- Piezo buzzer on D11 (lower half, between the red and blue banks) -->
+                        <g id="bbPiezo" class="bb-piezo" data-sound="0">
+                            <g class="disc">
+                                <circle cx="514" cy="311" r="17" fill="#1d1d22" stroke="#0a0a0c" stroke-width="1.5" />
+                                <circle cx="514" cy="311" r="11" fill="none" stroke="#3a3a44" />
+                                <circle cx="514" cy="311" r="3" fill="#060607" />
+                            </g>
+                            <g class="waves" fill="none" stroke="#5aa89a" stroke-width="2" stroke-linecap="round">
+                                <path d="M536 304 Q541 311 536 318" />
+                                <path d="M542 299 Q551 311 542 323" />
+                                <path d="M548 294 Q561 311 548 328" />
+                            </g>
+                            <text class="bb-text" x="492" y="314" text-anchor="end">Piezo: D11 → GND</text>
+                        </g>
+
+                        <!-- 8 x (resistor + LED), generated from JS -->
+                        <g id="bbChains"></g>
+                        <!-- jumper wires drawn on top, generated from JS -->
+                        <g id="bbWires"></g>
+
+                        <!-- Labels -->
+                        <text class="bb-text" x="100" y="314">Button: D2 → GND</text>
+                        <text class="bb-text" x="640" y="316" style="font-size:9.5px">Long LED leg (+) faces the
+                            resistor.</text>
+                        <text class="bb-text" x="640" y="330" style="font-size:9.5px">Every cathode (−) goes to the GND
+                            rail.</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Controls + modes -->
+        <div class="grid-2 section-gap">
+            <div class="card">
+                <div class="card-head">
+                    <h2>Signal and LED controls</h2>
+                    <button id="resetControlsBtn" class="link-btn" type="button">Reset to defaults</button>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="speedSlider">Flash speed</label>
+                        <span class="control-value" id="speedValueLabel"></span>
+                    </div>
+                    <input id="speedSlider" type="range" min="0.4" max="2.5" step="0.1" value="1.0" />
+                    <div class="range-ends"><span>Slow</span><span>Fast</span></div>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="brightnessSlider">LED brightness</label>
+                        <span class="control-value" id="brightnessValueLabel"></span>
+                    </div>
+                    <input id="brightnessSlider" type="range" min="15" max="100" step="5" value="100" />
+                    <div class="range-ends"><span>Dim</span><span>Full</span></div>
+                </div>
+
+                <div class="switch-row">
+                    <div>
+                        <p id="sirenLabel">Siren sound</p>
+                        <p class="hint" id="sirenHint">Off. Turn on to hear what the piezo on D11 would play.</p>
+                    </div>
+                    <button id="sirenToggleBtn" class="switch" type="button" role="switch" aria-checked="false"
+                        aria-labelledby="sirenLabel"></button>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="volumeSlider">Siren volume</label>
+                        <span class="control-value" id="volumeValueLabel"></span>
+                    </div>
+                    <input id="volumeSlider" type="range" min="0" max="100" step="5" value="40" />
+                    <div class="range-ends"><span>Quiet</span><span>Loud</span></div>
+                </div>
+
+                <div class="switch-row">
+                    <div>
+                        <p id="debounceLabel">Button debounce</p>
+                        <p class="hint">Ignores contact bounce for 50 ms after a press</p>
+                    </div>
+                    <button id="debounceToggleBtn" class="switch" type="button" role="switch" aria-checked="true"
+                        aria-labelledby="debounceLabel"></button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Light modes</h2>
+                <p class="card-sub">The button cycles through these in order, then starts over.</p>
+                <ul class="ref-list" id="modeReferenceList"></ul>
+            </div>
+        </div>
+
+        <!-- Code + wiring -->
+        <div class="card">
+            <h2>Wiring and sketch</h2>
+            <p class="card-sub">You need an Arduino Uno or Nano, 4 red LEDs, 4 blue LEDs, 8 resistors of 220 Ω (one per
+                LED), 1 push button, 1 piezo buzzer and jumper wires.</p>
+
+            <div class="table-scroll">
+                <table class="wiring">
+                    <thead>
+                        <tr>
+                            <th>Part</th>
+                            <th>Arduino pin</th>
+                            <th>In series</th>
+                            <th>Other side</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Push button</td>
+                            <td><code>D2</code> (INPUT_PULLUP)</td>
+                            <td>none</td>
+                            <td>GND</td>
+                        </tr>
+                        <tr>
+                            <td>Red LEDs 1 to 4</td>
+                            <td><code>D3, D4, D5, D6</code></td>
+                            <td>220 Ω to LED anode (+)</td>
+                            <td>cathode (−) to GND</td>
+                        </tr>
+                        <tr>
+                            <td>Blue LEDs 1 to 4</td>
+                            <td><code>D7, D8, D9, D10</code></td>
+                            <td>220 Ω to LED anode (+)</td>
+                            <td>cathode (−) to GND</td>
+                        </tr>
+                        <tr>
+                            <td>Piezo buzzer</td>
+                            <td><code>D11</code> (tone)</td>
+                            <td>none (a passive piezo can be driven directly)</td>
+                            <td>GND</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note"><strong>Why 220 Ω:</strong> from a 5 V pin, a red LED (about 2 V) draws roughly 14 mA and
+                a blue LED (about 3.2 V) roughly 8 mA, both under the Uno's 20 mA per-pin limit. Never connect an LED
+                without its resistor.</p>
+
+            <div class="code-head">
+                <h3>police_lightbar.ino</h3>
+                <button id="copyCodeBtn" class="cta" type="button">Copy sketch</button>
+            </div>
+            <pre id="arduinoCodeBlock" tabindex="0"></pre>
+        </div>
+    </div>
+
+    <div id="statusBanner" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html"
+            style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        (function () {
+            'use strict';
+
+            // Each pattern step lists the intensity (0..1) of the 8 LEDs: 0-3 red, 4-7 blue.
+            const MODES = [
+                {
+                    name: 'Wig-wag alternating', shortName: 'Wig-wag',
+                    description: 'The red bank and the blue bank take turns, like classic pursuit lights.',
+                    steps: [
+                        [1, 1, 1, 1, 0, 0, 0, 0], [1, 1, 1, 1, 0, 0, 0, 0],
+                        [0, 0, 0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 1, 1, 1, 1]
+                    ]
+                },
+                {
+                    name: 'Double strobe', shortName: 'Strobe',
+                    description: 'Two quick flashes on red, then two quick flashes on blue.',
+                    steps: [
+                        [1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0],
+                        [1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0],
+                        [0, 0, 0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0],
+                        [0, 0, 0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0]
+                    ]
+                },
+                {
+                    name: 'Sweep and chase', shortName: 'Sweep',
+                    description: 'A light travels from the first red LED to the last blue LED and back.',
+                    steps: [
+                        [1, .25, 0, 0, 0, 0, 0, 0], [.25, 1, .25, 0, 0, 0, 0, 0], [0, .25, 1, .25, 0, 0, 0, 0], [0, 0, .25, 1, .25, 0, 0, 0],
+                        [0, 0, 0, .25, 1, .25, 0, 0], [0, 0, 0, 0, .25, 1, .25, 0], [0, 0, 0, 0, 0, .25, 1, .25], [0, 0, 0, 0, 0, 0, .25, 1],
+                        [0, 0, 0, 0, 0, .25, 1, .25], [0, 0, 0, 0, .25, 1, .25, 0], [0, 0, 0, .25, 1, .25, 0, 0], [0, 0, .25, 1, .25, 0, 0, 0],
+                        [0, .25, 1, .25, 0, 0, 0, 0], [.25, 1, .25, 0, 0, 0, 0, 0]
+                    ]
+                },
+                {
+                    name: 'Steady cruise', shortName: 'Cruise',
+                    description: 'All LEDs stay on at a low level, for patrol lighting that does not distract.',
+                    steps: [[.45, .45, .45, .45, .45, .45, .45, .45]]
+                },
+                {
+                    name: 'Off', shortName: 'Off',
+                    description: 'All LEDs are off. The button still works, so you can press it to start again.',
+                    steps: [[0, 0, 0, 0, 0, 0, 0, 0]]
+                }
+            ];
+
+            const POD_PINS = ['D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10'];
+            const BASE_STEP_MS = 120;
+            const DEBOUNCE_MS = 50;
+
+            const state = {
+                modeIndex: 0, stepIndex: 0, elapsedMs: 0, lastFrame: performance.now(),
+                speed: 1.0, brightness: 100, debounce: true,
+                presses: 0, lastAcceptedAt: -Infinity
+            };
+
+            const $ = (id) => document.getElementById(id);
+            const els = {
+                pods: $('lightbarPods'), name: $('activeModeName'), desc: $('activeModeDesc'),
+                counter: $('modeCounterPill'), tick: $('tickCounterText'),
+                modeButtons: $('modeButtonsGrid'), refList: $('modeReferenceList'),
+                push: $('pushButton'), pressCount: $('buttonPressCount'), pinStatus: $('pinStatus'),
+                pinStates: $('pinStates'),
+                svg: $('breadboardSvg'), bbButton: $('bbButton'), bbPiezo: $('bbPiezo'),
+                sirenToggle: $('sirenToggleBtn'), sirenHint: $('sirenHint'), sirenMeta: $('sirenMeta'),
+                volume: $('volumeSlider'), volumeLabel: $('volumeValueLabel'),
+                speed: $('speedSlider'), speedLabel: $('speedValueLabel'),
+                bright: $('brightnessSlider'), brightLabel: $('brightnessValueLabel'),
+                debounce: $('debounceToggleBtn'), reset: $('resetControlsBtn'),
+                code: $('arduinoCodeBlock'), copy: $('copyCodeBtn'), toast: $('statusBanner')
+            };
+
+            let pods = [];
+            let bbLeds = [];
+            let chips = [];
+            let sirenChip = null;
+            let toastTimer = null;
+            let pinTimer = null;
+            let pressTimer = null;
+
+            // Everything on the breadboard sits on one 14px hole grid, so parts line up with the holes.
+            // Chain n (0..7) is: header pin D(n+3) -> jumper -> 220 ohm resistor -> LED -> jumper -> GND rail.
+            function buildBreadboard() {
+                const GX = (i) => 24 + 14 * i;
+                const xs = [];
+                for (let i = 0; i < 60; i++) xs.push(GX(i));
+                const rows = [100, 112];
+                for (let j = 0; j < 6; j++) rows.push(146 + 14 * j);
+                for (let k = 0; k < 6; k++) rows.push(262 + 14 * k);
+                rows.push(358, 370); // bottom rail
+                let holes = '';
+                rows.forEach((y) => xs.forEach((x) => {
+                    holes += `<rect x="${x - 2}" y="${y - 2}" width="4" height="4" rx="1"/>`;
+                }));
+                $('bbHoles').innerHTML = holes;
+
+                // Header pins, left to right, with one jumper colour each so every wire can be traced
+                const header = [
+                    { n: 'GND', color: '#3a3a42' }, { n: 'D2', color: '#3da35d' },
+                    { n: 'D3', color: '#e0573f' }, { n: 'D4', color: '#e8913a' },
+                    { n: 'D5', color: '#e3c53d' }, { n: 'D6', color: '#c9576f' },
+                    { n: 'D7', color: '#4a8cff' }, { n: 'D8', color: '#36b6c9' },
+                    { n: 'D9', color: '#8a6bd6' }, { n: 'D10', color: '#aeb4ba' },
+                    { n: 'D11', color: '#b5651d' }
+                ];
+                const hx = (k) => 350 + 14 * k;
+                let pinsSvg = '';
+                let labelsSvg = '';
+                header.forEach((h, k) => {
+                    pinsSvg += `<rect x="${hx(k) - 3}" y="34" width="6" height="10" rx="1"/>`;
+                    labelsSvg += `<text transform="translate(${hx(k) + 3} 10) rotate(-90)">${h.n}</text>`;
+                });
+                $('headerPins').innerHTML = pinsSvg;
+                $('headerLabels').innerHTML = labelsSvg;
+
+                const wire = (d, color) =>
+                    `<path d="${d}" stroke="#000" stroke-opacity=".4" stroke-width="6.5"/>` +
+                    `<path d="${d}" stroke="${color}" stroke-width="4"/>`;
+                const drop = (k, x2, y2) => `M${hx(k)} 39 C${hx(k)} 70 ${x2} 70 ${x2} ${y2}`;
+
+                let wires = '';
+                const dots = [[94, 160], [66, 112], [38, 112], [94, 290], [500, 276], [528, 332], [528, 358], [850, 358], [850, 112]];
+                // D11 -> piezo (+). Drawn first so the other jumpers cross over it.
+                wires += wire(drop(10, 500, 276), header[10].color);
+                wires += wire(drop(0, 66, 112), header[0].color);              // Arduino GND -> GND rail
+                wires += wire(drop(1, 94, 160), header[1].color);              // D2 -> button
+                wires += wire('M94 290 C58 290 28 240 38 112', '#3a3a42');     // button -> GND rail
+
+                let chainsSvg = '';
+                for (let n = 0; n < 8; n++) {
+                    const isRed = n < 4;
+                    const x = GX(11 + 6 * n);   // jumper / resistor leg 1 column
+                    const rx = x + 9;           // resistor body
+                    const xa = x + 42;          // resistor leg 2 + LED anode column
+                    const xc = x + 56;          // LED cathode column
+                    const cx = x + 49;          // LED centre
+                    const rgb = isRed ? '239,68,68' : '59,130,246';
+                    const glow = isRed ? 'glowRed' : 'glowBlue';
+                    const flange = isRed ? '#2a1114' : '#101a35';
+                    const flangeEdge = isRed ? '#120709' : '#070c1a';
+
+                    wires += wire(drop(n + 2, x, 160), header[n + 2].color);
+                    wires += wire(`M${xc} 146 C${xc + 9} 134 ${xc + 9} 124 ${xc} 112`, '#3a3a42');
+                    dots.push([x, 160], [xc, 146], [xc, 112]);
+
+                    chainsSvg += `
+                        <g stroke="#b9b9c1" stroke-width="2.4" stroke-linecap="round">
+                            <line x1="${x}" y1="216" x2="${rx}" y2="216"/>
+                            <line x1="${rx + 24}" y1="216" x2="${xa}" y2="216"/>
+                        </g>
+                        <rect x="${rx}" y="210" width="24" height="12" rx="5" fill="#d9b98a" stroke="#a98a5c"/>
+                        <rect x="${rx + 3}" y="210" width="3" height="12" fill="#c0392b"/>
+                        <rect x="${rx + 8}" y="210" width="3" height="12" fill="#c0392b"/>
+                        <rect x="${rx + 13}" y="210" width="3" height="12" fill="#7a4a21"/>
+                        <rect x="${rx + 19}" y="210" width="3" height="12" fill="#c9a227"/>
+                        <text class="bb-text" x="${x + 21}" y="243" text-anchor="middle">220 Ω</text>
+                        <g class="bb-led" style="--rgb:${rgb}">
+                            <circle class="bb-glow" cx="${cx}" cy="188" r="40" fill="url(#${glow})"/>
+                            <circle cx="${cx}" cy="188" r="14" fill="${flange}" stroke="${flangeEdge}"/>
+                            <circle class="bb-dome" cx="${cx}" cy="188" r="11"/>
+                            <ellipse cx="${cx - 4}" cy="183" rx="3.6" ry="2.2" fill="#fff" opacity=".4"/>
+                            <text class="bb-text" x="${xa}" y="209" text-anchor="middle" style="font-size:9px">+</text>
+                            <text class="bb-text" x="${xc}" y="209" text-anchor="middle" style="font-size:9px">−</text>
+                        </g>
+                        <text class="bb-text" x="${x + 28}" y="282" text-anchor="middle">${isRed ? 'R' : 'B'}${(n % 4) + 1}</text>
+                        <text class="bb-text" x="${x + 28}" y="296" text-anchor="middle">D${n + 3}</text>`;
+                }
+                wires += wire('M528 332 C538 340 538 350 528 358', '#3a3a42');          // piezo (-) -> bottom rail
+                wires += wire('M850 358 C866 330 866 140 850 112', '#3a3a42');         // bottom rail -> top GND rail
+                $('bbChains').innerHTML = chainsSvg;
+                $('bbWires').innerHTML =
+                    `<g fill="none" stroke-linecap="round">${wires}</g>` +
+                    `<g fill="#cfcfd6" stroke="#8d8d96" stroke-width=".8">${dots.map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3"/>`).join('')}</g>`;
+                bbLeds = Array.from($('bbChains').querySelectorAll('.bb-led'));
+
+                // Live pin state chips for D3..D10
+                els.pinStates.innerHTML = '<span class="lbl">Output pins:</span>';
+                for (let n = 0; n < 8; n++) {
+                    const chip = document.createElement('span');
+                    chip.className = 'pinchip ' + (n < 4 ? 'red' : 'blue');
+                    chip.textContent = `D${n + 3}`;
+                    els.pinStates.appendChild(chip);
+                }
+                const toneChip = document.createElement('span');
+                toneChip.className = 'pinchip amber';
+                toneChip.textContent = 'D11 piezo';
+                els.pinStates.appendChild(toneChip);
+                sirenChip = toneChip;
+                chips = Array.from(els.pinStates.querySelectorAll('.pinchip.red, .pinchip.blue'));
+            }
+
+            function buildPods() {
+                for (let i = 0; i < 8; i++) {
+                    const isRed = i < 4;
+                    const wrap = document.createElement('div');
+                    wrap.className = 'pod';
+                    const lens = document.createElement('div');
+                    lens.className = 'lens' + (isRed ? '' : ' blue');
+                    const chips = document.createElement('div');
+                    chips.className = 'chips';
+                    for (let c = 0; c < 9; c++) chips.appendChild(document.createElement('i'));
+                    lens.appendChild(chips);
+                    const pin = document.createElement('span');
+                    pin.className = 'pin';
+                    pin.textContent = `${isRed ? 'R' : 'B'}${(i % 4) + 1} · ${POD_PINS[i]}`;
+                    wrap.append(lens, pin);
+                    els.pods.appendChild(wrap);
+                    pods.push(lens);
+                }
+            }
+
+            function buildModeUI() {
+                MODES.forEach((mode, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'mode-btn';
+                    btn.textContent = mode.shortName;
+                    btn.addEventListener('click', () => setMode(idx));
+                    els.modeButtons.appendChild(btn);
+
+                    const li = document.createElement('li');
+                    const title = document.createElement('strong');
+                    title.textContent = `${idx + 1}. ${mode.name}`;
+                    const text = document.createElement('span');
+                    text.textContent = mode.description;
+                    li.append(title, text);
+                    els.refList.appendChild(li);
+                });
+            }
+
+            function updateModeUI() {
+                const mode = MODES[state.modeIndex];
+                els.name.textContent = mode.name;
+                els.desc.textContent = mode.description;
+                els.counter.textContent = `Mode ${state.modeIndex + 1} of ${MODES.length}`;
+                els.modeButtons.querySelectorAll('.mode-btn').forEach((b, i) =>
+                    b.setAttribute('aria-pressed', String(i === state.modeIndex)));
+                els.refList.querySelectorAll('li').forEach((li, i) => {
+                    if (i === state.modeIndex) li.setAttribute('aria-current', 'true');
+                    else li.removeAttribute('aria-current');
+                });
+            }
+
+            function setMode(i) {
+                state.modeIndex = ((i % MODES.length) + MODES.length) % MODES.length;
+                state.stepIndex = 0;
+                state.elapsedMs = 0;
+                updateModeUI();
+                renderLEDs();
+                syncSiren();
+            }
+
+            function setPinStatus(text, stateName, resetAfter) {
+                els.pinStatus.textContent = text;
+                els.pinStatus.dataset.state = stateName;
+                window.clearTimeout(pinTimer);
+                if (resetAfter) {
+                    pinTimer = window.setTimeout(() => setPinStatus('ready', 'ready'), resetAfter);
+                }
+            }
+
+            function pressButton() {
+                const now = performance.now();
+
+                // Visual feedback on both the large button and the breadboard switch
+                els.push.classList.add('is-pressed');
+                els.svg.classList.add('bb-pressed');
+                window.clearTimeout(pressTimer);
+                pressTimer = window.setTimeout(() => {
+                    els.push.classList.remove('is-pressed');
+                    els.svg.classList.remove('bb-pressed');
+                }, 130);
+
+                if (state.debounce && now - state.lastAcceptedAt < DEBOUNCE_MS) {
+                    setPinStatus('bounce ignored', 'ignored', 400);
+                    return;
+                }
+                state.lastAcceptedAt = now;
+                state.presses += 1;
+                els.pressCount.textContent = String(state.presses);
+                setPinStatus('press accepted', 'accepted', 600);
+                setMode(state.modeIndex + 1);
+            }
+
+            function renderLEDs() {
+                const mode = MODES[state.modeIndex];
+                const pattern = mode.steps[state.stepIndex % mode.steps.length];
+                const factor = state.brightness / 100;
+                const level = (i) => {
+                    const v = Math.max(0, Math.min(1, (pattern[i] || 0) * factor));
+                    return v > 0.02 ? v : 0;
+                };
+
+                pods.forEach((lens, i) => lens.style.setProperty('--on', level(i).toFixed(2)));
+
+                // Breadboard LEDs and pin chips follow the same 8 channels (D3..D10)
+                bbLeds.forEach((el, i) => el.style.setProperty('--on', level(i).toFixed(2)));
+                chips.forEach((chip, i) => {
+                    if (level(i) > 0) chip.setAttribute('data-hi', '1');
+                    else chip.removeAttribute('data-hi');
+                });
+            }
+
+            function stepMs() { return Math.max(25, BASE_STEP_MS / state.speed); }
+
+            function loop(now) {
+                const dt = now - state.lastFrame;
+                state.lastFrame = now;
+                const mode = MODES[state.modeIndex];
+                const dur = stepMs();
+
+                if (mode.steps.length > 1) {
+                    state.elapsedMs += dt;
+                    if (state.elapsedMs >= dur) {
+                        state.elapsedMs %= dur;
+                        state.stepIndex = (state.stepIndex + 1) % mode.steps.length;
+                        renderLEDs();
+                    }
+                }
+                els.tick.textContent = `Step ${state.stepIndex + 1} of ${mode.steps.length}`;
+                window.requestAnimationFrame(loop);
+            }
+
+            function updateLabels() {
+                els.speedLabel.textContent = `${state.speed.toFixed(1)}x, ${Math.round(BASE_STEP_MS / state.speed)} ms per step`;
+                els.brightLabel.textContent = `${state.brightness}%, PWM ${Math.round(state.brightness / 100 * 255)}`;
+                els.debounce.setAttribute('aria-checked', String(state.debounce));
+            }
+
+            function showToast(message) {
+                els.toast.textContent = message;
+                els.toast.classList.add('show');
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(() => els.toast.classList.remove('show'), 2400);
+            }
+
+            // ---------- Siren (Web Audio) ----------
+            // The pattern follows the light mode, like the piezo on D11 does in the sketch.
+            // Wail and yelp sweep the pitch with a low-frequency oscillator; hi-lo flips between two tones.
+            const SIREN_PATTERNS = [
+                { id: 'wail', label: 'wail', lfoType: 'triangle', center: 1000, depth: 400, rate: 0.33 },
+                { id: 'yelp', label: 'yelp', lfoType: 'sawtooth', center: 1000, depth: 400, rate: 3.1 },
+                { id: 'hilo', label: 'hi-lo', lfoType: 'square', center: 865, depth: 95, rate: 1 },
+                null,
+                null
+            ];
+            const siren = {
+                ctx: null, master: null, filter: null,
+                osc: null, lfo: null, lfoGain: null, patternId: null,
+                on: false, volume: 0.4
+            };
+
+            function isSounding() {
+                return siren.on && !!SIREN_PATTERNS[state.modeIndex];
+            }
+
+            function ensureAudio() {
+                if (siren.ctx) return true;
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return false;
+                const ctx = new AC();
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 2800;
+                const master = ctx.createGain();
+                master.gain.value = 0;
+                filter.connect(master);
+                master.connect(ctx.destination);
+                siren.ctx = ctx;
+                siren.filter = filter;
+                siren.master = master;
+                return true;
+            }
+
+            function stopSirenNodes() {
+                [siren.osc, siren.lfo].forEach((node) => {
+                    if (!node) return;
+                    try { node.stop(); } catch (e) { /* already stopped */ }
+                    node.disconnect();
+                });
+                if (siren.lfoGain) siren.lfoGain.disconnect();
+                siren.osc = siren.lfo = siren.lfoGain = null;
+                siren.patternId = null;
+            }
+
+            function startSirenNodes(pattern) {
+                const ctx = siren.ctx;
+                const osc = ctx.createOscillator();
+                osc.type = 'sawtooth';
+                osc.frequency.value = pattern.center;
+                const lfo = ctx.createOscillator();
+                lfo.type = pattern.lfoType;
+                lfo.frequency.value = pattern.rate * state.speed;
+                const lfoGain = ctx.createGain();
+                lfoGain.gain.value = pattern.depth;
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+                osc.connect(siren.filter);
+                osc.start();
+                lfo.start();
+                siren.osc = osc;
+                siren.lfo = lfo;
+                siren.lfoGain = lfoGain;
+                siren.patternId = pattern.id;
+            }
+
+            function updateSirenRate() {
+                const p = SIREN_PATTERNS[state.modeIndex];
+                if (siren.lfo && p) {
+                    siren.lfo.frequency.setTargetAtTime(p.rate * state.speed, siren.ctx.currentTime, 0.05);
+                }
+            }
+
+            function updateSirenUI(sounding, pattern) {
+                els.sirenToggle.setAttribute('aria-checked', String(siren.on));
+                if (!siren.on) {
+                    els.sirenHint.textContent = 'Off. Turn on to hear what the piezo on D11 would play.';
+                } else if (pattern) {
+                    els.sirenHint.textContent = `Playing the ${pattern.label} pattern for this light mode.`;
+                } else {
+                    els.sirenHint.textContent = 'This light mode has no siren, so the piezo stays quiet.';
+                }
+                els.sirenMeta.textContent = sounding ? `Siren: ${pattern.label}` : 'Siren: off';
+                els.bbPiezo.dataset.sound = sounding ? '1' : '0';
+                if (sirenChip) {
+                    if (sounding) sirenChip.setAttribute('data-hi', '1');
+                    else sirenChip.removeAttribute('data-hi');
+                }
+            }
+
+            function syncSiren() {
+                const pattern = SIREN_PATTERNS[state.modeIndex];
+                const sounding = isSounding();
+                if (sounding && ensureAudio()) {
+                    const ctx = siren.ctx;
+                    if (ctx.state === 'suspended') ctx.resume();
+                    const t = ctx.currentTime;
+                    if (siren.patternId !== pattern.id) {
+                        siren.master.gain.cancelScheduledValues(t);
+                        siren.master.gain.setValueAtTime(0, t);
+                        stopSirenNodes();
+                        startSirenNodes(pattern);
+                    }
+                    siren.master.gain.setTargetAtTime(siren.volume * 0.22, t + 0.02, 0.04);
+                } else if (siren.ctx) {
+                    siren.master.gain.setTargetAtTime(0, siren.ctx.currentTime, 0.03);
+                    window.setTimeout(() => { if (!isSounding()) stopSirenNodes(); }, 200);
+                }
+                updateSirenUI(sounding, pattern);
+            }
+
+            function toggleSiren() {
+                siren.on = !siren.on;
+                if (siren.on && !ensureAudio()) {
+                    siren.on = false;
+                    showToast('This browser does not support Web Audio.');
+                }
+                syncSiren();
+            }
+
+            function setVolume(pct) {
+                siren.volume = pct / 100;
+                els.volumeLabel.textContent = `${pct}%`;
+                if (siren.ctx && isSounding()) {
+                    siren.master.gain.setTargetAtTime(siren.volume * 0.22, siren.ctx.currentTime, 0.03);
+                }
+            }
+
+            // Pause the audio while the tab is hidden
+            document.addEventListener('visibilitychange', () => {
+                if (!siren.ctx) return;
+                if (document.hidden) siren.ctx.suspend();
+                else if (isSounding()) siren.ctx.resume();
+            });
+
+            // Sketch shown to the visitor. Mirrors the simulator, including the sweep out and back.
+            const ARDUINO_SKETCH = `// Arduino police light bar (8 LEDs + 1 push button)
+// Button on pin 2 (INPUT_PULLUP, other leg to GND) cycles the light modes.
+// Red LEDs on pins 3-6, blue LEDs on pins 7-10, each with a 220 ohm resistor.
+// Piezo buzzer on pin 11 (other leg to GND) plays a siren that follows the mode.
+
+const int BUTTON_PIN = 2;
+const int LED_PINS[8] = {3, 4, 5, 6, 7, 8, 9, 10};
+const int NUM_LEDS = 8;
+const int NUM_MODES = 5;
+const int BUZZER_PIN = 11;
+
+const unsigned long DEBOUNCE_MS = 50;
+const unsigned long STEP_MS = 120;
+
+int currentMode = 0;
+int currentStep = 0;
+int lastButtonReading = HIGH;
+int stableButtonState = HIGH;
+unsigned long lastDebounceTime = 0;
+unsigned long lastStepTime = 0;
+unsigned long lastToneTime = 0;
+
+// 1 = on, 0 = off for each of the 8 LEDs
+const byte WIGWAG_STEPS[][8] = {
+  {1, 1, 1, 1, 0, 0, 0, 0},
+  {1, 1, 1, 1, 0, 0, 0, 0},
+  {0, 0, 0, 0, 1, 1, 1, 1},
+  {0, 0, 0, 0, 1, 1, 1, 1}
+};
+
+const byte STROBE_STEPS[][8] = {
+  {1, 1, 1, 1, 0, 0, 0, 0},
+  {0, 0, 0, 0, 0, 0, 0, 0},
+  {1, 1, 1, 1, 0, 0, 0, 0},
+  {0, 0, 0, 0, 0, 0, 0, 0},
+  {0, 0, 0, 0, 1, 1, 1, 1},
+  {0, 0, 0, 0, 0, 0, 0, 0},
+  {0, 0, 0, 0, 1, 1, 1, 1},
+  {0, 0, 0, 0, 0, 0, 0, 0}
+};
+
+void setup() {
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  for (int i = 0; i < NUM_LEDS; i++) {
+    pinMode(LED_PINS[i], OUTPUT);
+    digitalWrite(LED_PINS[i], LOW);
+  }
+  Serial.begin(9600);
+}
+
+void readButton() {
+  int reading = digitalRead(BUTTON_PIN);
+  if (reading != lastButtonReading) {
+    lastDebounceTime = millis();
+  }
+  if ((millis() - lastDebounceTime) > DEBOUNCE_MS) {
+    if (reading != stableButtonState) {
+      stableButtonState = reading;
+      if (stableButtonState == LOW) {
+        currentMode = (currentMode + 1) % NUM_MODES;
+        currentStep = 0;
+        Serial.print("Switched to mode: ");
+        Serial.println(currentMode);
+      }
+    }
+  }
+  lastButtonReading = reading;
+}
+
+void writePattern(const byte row[8]) {
+  for (int i = 0; i < NUM_LEDS; i++) {
+    digitalWrite(LED_PINS[i], row[i] ? HIGH : LOW);
+  }
+}
+
+void updateLightBar() {
+  unsigned long now = millis();
+  if (now - lastStepTime < STEP_MS) return;
+  lastStepTime = now;
+
+  if (currentMode == 0) {
+    // Mode 0: wig-wag
+    int len = sizeof(WIGWAG_STEPS) / sizeof(WIGWAG_STEPS[0]);
+    writePattern(WIGWAG_STEPS[currentStep % len]);
+    currentStep++;
+  } else if (currentMode == 1) {
+    // Mode 1: double strobe
+    int len = sizeof(STROBE_STEPS) / sizeof(STROBE_STEPS[0]);
+    writePattern(STROBE_STEPS[currentStep % len]);
+    currentStep++;
+  } else if (currentMode == 2) {
+    // Mode 2: sweep out and back (0..7, then 6..1)
+    int cycle = (NUM_LEDS - 1) * 2;
+    int p = currentStep % cycle;
+    int pos = (p < NUM_LEDS) ? p : cycle - p;
+    for (int i = 0; i < NUM_LEDS; i++) {
+      digitalWrite(LED_PINS[i], (i == pos) ? HIGH : LOW);
+    }
+    currentStep++;
+  } else if (currentMode == 3) {
+    // Mode 3: steady cruise (analogWrite only works on PWM pins 3, 5, 6, 9, 10,
+    // so plain HIGH is used here to keep all 8 LEDs consistent)
+    for (int i = 0; i < NUM_LEDS; i++) {
+      digitalWrite(LED_PINS[i], HIGH);
+    }
+  } else {
+    // Mode 4: off
+    for (int i = 0; i < NUM_LEDS; i++) {
+      digitalWrite(LED_PINS[i], LOW);
+    }
+  }
+}
+
+// Siren on the piezo. The pitch is updated 50 times a second.
+// tone() uses Timer2, so analogWrite() on pins 3 and 11 would stop working
+// (this sketch only uses digitalWrite, so that is fine).
+void updateSiren() {
+  unsigned long now = millis();
+  if (now - lastToneTime < 20) return;
+  lastToneTime = now;
+
+  if (currentMode == 0) {
+    // Wail: slow rise and fall, 600-1400 Hz over 3 seconds
+    float t = (now % 3000) / 3000.0;
+    float tri = (t < 0.5) ? t * 2 : (1 - t) * 2;
+    tone(BUZZER_PIN, 600 + (int)(tri * 800));
+  } else if (currentMode == 1) {
+    // Yelp: fast rising sweep, about 3 times a second
+    float t = (now % 320) / 320.0;
+    tone(BUZZER_PIN, 600 + (int)(t * 800));
+  } else if (currentMode == 2) {
+    // Hi-lo: two alternating tones, half a second each
+    tone(BUZZER_PIN, ((now / 500) % 2 == 0) ? 960 : 770);
+  } else {
+    noTone(BUZZER_PIN);
+  }
+}
+
+void loop() {
+  readButton();
+  updateLightBar();
+  updateSiren();
+}`;
+
+            function copySketch() {
+                const done = () => showToast('Sketch copied to clipboard');
+                const fallback = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = ARDUINO_SKETCH;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'absolute';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); done(); }
+                    catch (e) { showToast('Copy failed. Select the sketch and copy it manually.'); }
+                    document.body.removeChild(ta);
+                };
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(ARDUINO_SKETCH).then(done, fallback);
+                } else {
+                    fallback();
+                }
+            }
+
+            function init() {
+                buildBreadboard();
+                buildPods();
+                buildModeUI();
+                els.code.textContent = ARDUINO_SKETCH;
+                updateLabels();
+                setVolume(40);
+                setMode(0);
+
+                els.push.addEventListener('click', pressButton);
+                els.bbButton.addEventListener('click', pressButton);
+
+                els.speed.addEventListener('input', (e) => {
+                    state.speed = parseFloat(e.target.value) || 1.0;
+                    updateLabels();
+                    updateSirenRate();
+                });
+                els.bright.addEventListener('input', (e) => {
+                    state.brightness = parseInt(e.target.value, 10) || 0;
+                    updateLabels();
+                    renderLEDs();
+                });
+                els.debounce.addEventListener('click', () => {
+                    state.debounce = !state.debounce;
+                    updateLabels();
+                });
+                els.reset.addEventListener('click', () => {
+                    state.speed = 1.0; state.brightness = 100; state.debounce = true;
+                    els.speed.value = '1.0'; els.bright.value = '100';
+                    els.volume.value = '40'; setVolume(40); updateSirenRate();
+                    updateLabels();
+                    renderLEDs();
+                    showToast('Speed, brightness and debounce reset');
+                });
+                els.copy.addEventListener('click', copySketch);
+                els.sirenToggle.addEventListener('click', toggleSiren);
+                els.volume.addEventListener('input', (e) => setVolume(parseInt(e.target.value, 10) || 0));
+
+                window.addEventListener('keydown', (e) => {
+                    if (e.code !== 'Space') return;
+                    const tag = e.target && e.target.tagName;
+                    // Leave Space alone when it would activate a focused control or edit text
+                    if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'A' || tag === 'SELECT' || tag === 'PRE') return;
+                    e.preventDefault();
+                    pressButton();
+                });
+
+                window.requestAnimationFrame(loop);
+            }
+
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+            else init();
+        })();
+    </script>
+</body>
+
+</html>

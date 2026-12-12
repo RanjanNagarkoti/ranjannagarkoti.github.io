@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-METZ5B5FQX');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
+        crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <title>Arduino Traffic Light &amp; Pedestrian Crossing Simulator — Ranjan Nagarkoti</title>
+    <meta name="description"
+        content="Interactive Arduino traffic light and pedestrian crossing simulator. A non-blocking millis() state machine with a crossing request button and piezo buzzer, a realistic breadboard wiring diagram, and a copyable C++ sketch.">
+
+    <!-- SEO Enhancements -->
+    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/arduino-traffic-light-simulator.html">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Arduino Traffic Light &amp; Pedestrian Crossing Simulator — Ranjan Nagarkoti">
+    <meta property="og:description"
+        content="Simulate an Arduino traffic light with a pedestrian crossing request, see the breadboard wiring with resistors and a piezo, and copy the working sketch.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/arduino-traffic-light-simulator.html">
+    <meta property="og:site_name" content="Ranjan Nagarkoti Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arduino Traffic Light &amp; Pedestrian Crossing Simulator — Ranjan Nagarkoti">
+    <meta name="twitter:description"
+        content="Simulate an Arduino traffic light with a pedestrian crossing request, see the breadboard wiring with resistors and a piezo, and copy the working sketch.">
+
+    <!-- Schema.org Structured Data for WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Arduino Traffic Light & Pedestrian Crossing Simulator",
+      "description": "Interactive simulator for an Arduino traffic light with a pedestrian crossing request button and piezo buzzer, using a non-blocking millis() state machine, with a breadboard wiring diagram and a copyable C++ sketch",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web-based",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ranjan Nagarkoti",
+        "url": "https://www.ranjannagarkoti.com.np/"
+      },
+      "datePublished": "2026-12-12",
+      "keywords": "arduino, traffic light, pedestrian crossing, state machine, millis, piezo, breadboard"
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ranjannagarkoti.com.np/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.ranjannagarkoti.com.np/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Arduino Traffic Light & Pedestrian Crossing Simulator",
+          "item": "https://www.ranjannagarkoti.com.np/arduino-traffic-light-simulator.html"
+        }
+      ]
+    }
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Same design tokens as index.html, tools.html and futsal-calculator.html */
+        :root {
+            --ink: #0f1720;
+            --panel: #161f2b;
+            --panel-line: #26313f;
+            --paper: #eeeae1;
+            --paper-dim: #a9b0ab;
+            --amber: #e8a33d;
+            --amber-light: #f0ae4c;
+            --teal: #5aa89a;
+            --red: #d97066;
+            --blue: #7fb0e0;
+            --radius: 10px;
+            --maxw: 920px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Green self-healing cutting mat: 5 mm fine grid, bolder line every 5 cm, speckled PVC surface */
+        body {
+            margin: 0;
+            background-color: #24634a;
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, .12), transparent 60%),
+                linear-gradient(to right, rgba(255, 255, 255, .32) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .32) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(255, 255, 255, .11) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .11) 1px, transparent 1px),
+                radial-gradient(rgba(0, 0, 0, .12) 1px, transparent 1.2px);
+            background-size: 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px, 4px 4px;
+            color: var(--paper);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            margin: 0 0 .3em;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            color: var(--amber);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        pre:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            text-decoration: none;
+            margin-bottom: 18px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 32, .9);
+            border: 1px solid var(--panel-line);
+        }
+
+        .back:hover {
+            color: var(--paper);
+        }
+
+        header.top {
+            margin-bottom: 24px;
+            padding: 20px 22px;
+            border-radius: var(--radius);
+            background: rgba(15, 23, 32, .92);
+            border: 1px solid var(--panel-line);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        header.top p {
+            color: var(--paper-dim);
+            max-width: 62ch;
+            margin: 6px 0 0;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--panel-line);
+            border-radius: var(--radius);
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .card .card-sub {
+            color: var(--paper-dim);
+            font-size: .85rem;
+            margin: 0 0 16px;
+            max-width: 70ch;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .grid-2>.card {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 760px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- Stage header ---------- */
+        .stage-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 16px;
+        }
+
+        .mode-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 0;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .74rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            color: var(--paper-dim);
+        }
+
+        #fsmStateBadge {
+            color: var(--teal);
+        }
+
+        #pedRequestBadge[data-state="queued"] {
+            border-color: var(--amber);
+            background: rgba(232, 163, 61, .16);
+            color: var(--amber-light);
+        }
+
+        #pedRequestBadge[data-state="walking"] {
+            border-color: var(--blue);
+            background: rgba(127, 176, 224, .16);
+            color: var(--blue);
+        }
+
+        .mode-desc {
+            color: var(--paper-dim);
+            font-size: .9rem;
+            margin: 6px 0 16px;
+            min-height: 2.8em;
+        }
+
+        /* ---------- Signal units ---------- */
+        .signal-grid {
+            --b: 1;
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 760px) {
+            .signal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid var(--panel-line);
+            border-radius: 16px;
+            background: linear-gradient(#1c2531, #0a0f16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+        }
+
+        .unit-head {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .7rem;
+            color: var(--paper-dim);
+        }
+
+        .housing {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px 18px;
+            border-radius: 28px;
+            background: #07090d;
+            border: 2px solid var(--panel-line);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, .55);
+        }
+
+        @media (max-width: 560px) {
+            .housing {
+                flex-direction: row;
+            }
+        }
+
+        .lamp-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* --on (0..1) and --rgb set per lamp */
+        .lamp {
+            --on: 0;
+            --rgb: 239, 68, 68;
+            position: relative;
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(var(--rgb), calc(.14 + var(--on) * .72));
+            border: 2px solid rgba(var(--rgb), calc(.35 + var(--on) * .6));
+            box-shadow: 0 0 calc(var(--on) * 36px) calc(var(--on) * 4px) rgba(var(--rgb), calc(var(--on) * .65));
+            transition: background-color 100ms linear, box-shadow 100ms linear, border-color 100ms linear;
+        }
+
+        @media (max-width: 560px) {
+            .lamp {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Fresnel lens rings + gloss */
+        .lamp::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .28), transparent 45%),
+                repeating-radial-gradient(circle at center, rgba(0, 0, 0, .16) 0 2px, transparent 2px 5px);
+        }
+
+        .lamp span {
+            position: relative;
+            z-index: 1;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .62rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, calc(.25 + var(--on) * .6));
+        }
+
+        .lamp-pin {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            color: var(--paper-dim);
+        }
+
+        .phase-timer {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--paper);
+        }
+
+        /* ---------- Crosswalk unit ---------- */
+        .ped-boxes {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .ped-box {
+            padding: 10px 6px;
+            border-radius: 10px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            text-align: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .64rem;
+            color: #566170;
+            transition: background-color 100ms linear, border-color 100ms linear, box-shadow 100ms linear, color 100ms linear;
+        }
+
+        .ped-box svg {
+            display: block;
+            width: 28px;
+            height: 28px;
+            margin: 0 auto 4px;
+        }
+
+        .ped-box.dont[data-on="1"] {
+            border-color: rgba(251, 146, 60, .6);
+            background: rgba(251, 146, 60, .14);
+            color: #fdba74;
+        }
+
+        .ped-box.walk[data-on="1"] {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, .16);
+            color: #bae6fd;
+            box-shadow: 0 0 calc(var(--b) * 22px) rgba(56, 189, 248, calc(var(--b) * .5));
+        }
+
+        .countdown {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--panel-line);
+            background: #000;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            color: var(--paper-dim);
+        }
+
+        .countdown strong {
+            font-size: 1.5rem;
+            letter-spacing: .1em;
+            color: #4b5563;
+        }
+
+        .countdown[data-tone="walk"] strong {
+            color: #7dd3fc;
+        }
+
+        .countdown[data-tone="warn"] strong {
+            color: #fb923c;
+        }
+
+        .street-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 14px;
+            border: 0;
+            border-radius: var(--radius);
+            background: var(--amber);
+            color: #1a1206;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #8a5a12;
+            transition: transform 70ms ease, box-shadow 70ms ease, background-color .2s ease;
+        }
+
+        .street-btn:hover {
+            background: var(--amber-light);
+        }
+
+        .street-btn:active,
+        .street-btn.is-pressed {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #8a5a12;
+        }
+
+        .wait-led {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(26, 18, 6, .35);
+            border: 1px solid rgba(26, 18, 6, .4);
+        }
+
+        .wait-led[data-on="1"] {
+            background: #fff;
+            box-shadow: 0 0 8px #fff;
+        }
+
+        /* ---------- Mode selector ---------- */
+        .modes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .mode-btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--panel-line);
+            background: transparent;
+            color: var(--paper);
+            transition: .2s ease;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .mode-btn[aria-pressed="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #1a1206;
+        }
+
+        .mode-btn[aria-pressed="true"]:hover {
+            background: var(--amber-light);
+        }
+
+        /* ---------- Breadboard ---------- */
+        .readouts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 16px;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: var(--ink);
+            border: 1px dashed var(--panel-line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--paper-dim);
+        }
+
+        .readouts strong {
+            color: var(--paper);
+            font-weight: 500;
+        }
+
+        .pinstates {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pinstates .lbl {
+            margin-right: 4px;
+        }
+
+        .pinchip {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--panel-line);
+            color: var(--paper-dim);
+            transition: background-color 80ms linear, border-color 80ms linear;
+        }
+
+        .pinchip[data-hi="1"] {
+            color: #fff;
+        }
+
+        .pinchip.c-red[data-hi="1"] {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, .22);
+        }
+
+        .pinchip.c-yellow[data-hi="1"] {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, .22);
+        }
+
+        .pinchip.c-green[data-hi="1"] {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, .22);
+        }
+
+        .pinchip.c-walk[data-hi="1"] {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, .22);
+        }
+
+        .pinchip.c-tone[data-hi="1"] {
+            border-color: var(--amber);
+            background: rgba(232, 163, 61, .22);
+        }
+
+        .bb-scroll {
+            overflow-x: auto;
+            border-radius: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .bb-scroll svg {
+            width: 100%;
+            min-width: 560px;
+            height: auto;
+            display: block;
+        }
+
+        .bb-text {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            fill: #4f4938;
+        }
+
+        .bb-text-light {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            fill: #eeeae1;
+        }
+
+        .bb-holes rect {
+            fill: #6e6857;
+        }
+
+        .bb-led {
+            --on: 0;
+        }
+
+        .bb-led .bb-glow {
+            opacity: var(--on);
+            transition: opacity 80ms linear;
+        }
+
+        .bb-led .bb-dome {
+            fill: rgba(var(--rgb), calc(.3 + var(--on) * .7));
+            transition: fill 80ms linear;
+        }
+
+        #bbButton {
+            cursor: pointer;
+        }
+
+        #bbCap {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 75ms ease;
+        }
+
+        .bb-pressed #bbCap {
+            transform: translateY(2px) scale(.9);
+        }
+
+        .bb-piezo .waves {
+            opacity: 0;
+        }
+
+        .bb-piezo[data-sound="1"] .waves {
+            opacity: 1;
+        }
+
+        .bb-piezo[data-sound="1"] .disc {
+            animation: buzz .06s linear 2;
+        }
+
+        @keyframes buzz {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(.8px, 0);
+            }
+
+            100% {
+                transform: translate(-.8px, 0);
+            }
+        }
+
+        /* ---------- Controls ---------- */
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .control {
+            margin-top: 18px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+            font-size: .9rem;
+        }
+
+        .control-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--amber);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--amber);
+            cursor: pointer;
+        }
+
+        .range-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: .75rem;
+            color: var(--paper-dim);
+        }
+
+        .link-btn {
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            font-size: .82rem;
+            color: var(--paper-dim);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            color: var(--amber);
+        }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--panel-line);
+        }
+
+        .switch-row p {
+            margin: 0;
+            font-size: .9rem;
+        }
+
+        .switch-row .hint {
+            font-size: .78rem;
+            color: var(--paper-dim);
+        }
+
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 999px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--paper-dim);
+            transition: transform .15s ease, background .15s ease;
+        }
+
+        .switch[aria-checked="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .switch[aria-checked="true"]::after {
+            transform: translateX(20px);
+            background: #1a1206;
+        }
+
+        .queue-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px 14px;
+            border-radius: var(--radius);
+            border: 1px solid var(--panel-line);
+            background: transparent;
+            color: var(--paper);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .queue-btn:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        /* ---------- Mode reference + learning ---------- */
+        .ref-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ref-list li {
+            padding: 12px 14px;
+            border: 1px solid var(--panel-line);
+            border-radius: 8px;
+            background: var(--ink);
+        }
+
+        .ref-list li[aria-current="true"] {
+            border-color: var(--amber);
+            background: rgba(232, 163, 61, .08);
+        }
+
+        .ref-list strong {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            font-size: .95rem;
+        }
+
+        .ref-list span {
+            color: var(--paper-dim);
+            font-size: .84rem;
+        }
+
+        .learn {
+            margin: 18px 0 0;
+            padding: 16px 0 0;
+            border-top: 1px solid var(--panel-line);
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            font-size: .85rem;
+            color: var(--paper-dim);
+        }
+
+        .learn strong {
+            color: var(--paper);
+            font-weight: 500;
+        }
+
+        .learn code,
+        .note code,
+        table.wiring code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .8rem;
+            color: var(--amber);
+        }
+
+        /* ---------- Wiring table + code ---------- */
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table.wiring {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .88rem;
+            min-width: 520px;
+        }
+
+        table.wiring th,
+        table.wiring td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--panel-line);
+        }
+
+        table.wiring th {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .8rem;
+            color: var(--paper-dim);
+            font-weight: 600;
+        }
+
+        table.wiring td:first-child {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .note {
+            font-size: .8rem;
+            color: var(--paper-dim);
+            margin-top: 12px;
+        }
+
+        .note strong {
+            color: var(--paper);
+        }
+
+        pre {
+            margin: 0;
+            padding: 16px;
+            overflow: auto;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+            border-radius: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            line-height: 1.55;
+            color: var(--paper);
+            tab-size: 2;
+        }
+
+        #arduinoCodeBlock {
+            max-height: 420px;
+        }
+
+        .code-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 22px 0 8px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .code-head h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: var(--radius);
+            font-family: 'Space Grotesk';
+            font-weight: 600;
+            font-size: .92rem;
+            background: var(--amber);
+            color: #1a1206;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .cta:hover {
+            background: var(--amber-light);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--amber);
+            color: #1a1206;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-size: .88rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .15s ease;
+            z-index: 10;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        footer {
+            width: fit-content;
+            max-width: calc(100% - 40px);
+            margin: 0 auto 32px;
+            padding: 10px 18px;
+            text-align: center;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 32, .92);
+            border: 1px solid var(--panel-line);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <a class="back" href="tools.html">← Back to tools</a>
+        <header class="top">
+            <h1>Arduino Traffic Light &amp; Pedestrian Crossing Simulator</h1>
+            <p>A traffic light that never blocks. It uses a <code>millis()</code> state machine so the crossing button
+                works the instant you press it. Watch the signals, follow the wiring on the breadboard, then copy the
+                sketch.</p>
+        </header>
+
+        <!-- Signals -->
+        <div class="card" id="stageCard">
+            <div class="stage-head">
+                <p class="mode-name" id="activeModeName">Auto cycle</p>
+                <div class="badges">
+                    <span id="fsmStateBadge" class="badge">STATE: CARS_GREEN</span>
+                    <span id="pedRequestBadge" class="badge" data-state="none">PED_REQ: NONE</span>
+                </div>
+            </div>
+            <p class="mode-desc" id="activeModeDesc"></p>
+
+            <div class="signal-grid" id="signalGrid">
+                <!-- Vehicle signal head -->
+                <div class="unit">
+                    <div class="unit-head"><span>VEHICLE SIGNAL</span><span>D13 · D12 · D11</span></div>
+                    <div class="housing">
+                        <div class="lamp-wrap">
+                            <div class="lamp" id="lampRed" style="--rgb:239,68,68" role="img" aria-label="Red light">
+                                <span>STOP</span>
+                            </div>
+                            <span class="lamp-pin">RED · D13</span>
+                        </div>
+                        <div class="lamp-wrap">
+                            <div class="lamp" id="lampYellow" style="--rgb:245,158,11" role="img"
+                                aria-label="Yellow light"><span>WAIT</span></div>
+                            <span class="lamp-pin">YEL · D12</span>
+                        </div>
+                        <div class="lamp-wrap">
+                            <div class="lamp" id="lampGreen" style="--rgb:16,185,129" role="img"
+                                aria-label="Green light"><span>GO</span></div>
+                            <span class="lamp-pin">GRN · D11</span>
+                        </div>
+                    </div>
+                    <div class="phase-timer" id="phaseTimerLabel">PHASE REMAINING: 5.0s</div>
+                </div>
+
+                <!-- Crosswalk unit -->
+                <div class="unit">
+                    <div class="unit-head"><span>CROSSWALK</span><span>D10 · D8</span></div>
+                    <div class="ped-boxes">
+                        <div class="ped-box dont" id="pedDontBox" data-on="1">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M18 8a1.5 1.5 0 0 0-1.5 1.5V13h-.5V5.5a1.5 1.5 0 0 0-3 0V12h-.5V4.5a1.5 1.5 0 0 0-3 0V12H9V6.5a1.5 1.5 0 0 0-3 0v8.76l-1.9-1.9a1.5 1.5 0 0 0-2.12 2.12l5.66 5.66A4 4 0 0 0 10.47 22H15a4.5 4.5 0 0 0 4.5-4.5V9.5A1.5 1.5 0 0 0 18 8Z" />
+                            </svg>
+                            DON'T WALK
+                        </div>
+                        <div class="ped-box walk" id="pedWalkBox" data-on="0">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <circle cx="13.5" cy="4.5" r="2" />
+                                <path
+                                    d="m14.8 8.2-2.7-.8c-.8-.2-1.7.1-2.2.8L7.5 11.5l1.6 1.2 1.8-2.3 1.2.4-2.1 4.7-3.4 4.2 1.6 1.3 3.7-4.5 1.6 2.1.5 3.4h2l-.6-4.2-1.8-2.3 1.3-2.9 1.6 1.4 2.8.6.4-2-2.3-.5-1.6-3.1Z" />
+                            </svg>
+                            WALK · D10
+                        </div>
+                    </div>
+                    <div class="countdown" id="countdownBox" data-tone="off">
+                        <span>CROSS TIMER</span>
+                        <strong id="pedCountdownDisplay">--</strong>
+                    </div>
+                    <button id="streetCrosswalkBtn" class="street-btn" type="button">
+                        <span class="wait-led" id="waitIndicatorLed" data-on="0"></span>
+                        <span>Press to cross (D2)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="modes" id="modeButtonsGrid" role="group" aria-label="Choose an intersection mode"></div>
+        </div>
+
+        <!-- Breadboard -->
+        <div class="card">
+            <h2>Breadboard wiring</h2>
+            <p class="card-sub">Four LEDs, each with its own 220 Ω resistor, a push button on D2 with the internal
+                pull-up, and a piezo buzzer on D8. Click the switch on the breadboard to ask to cross. Everything lights
+                up in step with the signals above.</p>
+
+            <div class="readouts" aria-live="off">
+                <div>Presses: <strong id="buttonPressCount">0</strong></div>
+                <div>Pin 2 (button): <strong id="d2State">HIGH</strong></div>
+                <div class="pinstates" id="pinStates"></div>
+            </div>
+
+            <div class="bb-scroll">
+                <svg id="breadboardSvg" viewBox="0 0 606 384" role="img"
+                    aria-label="Breadboard diagram: pins D13, D12, D11 and D10 each through a 220 ohm resistor to a red, yellow, green and walk LED, then to ground; pin D2 to a push button to ground; pin D8 to a piezo buzzer to ground">
+                    <defs>
+                        <radialGradient id="glowRed">
+                            <stop offset="0" stop-color="#ff5a4d" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#ff5a4d" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowYellow">
+                            <stop offset="0" stop-color="#ffb52e" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#ffb52e" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowGreen">
+                            <stop offset="0" stop-color="#22d39a" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#22d39a" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowSky">
+                            <stop offset="0" stop-color="#4cc3fa" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#4cc3fa" stop-opacity="0" />
+                        </radialGradient>
+                        <linearGradient id="boardShade" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#efeadb" />
+                            <stop offset="1" stop-color="#ddd6c1" />
+                        </linearGradient>
+                    </defs>
+
+                    <g transform="translate(0 20)">
+                        <!-- Arduino digital header -->
+                        <rect x="248" y="14" width="112" height="34" rx="4" fill="#0e5f66" stroke="#0a4448" />
+                        <text class="bb-text-light" x="254" y="27" style="font-size:9px">ARDUINO UNO</text>
+                        <g id="headerPins" fill="#d4af37"></g>
+                        <g id="headerLabels" class="bb-text-light" style="font-size:9px"></g>
+
+                        <!-- Breadboard body -->
+                        <rect x="10" y="72" width="586" height="284" rx="10" fill="url(#boardShade)" stroke="#b8b19b" />
+                        <rect x="10" y="226" width="586" height="24" fill="#cfc8b4" />
+                        <line x1="10" y1="226" x2="596" y2="226" stroke="#b8b19b" />
+                        <line x1="10" y1="250" x2="596" y2="250" stroke="#b8b19b" />
+                        <!-- power rails -->
+                        <line x1="24" y1="90" x2="570" y2="90" stroke="#d9534f" stroke-width="2" />
+                        <line x1="24" y1="122" x2="570" y2="122" stroke="#3b82c4" stroke-width="2" />
+                        <text class="bb-text" x="14" y="103" style="font-size:9px">+</text>
+                        <text class="bb-text" x="14" y="116" style="font-size:9px">−</text>
+                        <g class="bb-holes" id="bbHoles"></g>
+
+                        <!-- Tactile push button (4 legs, straddles the centre gap) -->
+                        <g id="bbButton">
+                            <g stroke="#b9b9c1" stroke-width="3" stroke-linecap="round">
+                                <line x1="94" y1="216" x2="94" y2="226" />
+                                <line x1="136" y1="216" x2="136" y2="226" />
+                                <line x1="94" y1="252" x2="94" y2="262" />
+                                <line x1="136" y1="252" x2="136" y2="262" />
+                            </g>
+                            <rect x="86" y="222" width="58" height="34" rx="6" fill="#26262c" stroke="#101014" />
+                            <rect x="90" y="226" width="50" height="3" rx="1.5" fill="#fff" opacity=".08" />
+                            <circle id="bbCap" cx="115" cy="239" r="11.5" fill="#e8a33d" stroke="#b27419"
+                                stroke-width="1.5" />
+                            <circle cx="115" cy="239" r="5" fill="#f4c46f" opacity=".6" />
+                            <rect x="86" y="222" width="58" height="34" fill="transparent" />
+                        </g>
+
+                        <!-- 4 x (resistor + LED) and the piezo, generated from JS -->
+                        <g id="bbChains"></g>
+                        <!-- jumper wires drawn on top, generated from JS -->
+                        <g id="bbWires"></g>
+
+                        <!-- Labels -->
+                        <text class="bb-text" x="100" y="314">Button: D2 → GND</text>
+                        <text class="bb-text" x="100" y="340" style="font-size:9.5px">Long LED leg (+) faces the
+                            resistor. Every cathode (−) goes to the GND rail.</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Controls + modes -->
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-head">
+                    <h2>Timing and hardware controls</h2>
+                    <button id="resetControlsBtn" class="link-btn" type="button">Reset to defaults</button>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="speedSlider">Cycle speed</label>
+                        <span class="control-value" id="speedValueLabel"></span>
+                    </div>
+                    <input id="speedSlider" type="range" min="0.5" max="2.5" step="0.1" value="1.0" />
+                    <div class="range-ends"><span>Slow</span><span>Fast</span></div>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="brightnessSlider">LED brightness</label>
+                        <span class="control-value" id="brightnessValueLabel"></span>
+                    </div>
+                    <input id="brightnessSlider" type="range" min="20" max="100" step="5" value="100" />
+                    <div class="range-ends"><span>Dim</span><span>Full</span></div>
+                </div>
+
+                <div class="switch-row">
+                    <div>
+                        <p id="soundLabel">Piezo sound</p>
+                        <p class="hint">Confirmation chirp and crosswalk ticks</p>
+                    </div>
+                    <button id="soundToggleBtn" class="switch" type="button" role="switch" aria-checked="true"
+                        aria-labelledby="soundLabel"></button>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="volumeSlider">Piezo volume</label>
+                        <span class="control-value" id="volumeValueLabel"></span>
+                    </div>
+                    <input id="volumeSlider" type="range" min="0" max="100" step="5" value="50" />
+                    <div class="range-ends"><span>Quiet</span><span>Loud</span></div>
+                </div>
+
+                <button id="sidebarWalkBtn" class="queue-btn" type="button">Queue a pedestrian crossing request</button>
+            </div>
+
+            <div class="card">
+                <h2>Intersection modes</h2>
+                <p class="card-sub">Pick a mode to test a different scenario.</p>
+                <ul class="ref-list" id="modeReferenceList"></ul>
+                <p class="note">Night caution and All-red are extras for the simulator. The sketch below covers the
+                    auto cycle and the crossing.</p>
+
+                <ul class="learn">
+                    <li><strong>Non-blocking <code>millis()</code> timers.</strong> There is no <code>delay()</code>, so
+                        the button is read hundreds of times a second, even during green.</li>
+                    <li><strong>Finite state machine.</strong> An <code>enum</code> of states means cars can never go
+                        from green straight to WALK.</li>
+                    <li><strong>Piezo <code>tone()</code> feedback.</strong> A chirp confirms the request and ticks
+                        count the crossing down, with no driver chip.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Code + wiring -->
+        <div class="card">
+            <h2>Wiring and sketch</h2>
+            <p class="card-sub">You need an Arduino Uno or Nano, a red, a yellow, a green and a blue or white LED,
+                4 resistors of 220 Ω, 1 push button, 1 piezo buzzer and jumper wires.</p>
+
+            <div class="table-scroll">
+                <table class="wiring">
+                    <thead>
+                        <tr>
+                            <th>Part</th>
+                            <th>Arduino pin</th>
+                            <th>In series</th>
+                            <th>Other side</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Red traffic LED</td>
+                            <td><code>D13</code></td>
+                            <td>220 Ω to LED anode (+)</td>
+                            <td>cathode (−) to GND</td>
+                        </tr>
+                        <tr>
+                            <td>Yellow traffic LED</td>
+                            <td><code>D12</code></td>
+                            <td>220 Ω to LED anode (+)</td>
+                            <td>cathode (−) to GND</td>
+                        </tr>
+                        <tr>
+                            <td>Green traffic LED</td>
+                            <td><code>D11</code></td>
+                            <td>220 Ω to LED anode (+)</td>
+                            <td>cathode (−) to GND</td>
+                        </tr>
+                        <tr>
+                            <td>Walk indicator LED</td>
+                            <td><code>D10</code></td>
+                            <td>220 Ω to LED anode (+)</td>
+                            <td>cathode (−) to GND</td>
+                        </tr>
+                        <tr>
+                            <td>Piezo buzzer</td>
+                            <td><code>D8</code> (tone)</td>
+                            <td>none (a passive piezo can be driven directly)</td>
+                            <td>GND</td>
+                        </tr>
+                        <tr>
+                            <td>Crosswalk push button</td>
+                            <td><code>D2</code> (INPUT_PULLUP)</td>
+                            <td>none</td>
+                            <td>GND</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note"><strong>Why 220 Ω:</strong> from a 5 V pin, the red, yellow and green LEDs each draw
+                roughly 12 to 14 mA and a blue or white LED about 8 mA, all under the Uno's 20 mA per-pin limit. Never
+                connect an LED without its resistor.</p>
+
+            <div class="code-head">
+                <h3>traffic_pedestrian.ino</h3>
+                <button id="copyCodeBtn" class="cta" type="button">Copy sketch</button>
+            </div>
+            <pre id="arduinoCodeBlock" tabindex="0"></pre>
+        </div>
+    </div>
+
+    <div id="statusBanner" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html"
+            style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        (function () {
+            'use strict';
+
+            // ---------- Modes and timings (match the sketch) ----------
+            const MODES = [
+                {
+                    id: 'auto', name: 'Auto cycle',
+                    description: 'Green, yellow, red on repeat. Press the crossing button at any time to queue a pedestrian phase.'
+                },
+                {
+                    id: 'pedestrian', name: 'Pedestrian crossing',
+                    description: 'Requests a crossing right now. Cars are stopped safely, the WALK light and countdown run, then traffic resumes.'
+                },
+                {
+                    id: 'night_caution', name: 'Night caution flash',
+                    description: 'Flashing yellow for a quiet intersection late at night.'
+                },
+                {
+                    id: 'emergency_red', name: 'Emergency all-red',
+                    description: 'Flashing red, like a four-way stop. Every vehicle must come to a complete halt.'
+                }
+            ];
+
+            const DURATIONS = {
+                CARS_GREEN: 5000,
+                CARS_GREEN_SHORT: 1500,   // green is cut to this once someone has asked to cross
+                CARS_YELLOW: 2000,
+                CARS_RED: 3500,
+                PED_WALK: 5000,
+                PED_FLASH_WARN: 2500,
+                FLASH_INTERVAL: 550
+            };
+            const DEBOUNCE_MS = 50;
+
+            const state = {
+                modeIndex: 0,
+                fsmState: 'CARS_GREEN',   // CARS_GREEN | CARS_YELLOW | CARS_RED | PED_WALK | PED_FLASH_WARN | FLASH_ON | FLASH_OFF
+                pedRequestQueued: false,
+                phaseElapsedMs: 0,
+                phaseDurationMs: DURATIONS.CARS_GREEN,
+                lastBeepSlot: -1,
+                speed: 1.0,
+                brightness: 100,
+                soundOn: true,
+                volume: 0.5,
+                pressCount: 0,
+                lastPressAt: -Infinity,
+                lastFrame: performance.now()
+            };
+
+            const $ = (id) => document.getElementById(id);
+            const els = {
+                stage: $('signalGrid'),
+                modeName: $('activeModeName'), modeDesc: $('activeModeDesc'),
+                fsmBadge: $('fsmStateBadge'), pedBadge: $('pedRequestBadge'), phaseTimer: $('phaseTimerLabel'),
+                lampRed: $('lampRed'), lampYellow: $('lampYellow'), lampGreen: $('lampGreen'),
+                dontBox: $('pedDontBox'), walkBox: $('pedWalkBox'),
+                countdownBox: $('countdownBox'), countdown: $('pedCountdownDisplay'),
+                waitLed: $('waitIndicatorLed'),
+                streetBtn: $('streetCrosswalkBtn'), sideBtn: $('sidebarWalkBtn'),
+                svg: $('breadboardSvg'), bbButton: $('bbButton'),
+                pinStates: $('pinStates'), d2State: $('d2State'), pressCount: $('buttonPressCount'),
+                modeButtons: $('modeButtonsGrid'), refList: $('modeReferenceList'),
+                speed: $('speedSlider'), speedLabel: $('speedValueLabel'),
+                bright: $('brightnessSlider'), brightLabel: $('brightnessValueLabel'),
+                soundToggle: $('soundToggleBtn'), volume: $('volumeSlider'), volumeLabel: $('volumeValueLabel'),
+                reset: $('resetControlsBtn'),
+                code: $('arduinoCodeBlock'), copy: $('copyCodeBtn'), toast: $('statusBanner')
+            };
+
+            let bbLeds = [];      // red, yellow, green, walk
+            let chips = [];       // D13, D12, D11, D10
+            let toneChip = null;  // D8
+            let bbPiezo = null;
+            let toastTimer = null;
+
+            // ---------- Piezo (Web Audio) ----------
+            let audioCtx = null;
+
+            function beep(freqHz, durationSec) {
+                // Show the piezo working on the breadboard even when muted: the pin is still toggling
+                if (bbPiezo) {
+                    bbPiezo.dataset.sound = '1';
+                    if (toneChip) toneChip.setAttribute('data-hi', '1');
+                    window.setTimeout(() => {
+                        bbPiezo.dataset.sound = '0';
+                        if (toneChip) toneChip.removeAttribute('data-hi');
+                    }, 90);
+                }
+                if (!state.soundOn || state.volume <= 0) return;
+                try {
+                    if (!audioCtx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (!AC) return;
+                        audioCtx = new AC();
+                    }
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freqHz, now);
+                    gain.gain.setValueAtTime(0.12 * state.volume, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + durationSec);
+                } catch (err) {
+                    // Audio can be blocked until the first click; ignore
+                }
+            }
+
+            // ---------- Breadboard (generated on one 14px hole grid) ----------
+            function buildBreadboard() {
+                const GX = (i) => 24 + 14 * i;
+                const xs = [];
+                for (let i = 0; i < 40; i++) xs.push(GX(i));
+                const rows = [100, 112];
+                for (let j = 0; j < 6; j++) rows.push(146 + 14 * j);
+                for (let k = 0; k < 6; k++) rows.push(262 + 14 * k);
+                let holes = '';
+                rows.forEach((y) => xs.forEach((x) => {
+                    holes += `<rect x="${x - 2}" y="${y - 2}" width="4" height="4" rx="1"/>`;
+                }));
+                $('bbHoles').innerHTML = holes;
+
+                const CHAINS = [
+                    { pin: 'D13', label: 'RED', rgb: '239,68,68', glow: 'glowRed', flange: '#2a1114', edge: '#120709', wire: '#e0573f' },
+                    { pin: 'D12', label: 'YELLOW', rgb: '245,158,11', glow: 'glowYellow', flange: '#2b1d08', edge: '#140d03', wire: '#e3c53d' },
+                    { pin: 'D11', label: 'GREEN', rgb: '16,185,129', glow: 'glowGreen', flange: '#0a2219', edge: '#04110c', wire: '#3da35d' },
+                    { pin: 'D10', label: 'WALK', rgb: '56,189,248', glow: 'glowSky', flange: '#0b1e2b', edge: '#050e15', wire: '#4a8cff' }
+                ];
+
+                // Header pins left to right; targets increase left to right so the jumpers never cross
+                const header = [
+                    { n: 'GND', color: '#3a3a42' }, { n: 'D2', color: '#aeb4ba' },
+                    { n: 'D13', color: CHAINS[0].wire }, { n: 'D12', color: CHAINS[1].wire },
+                    { n: 'D11', color: CHAINS[2].wire }, { n: 'D10', color: CHAINS[3].wire },
+                    { n: 'D8', color: '#8a6bd6' }
+                ];
+                const hx = (k) => 262 + 14 * k;
+                let pinsSvg = '';
+                let labelsSvg = '';
+                header.forEach((h, k) => {
+                    pinsSvg += `<rect x="${hx(k) - 3}" y="34" width="6" height="10" rx="1"/>`;
+                    labelsSvg += `<text transform="translate(${hx(k) + 3} 10) rotate(-90)">${h.n}</text>`;
+                });
+                $('headerPins').innerHTML = pinsSvg;
+                $('headerLabels').innerHTML = labelsSvg;
+
+                const wire = (d, color) =>
+                    `<path d="${d}" stroke="#000" stroke-opacity=".4" stroke-width="6.5"/>` +
+                    `<path d="${d}" stroke="${color}" stroke-width="4"/>`;
+                const drop = (k, x2, y2) => `M${hx(k)} 39 C${hx(k)} 70 ${x2} 70 ${x2} ${y2}`;
+
+                let wires = '';
+                const dots = [[94, 160], [66, 112], [38, 112], [94, 290], [514, 160], [542, 146], [542, 112]];
+                wires += wire(drop(0, 66, 112), header[0].color);               // Arduino GND -> GND rail
+                wires += wire(drop(1, 94, 160), header[1].color);               // D2 -> button
+                wires += wire('M94 290 C58 290 28 240 38 112', '#3a3a42');      // button -> GND rail
+
+                let chainsSvg = '';
+                CHAINS.forEach((c, n) => {
+                    const x = GX(11 + 6 * n);   // jumper / resistor leg 1 column
+                    const rx = x + 9;           // resistor body
+                    const xa = x + 42;          // resistor leg 2 and LED anode column
+                    const xc = x + 56;          // LED cathode column
+                    const cx = x + 49;          // LED centre
+
+                    wires += wire(drop(n + 2, x, 160), header[n + 2].color);
+                    wires += wire(`M${xc} 146 C${xc + 9} 134 ${xc + 9} 124 ${xc} 112`, '#3a3a42');
+                    dots.push([x, 160], [xc, 146], [xc, 112]);
+
+                    chainsSvg += `
+                        <g stroke="#b9b9c1" stroke-width="2.4" stroke-linecap="round">
+                            <line x1="${x}" y1="216" x2="${rx}" y2="216"/>
+                            <line x1="${rx + 24}" y1="216" x2="${xa}" y2="216"/>
+                        </g>
+                        <rect x="${rx}" y="210" width="24" height="12" rx="5" fill="#d9b98a" stroke="#a98a5c"/>
+                        <rect x="${rx + 3}" y="210" width="3" height="12" fill="#c0392b"/>
+                        <rect x="${rx + 8}" y="210" width="3" height="12" fill="#c0392b"/>
+                        <rect x="${rx + 13}" y="210" width="3" height="12" fill="#7a4a21"/>
+                        <rect x="${rx + 19}" y="210" width="3" height="12" fill="#c9a227"/>
+                        <text class="bb-text" x="${x + 21}" y="243" text-anchor="middle">220 Ω</text>
+                        <g class="bb-led" style="--rgb:${c.rgb}">
+                            <circle class="bb-glow" cx="${cx}" cy="188" r="40" fill="url(#${c.glow})"/>
+                            <circle cx="${cx}" cy="188" r="14" fill="${c.flange}" stroke="${c.edge}"/>
+                            <circle class="bb-dome" cx="${cx}" cy="188" r="11"/>
+                            <ellipse cx="${cx - 4}" cy="183" rx="3.6" ry="2.2" fill="#fff" opacity=".4"/>
+                            <text class="bb-text" x="${xa}" y="209" text-anchor="middle" style="font-size:9px">+</text>
+                            <text class="bb-text" x="${xc}" y="209" text-anchor="middle" style="font-size:9px">−</text>
+                        </g>
+                        <text class="bb-text" x="${x + 28}" y="282" text-anchor="middle">${c.label}</text>
+                        <text class="bb-text" x="${x + 28}" y="296" text-anchor="middle">${c.pin}</text>`;
+                });
+
+                // Piezo buzzer: + on D8 (column 514), - to the GND rail (column 542)
+                wires += wire(drop(6, 514, 160), header[6].color);
+                wires += wire('M542 146 C551 134 551 124 542 112', '#3a3a42');
+                chainsSvg += `
+                    <g id="bbPiezo" class="bb-piezo" data-sound="0">
+                        <g class="disc">
+                            <circle cx="528" cy="188" r="17" fill="#1d1d22" stroke="#0a0a0c" stroke-width="1.5"/>
+                            <circle cx="528" cy="188" r="11" fill="none" stroke="#3a3a44"/>
+                            <circle cx="528" cy="188" r="3" fill="#060607"/>
+                        </g>
+                        <g class="waves" fill="none" stroke="#5aa89a" stroke-width="2" stroke-linecap="round">
+                            <path d="M549 181 Q554 188 549 195"/>
+                            <path d="M555 176 Q564 188 555 200"/>
+                            <path d="M561 171 Q574 188 561 205"/>
+                        </g>
+                        <text class="bb-text" x="514" y="209" text-anchor="middle" style="font-size:9px">+</text>
+                        <text class="bb-text" x="542" y="209" text-anchor="middle" style="font-size:9px">−</text>
+                    </g>
+                    <text class="bb-text" x="528" y="282" text-anchor="middle">PIEZO</text>
+                    <text class="bb-text" x="528" y="296" text-anchor="middle">D8</text>`;
+
+                $('bbChains').innerHTML = chainsSvg;
+                $('bbWires').innerHTML =
+                    `<g fill="none" stroke-linecap="round">${wires}</g>` +
+                    `<g fill="#cfcfd6" stroke="#8d8d96" stroke-width=".8">${dots.map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3"/>`).join('')}</g>`;
+
+                bbLeds = Array.from($('bbChains').querySelectorAll('.bb-led'));
+                bbPiezo = $('bbPiezo');
+
+                // Live pin chips
+                const chipDefs = [['D13', 'c-red'], ['D12', 'c-yellow'], ['D11', 'c-green'], ['D10', 'c-walk'], ['D8 piezo', 'c-tone']];
+                els.pinStates.innerHTML = '<span class="lbl">Output pins:</span>';
+                chipDefs.forEach(([text, cls]) => {
+                    const chip = document.createElement('span');
+                    chip.className = `pinchip ${cls}`;
+                    chip.textContent = text;
+                    els.pinStates.appendChild(chip);
+                });
+                const all = Array.from(els.pinStates.querySelectorAll('.pinchip'));
+                chips = all.slice(0, 4);
+                toneChip = all[4];
+            }
+
+            // ---------- Mode UI ----------
+            function buildModeUI() {
+                MODES.forEach((mode, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'mode-btn';
+                    btn.textContent = mode.name;
+                    btn.addEventListener('click', () => selectMode(idx));
+                    els.modeButtons.appendChild(btn);
+
+                    const li = document.createElement('li');
+                    const title = document.createElement('strong');
+                    title.textContent = `${idx + 1}. ${mode.name}`;
+                    const text = document.createElement('span');
+                    text.textContent = mode.description;
+                    li.append(title, text);
+                    els.refList.appendChild(li);
+                });
+            }
+
+            function updateModeUI() {
+                const mode = MODES[state.modeIndex];
+                els.modeName.textContent = mode.name;
+                els.modeDesc.textContent = mode.description;
+                els.modeButtons.querySelectorAll('.mode-btn').forEach((b, i) =>
+                    b.setAttribute('aria-pressed', String(i === state.modeIndex)));
+                els.refList.querySelectorAll('li').forEach((li, i) => {
+                    if (i === state.modeIndex) li.setAttribute('aria-current', 'true');
+                    else li.removeAttribute('aria-current');
+                });
+            }
+
+            // ---------- State machine ----------
+            function enterFsmState(next, durationMs) {
+                state.fsmState = next;
+                state.phaseElapsedMs = 0;
+                state.phaseDurationMs = typeof durationMs === 'number' ? durationMs : (DURATIONS[next] || 3000);
+                state.lastBeepSlot = -1;
+            }
+
+            function greenDuration() {
+                return state.pedRequestQueued ? DURATIONS.CARS_GREEN_SHORT : DURATIONS.CARS_GREEN;
+            }
+
+            function selectMode(index) {
+                state.modeIndex = ((index % MODES.length) + MODES.length) % MODES.length;
+                const mode = MODES[state.modeIndex];
+                if (mode.id === 'auto') {
+                    state.pedRequestQueued = false;
+                    enterFsmState('CARS_GREEN', DURATIONS.CARS_GREEN);
+                } else if (mode.id === 'pedestrian') {
+                    queueCrossing(true);
+                } else {
+                    state.pedRequestQueued = false;
+                    enterFsmState('FLASH_ON', DURATIONS.FLASH_INTERVAL);
+                }
+                updateModeUI();
+                render();
+            }
+
+            function queueCrossing(fromModeButton) {
+                const mode = MODES[state.modeIndex];
+
+                // Leaving a flashing mode: go back to the normal cycle first
+                if (mode.id === 'night_caution' || mode.id === 'emergency_red') {
+                    state.modeIndex = 0;
+                    enterFsmState('CARS_GREEN', DURATIONS.CARS_GREEN_SHORT);
+                }
+                if (fromModeButton) state.modeIndex = 1;
+
+                if (state.fsmState === 'PED_WALK') {
+                    showToast('The WALK phase is already running.');
+                    return;
+                }
+
+                state.pedRequestQueued = true;
+                beep(1650, 0.055);
+
+                // Same rule as the sketch: once a request is queued, green lasts at most the short time
+                if (state.fsmState === 'CARS_GREEN') {
+                    state.phaseDurationMs = Math.min(state.phaseDurationMs, DURATIONS.CARS_GREEN_SHORT);
+                }
+                updateModeUI();
+                render();
+            }
+
+            function pressButton() {
+                const now = performance.now();
+                els.svg.classList.add('bb-pressed');
+                els.streetBtn.classList.add('is-pressed');
+                els.d2State.textContent = 'LOW';
+                window.setTimeout(() => {
+                    els.svg.classList.remove('bb-pressed');
+                    els.streetBtn.classList.remove('is-pressed');
+                    els.d2State.textContent = 'HIGH';
+                }, 140);
+
+                if (now - state.lastPressAt < DEBOUNCE_MS) return;
+                state.lastPressAt = now;
+                state.pressCount += 1;
+                els.pressCount.textContent = String(state.pressCount);
+                queueCrossing(false);
+            }
+
+            function step(dtMs) {
+                const mode = MODES[state.modeIndex];
+                state.phaseElapsedMs += dtMs * state.speed;
+
+                // Crosswalk ticks: once a second while walking, twice a second during the warning
+                if (state.fsmState === 'PED_WALK' || state.fsmState === 'PED_FLASH_WARN') {
+                    const slotMs = state.fsmState === 'PED_WALK' ? 1000 : 500;
+                    const slot = Math.floor(state.phaseElapsedMs / slotMs);
+                    if (slot !== state.lastBeepSlot) {
+                        state.lastBeepSlot = slot;
+                        if (state.fsmState === 'PED_WALK') beep(1950, 0.05);
+                        else beep(2450, 0.05);
+                    }
+                }
+
+                if (state.phaseElapsedMs < state.phaseDurationMs) return;
+
+                if (mode.id === 'night_caution' || mode.id === 'emergency_red') {
+                    enterFsmState(state.fsmState === 'FLASH_ON' ? 'FLASH_OFF' : 'FLASH_ON', DURATIONS.FLASH_INTERVAL);
+                    return;
+                }
+
+                switch (state.fsmState) {
+                    case 'CARS_GREEN':
+                        enterFsmState('CARS_YELLOW', DURATIONS.CARS_YELLOW);
+                        break;
+                    case 'CARS_YELLOW':
+                        if (state.pedRequestQueued) {
+                            state.pedRequestQueued = false;   // cars are now stopped, so the crossing can start
+                            enterFsmState('PED_WALK', DURATIONS.PED_WALK);
+                        } else {
+                            enterFsmState('CARS_RED', DURATIONS.CARS_RED);
+                        }
+                        break;
+                    case 'PED_WALK':
+                        enterFsmState('PED_FLASH_WARN', DURATIONS.PED_FLASH_WARN);
+                        break;
+                    default:   // CARS_RED or PED_FLASH_WARN
+                        if (state.modeIndex === 1) {
+                            state.modeIndex = 0;
+                            updateModeUI();
+                        }
+                        enterFsmState('CARS_GREEN', greenDuration());
+                        break;
+                }
+            }
+
+            // ---------- Rendering ----------
+            function render() {
+                const mode = MODES[state.modeIndex];
+                const factor = state.brightness / 100;
+                let redOn = false, yellowOn = false, greenOn = false, walkOn = false, dontOn = true;
+                let countdown = '--';
+                let tone = 'off';
+
+                if (mode.id === 'night_caution') {
+                    yellowOn = state.fsmState === 'FLASH_ON';
+                    dontOn = false;
+                } else if (mode.id === 'emergency_red') {
+                    redOn = state.fsmState === 'FLASH_ON';
+                    dontOn = redOn;
+                } else if (state.fsmState === 'CARS_GREEN') {
+                    greenOn = true;
+                } else if (state.fsmState === 'CARS_YELLOW') {
+                    yellowOn = true;
+                } else if (state.fsmState === 'CARS_RED') {
+                    redOn = true;
+                } else if (state.fsmState === 'PED_WALK') {
+                    redOn = true;
+                    walkOn = true;
+                    dontOn = false;
+                    const total = DURATIONS.PED_WALK + DURATIONS.PED_FLASH_WARN;
+                    countdown = String(Math.max(1, Math.ceil((total - state.phaseElapsedMs) / 1000))).padStart(2, '0');
+                    tone = 'walk';
+                } else if (state.fsmState === 'PED_FLASH_WARN') {
+                    redOn = true;
+                    const blink = Math.floor(state.phaseElapsedMs / 250) % 2 === 0;
+                    walkOn = blink;
+                    dontOn = !blink;
+                    countdown = String(Math.max(1, Math.ceil((DURATIONS.PED_FLASH_WARN - state.phaseElapsedMs) / 1000))).padStart(2, '0');
+                    tone = 'warn';
+                }
+
+                // Badges
+                els.fsmBadge.textContent = `STATE: ${state.fsmState}`;
+                const walking = state.fsmState.startsWith('PED_');
+                if (state.pedRequestQueued) {
+                    els.pedBadge.textContent = 'PED_REQ: QUEUED';
+                    els.pedBadge.dataset.state = 'queued';
+                } else if (walking) {
+                    els.pedBadge.textContent = 'PED_REQ: WALKING';
+                    els.pedBadge.dataset.state = 'walking';
+                } else {
+                    els.pedBadge.textContent = 'PED_REQ: NONE';
+                    els.pedBadge.dataset.state = 'none';
+                }
+                els.waitLed.dataset.on = state.pedRequestQueued ? '1' : '0';
+                els.phaseTimer.textContent =
+                    `PHASE REMAINING: ${(Math.max(0, state.phaseDurationMs - state.phaseElapsedMs) / 1000).toFixed(1)}s`;
+
+                // Lamps, breadboard LEDs and pin chips (red, yellow, green, walk)
+                const flags = [redOn, yellowOn, greenOn, walkOn];
+                const level = (i) => (flags[i] ? factor.toFixed(2) : '0');
+                els.lampRed.style.setProperty('--on', level(0));
+                els.lampYellow.style.setProperty('--on', level(1));
+                els.lampGreen.style.setProperty('--on', level(2));
+                bbLeds.forEach((led, i) => led.style.setProperty('--on', level(i)));
+                chips.forEach((chip, i) => {
+                    if (flags[i]) chip.setAttribute('data-hi', '1');
+                    else chip.removeAttribute('data-hi');
+                });
+
+                // Crosswalk unit
+                els.stage.style.setProperty('--b', factor.toFixed(2));
+                els.walkBox.dataset.on = walkOn ? '1' : '0';
+                els.dontBox.dataset.on = dontOn ? '1' : '0';
+                els.countdown.textContent = countdown;
+                els.countdownBox.dataset.tone = tone;
+            }
+
+            function loop(now) {
+                const dt = Math.min(100, now - state.lastFrame);
+                state.lastFrame = now;
+                step(dt);
+                render();
+                window.requestAnimationFrame(loop);
+            }
+
+            // ---------- Controls ----------
+            function updateLabels() {
+                els.speedLabel.textContent = `${state.speed.toFixed(1)}x`;
+                els.brightLabel.textContent = `${state.brightness}%`;
+                els.volumeLabel.textContent = `${Math.round(state.volume * 100)}%`;
+                els.soundToggle.setAttribute('aria-checked', String(state.soundOn));
+            }
+
+            function showToast(message) {
+                els.toast.textContent = message;
+                els.toast.classList.add('show');
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(() => els.toast.classList.remove('show'), 2400);
+            }
+
+            const ARDUINO_SKETCH = `// Arduino traffic light + pedestrian crossing (non-blocking state machine)
+// Hardware:
+//   Pin 13 -> 220 ohm resistor -> Red LED -> GND
+//   Pin 12 -> 220 ohm resistor -> Yellow LED -> GND
+//   Pin 11 -> 220 ohm resistor -> Green LED -> GND
+//   Pin 10 -> 220 ohm resistor -> Pedestrian WALK LED -> GND
+//   Pin 8  -> Piezo buzzer (+), other leg -> GND
+//   Pin 2  -> Push button (INPUT_PULLUP), other leg -> GND
+
+const int RED_PIN    = 13;
+const int YELLOW_PIN = 12;
+const int GREEN_PIN  = 11;
+const int WALK_PIN   = 10;
+const int PIEZO_PIN  = 8;
+const int BUTTON_PIN = 2;
+
+enum TrafficState {
+  CARS_GREEN,
+  CARS_YELLOW,
+  CARS_RED,
+  PED_WALK,
+  PED_FLASH_WARN
+};
+
+TrafficState currentState = CARS_GREEN;
+bool pedRequestQueued = false;
+
+unsigned long stateStartTime = 0;
+unsigned long lastDebounceTime = 0;
+unsigned long lastBeepTime = 0;
+int lastButtonReading = HIGH;
+int stableButtonState = HIGH;
+
+const unsigned long DEBOUNCE_DELAY   = 50;
+const unsigned long GREEN_DURATION   = 5000;
+const unsigned long SHORT_GREEN_TIME = 1500;
+const unsigned long YELLOW_DURATION  = 2000;
+const unsigned long RED_DURATION     = 3500;
+const unsigned long WALK_DURATION    = 5000;
+const unsigned long WARN_DURATION    = 2500;
+
+void setup() {
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(YELLOW_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(WALK_PIN, OUTPUT);
+  pinMode(PIEZO_PIN, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+  enterState(CARS_GREEN);
+}
+
+void enterState(TrafficState next) {
+  currentState = next;
+  stateStartTime = millis();
+
+  digitalWrite(RED_PIN,    (next == CARS_RED || next == PED_WALK || next == PED_FLASH_WARN) ? HIGH : LOW);
+  digitalWrite(YELLOW_PIN, (next == CARS_YELLOW) ? HIGH : LOW);
+  digitalWrite(GREEN_PIN,  (next == CARS_GREEN) ? HIGH : LOW);
+  digitalWrite(WALK_PIN,   (next == PED_WALK) ? HIGH : LOW);
+}
+
+void checkPedestrianButton() {
+  int reading = digitalRead(BUTTON_PIN);
+  if (reading != lastButtonReading) {
+    lastDebounceTime = millis();
+  }
+  if ((millis() - lastDebounceTime) > DEBOUNCE_DELAY) {
+    if (reading != stableButtonState) {
+      stableButtonState = reading;
+      if (stableButtonState == LOW && currentState != PED_WALK) {
+        pedRequestQueued = true;
+        tone(PIEZO_PIN, 1650, 60); // confirmation chirp
+      }
+    }
+  }
+  lastButtonReading = reading;
+}
+
+void loop() {
+  checkPedestrianButton();
+  unsigned long elapsed = millis() - stateStartTime;
+
+  switch (currentState) {
+    case CARS_GREEN: {
+      unsigned long target = pedRequestQueued ? SHORT_GREEN_TIME : GREEN_DURATION;
+      if (elapsed >= target) {
+        enterState(CARS_YELLOW);
+      }
+      break;
+    }
+
+    case CARS_YELLOW:
+      if (elapsed >= YELLOW_DURATION) {
+        if (pedRequestQueued) {
+          pedRequestQueued = false;
+          enterState(PED_WALK);
+        } else {
+          enterState(CARS_RED);
+        }
+      }
+      break;
+
+    case CARS_RED:
+      if (elapsed >= RED_DURATION) {
+        enterState(CARS_GREEN);
+      }
+      break;
+
+    case PED_WALK:
+      if (millis() - lastBeepTime >= 1000) {
+        lastBeepTime = millis();
+        tone(PIEZO_PIN, 1950, 50); // steady crosswalk tick
+      }
+      if (elapsed >= WALK_DURATION) {
+        enterState(PED_FLASH_WARN);
+      }
+      break;
+
+    case PED_FLASH_WARN:
+      // Blink the WALK LED every 250 ms as a warning before cars go again
+      digitalWrite(WALK_PIN, ((elapsed / 250) % 2 == 0) ? HIGH : LOW);
+      if (millis() - lastBeepTime >= 500) {
+        lastBeepTime = millis();
+        tone(PIEZO_PIN, 2450, 50); // faster warning tick
+      }
+      if (elapsed >= WARN_DURATION) {
+        enterState(CARS_GREEN);
+      }
+      break;
+  }
+}`;
+
+            function copySketch() {
+                const done = () => showToast('Sketch copied to clipboard');
+                const fallback = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = ARDUINO_SKETCH;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'absolute';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); done(); }
+                    catch (e) { showToast('Copy failed. Select the sketch and copy it manually.'); }
+                    document.body.removeChild(ta);
+                };
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(ARDUINO_SKETCH).then(done, fallback);
+                } else {
+                    fallback();
+                }
+            }
+
+            function init() {
+                buildBreadboard();
+                buildModeUI();
+                els.code.textContent = ARDUINO_SKETCH;
+                updateLabels();
+                selectMode(0);
+
+                els.bbButton.addEventListener('click', pressButton);
+                els.streetBtn.addEventListener('click', pressButton);
+                els.sideBtn.addEventListener('click', pressButton);
+
+                els.speed.addEventListener('input', (e) => {
+                    state.speed = parseFloat(e.target.value) || 1.0;
+                    updateLabels();
+                });
+                els.bright.addEventListener('input', (e) => {
+                    state.brightness = parseInt(e.target.value, 10) || 20;
+                    updateLabels();
+                    render();
+                });
+                els.volume.addEventListener('input', (e) => {
+                    state.volume = (parseInt(e.target.value, 10) || 0) / 100;
+                    updateLabels();
+                });
+                els.soundToggle.addEventListener('click', () => {
+                    state.soundOn = !state.soundOn;
+                    updateLabels();
+                    if (state.soundOn) beep(2000, 0.05);
+                });
+                els.reset.addEventListener('click', () => {
+                    state.speed = 1.0; state.brightness = 100; state.volume = 0.5; state.soundOn = true;
+                    els.speed.value = '1.0'; els.bright.value = '100'; els.volume.value = '50';
+                    updateLabels();
+                    render();
+                    showToast('Speed, brightness and sound reset');
+                });
+                els.copy.addEventListener('click', copySketch);
+
+                window.addEventListener('keydown', (e) => {
+                    if (e.code !== 'Space') return;
+                    const tag = e.target && e.target.tagName;
+                    // Leave Space alone when it would activate a focused control or edit text
+                    if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'A' || tag === 'SELECT' || tag === 'PRE') return;
+                    e.preventDefault();
+                    pressButton();
+                });
+
+                window.requestAnimationFrame(loop);
+            }
+
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+            else init();
+        })();
+    </script>
+</body>
+
+</html>
