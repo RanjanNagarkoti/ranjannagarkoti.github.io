@@ -1,0 +1,3498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-METZ5B5FQX');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
+        crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <title>Arduino Commercial Parking Manager — Ranjan Nagarkoti</title>
+    <meta name="description"
+        content="Interactive multi-level commercial parking simulator. 144 bays with Arduino ultrasonic sensor nodes, entry and exit gates, live occupancy, billing and alerts, all managed by one supervisor on one laptop. Includes node and gateway sketches.">
+
+    <!-- SEO Enhancements -->
+    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/arduino-commercial-parking-manager.html">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Arduino Commercial Parking Manager — Ranjan Nagarkoti">
+    <meta property="og:description"
+        content="Run a 3-level, 144-bay car park from one supervisor dashboard: ultrasonic bay sensors, barrier gates, billing, alerts and Arduino sketches.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/arduino-commercial-parking-manager.html">
+    <meta property="og:site_name" content="Ranjan Nagarkoti Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arduino Commercial Parking Manager — Ranjan Nagarkoti">
+    <meta name="twitter:description"
+        content="Run a 3-level, 144-bay car park from one supervisor dashboard: ultrasonic bay sensors, barrier gates, billing, alerts and Arduino sketches.">
+
+    <!-- Schema.org Structured Data for WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Arduino Commercial Parking Manager",
+      "description": "Interactive simulator of a multi-level commercial car park with ultrasonic bay sensors on an RS-485 bus, entry and exit barriers, billing, alerts and a single-laptop supervisor dashboard, with Arduino node and gateway sketches",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web-based",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ranjan Nagarkoti",
+        "url": "https://www.ranjannagarkoti.com.np/"
+      },
+      "datePublished": "2026-12-12",
+      "keywords": "arduino, smart parking, ultrasonic, rs-485, parking management, hc-sr04, dashboard, barrier gate"
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ranjannagarkoti.com.np/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.ranjannagarkoti.com.np/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Arduino Commercial Parking Manager",
+          "item": "https://www.ranjannagarkoti.com.np/arduino-commercial-parking-manager.html"
+        }
+      ]
+    }
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Same design tokens as index.html, tools.html and futsal-calculator.html */
+        :root {
+            --ink: #0f1720;
+            --panel: #161f2b;
+            --panel-line: #26313f;
+            --paper: #eeeae1;
+            --paper-dim: #a9b0ab;
+            --amber: #e8a33d;
+            --amber-light: #f0ae4c;
+            --teal: #5aa89a;
+            --red: #d97066;
+            --blue: #7fb0e0;
+            --radius: 10px;
+            --maxw: 1240px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Green self-healing cutting mat: 5 mm fine grid, bolder line every 5 cm, speckled PVC surface */
+        body {
+            margin: 0;
+            background-color: #24634a;
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, .12), transparent 60%),
+                linear-gradient(to right, rgba(255, 255, 255, .32) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .32) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(255, 255, 255, .11) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .11) 1px, transparent 1px),
+                radial-gradient(rgba(0, 0, 0, .12) 1px, transparent 1.2px);
+            background-size: 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px, 4px 4px;
+            color: var(--paper);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            margin: 0 0 .3em;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            color: var(--amber);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        canvas:focus-visible,
+        pre:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 28px 20px 48px;
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            text-decoration: none;
+            margin-bottom: 16px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 32, .9);
+            border: 1px solid var(--panel-line);
+        }
+
+        .back:hover {
+            color: var(--paper);
+        }
+
+        header.top {
+            margin-bottom: 18px;
+            padding: 18px 22px;
+            border-radius: var(--radius);
+            background: rgba(15, 23, 32, .92);
+            border: 1px solid var(--panel-line);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        header.top p {
+            color: var(--paper-dim);
+            max-width: 90ch;
+            margin: 6px 0 0;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--panel-line);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+            min-width: 0;
+        }
+
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .card .card-sub {
+            color: var(--paper-dim);
+            font-size: .85rem;
+            margin: 0 0 14px;
+            max-width: 90ch;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .grid-2>.card {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 860px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- KPI strip ---------- */
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .kpi {
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            background: rgba(22, 31, 43, .96);
+            border: 1px solid var(--panel-line);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kpi span {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--paper-dim);
+        }
+
+        .kpi strong {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .kpi em {
+            font-style: normal;
+            font-size: .76rem;
+            color: var(--paper-dim);
+        }
+
+        .kpi[data-tone="warn"] strong {
+            color: var(--amber-light);
+        }
+
+        .kpi[data-tone="crit"] strong {
+            color: #ff8a7d;
+        }
+
+        .kpi[data-tone="ok"] strong {
+            color: #7ee0b8;
+        }
+
+        /* ---------- Main grid ---------- */
+        .main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1060px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .main-grid .card {
+            margin-bottom: 0;
+        }
+
+        .side {
+            display: grid;
+            gap: 20px;
+        }
+
+        .floor-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 14px;
+            margin-bottom: 12px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: .88rem;
+            padding: 8px 14px;
+            border-radius: var(--radius);
+            border: 1px solid var(--panel-line);
+            background: transparent;
+            color: var(--paper);
+            cursor: pointer;
+            transition: .2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .tab[aria-selected="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #1a1206;
+        }
+
+        .tab small {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            font-weight: 500;
+            opacity: .85;
+        }
+
+        .tab[data-closed="1"] {
+            opacity: .6;
+            text-decoration: line-through;
+        }
+
+        .floor-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .field {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .82rem;
+            width: 170px;
+        }
+
+        .btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: .84rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: transparent;
+            color: var(--paper);
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .btn:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .btn[aria-pressed="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #1a1206;
+        }
+
+        .btn.danger:hover,
+        .btn.danger[aria-pressed="true"] {
+            border-color: #ef4444;
+            background: #b91c1c;
+            color: #fff;
+        }
+
+        .btn.small {
+            padding: 5px 10px;
+            font-size: .78rem;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--panel-line);
+            background: #232b36;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        #lotCanvas {
+            cursor: pointer;
+        }
+
+        .tip {
+            position: absolute;
+            pointer-events: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(10, 15, 22, .94);
+            border: 1px solid var(--panel-line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            color: var(--paper);
+            white-space: nowrap;
+            transform: translate(12px, 12px);
+            display: none;
+            z-index: 3;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            margin: 10px 2px 0;
+            font-size: .74rem;
+            color: var(--paper-dim);
+        }
+
+        .legend i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+            vertical-align: -1px;
+        }
+
+        .sim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 10px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--panel-line);
+        }
+
+        .sim-controls .lbl {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .7rem;
+            color: var(--paper-dim);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .sim-controls .grow {
+            flex: 1;
+            min-width: 150px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sim-controls .grow output {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--amber);
+            min-width: 38px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--amber);
+            cursor: pointer;
+        }
+
+        /* ---------- Switch ---------- */
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 999px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--paper-dim);
+            transition: transform .15s ease, background .15s ease;
+        }
+
+        .switch[aria-checked="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .switch[aria-checked="true"]::after {
+            transform: translateX(20px);
+            background: #1a1206;
+        }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--panel-line);
+        }
+
+        .switch-row p {
+            margin: 0;
+            font-size: .88rem;
+        }
+
+        .switch-row .hint {
+            font-size: .76rem;
+            color: var(--paper-dim);
+        }
+
+        /* ---------- Inspector ---------- */
+        .insp-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .insp-head strong {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--panel-line);
+            color: var(--paper-dim);
+            text-transform: uppercase;
+        }
+
+        .badge.st-free {
+            color: #86efac;
+            border-color: #166534;
+            background: rgba(34, 197, 94, .12);
+        }
+
+        .badge.st-occupied {
+            color: #fca5a5;
+            border-color: #991b1b;
+            background: rgba(239, 68, 68, .12);
+        }
+
+        .badge.st-reserved {
+            color: #fcd34d;
+            border-color: #92400e;
+            background: rgba(245, 158, 11, .12);
+        }
+
+        .badge.st-incoming {
+            color: #7dd3fc;
+            border-color: #075985;
+            background: rgba(56, 189, 248, .12);
+        }
+
+        .badge.st-closed {
+            color: #cbd5e1;
+            border-color: #475569;
+            background: rgba(100, 116, 139, .15);
+        }
+
+        .badge.st-fault {
+            color: #f0abfc;
+            border-color: #86198f;
+            background: rgba(217, 70, 239, .14);
+        }
+
+        dl.kv {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 5px 12px;
+            margin: 0 0 12px;
+            font-size: .82rem;
+        }
+
+        dl.kv dt {
+            color: var(--paper-dim);
+        }
+
+        dl.kv dd {
+            margin: 0;
+            text-align: right;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--paper);
+        }
+
+        .btnrow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .empty {
+            color: var(--paper-dim);
+            font-size: .84rem;
+            margin: 0;
+        }
+
+        /* ---------- Gates ---------- */
+        .gate {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .gate:last-child {
+            margin-bottom: 0;
+        }
+
+        .gate-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .gate-top strong {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+        }
+
+        .gate p {
+            margin: 0 0 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            color: var(--paper-dim);
+        }
+
+        .sign {
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #05070a;
+            border: 2px solid #222a34;
+            font-family: 'IBM Plex Mono', monospace;
+            color: #ffb347;
+            font-size: .8rem;
+            line-height: 1.5;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(255, 179, 71, .6);
+        }
+
+        .sign b {
+            font-weight: 500;
+        }
+
+        .sign.full {
+            color: #ff6b5e;
+            text-shadow: 0 0 8px rgba(255, 107, 94, .6);
+        }
+
+        /* ---------- Alerts ---------- */
+        .alerts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 8px;
+            max-height: 300px;
+            overflow: auto;
+        }
+
+        .alerts li {
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            font-size: .8rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4px 8px;
+            align-items: start;
+        }
+
+        .alerts li[data-sev="crit"] {
+            border-color: #991b1b;
+            background: rgba(239, 68, 68, .1);
+        }
+
+        .alerts li[data-sev="warn"] {
+            border-color: #92400e;
+            background: rgba(245, 158, 11, .09);
+        }
+
+        .alerts li[data-done="1"] {
+            opacity: .5;
+        }
+
+        .alerts time {
+            grid-column: 1 / -1;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            color: var(--paper-dim);
+        }
+
+        /* ---------- Occupancy ---------- */
+        .lvl-bars {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .lvl-bar {
+            display: grid;
+            grid-template-columns: 40px 1fr 90px;
+            gap: 10px;
+            align-items: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .76rem;
+            color: var(--paper-dim);
+        }
+
+        .track {
+            height: 12px;
+            border-radius: 999px;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #22c55e, #e8a33d 70%, #ef4444);
+            background-size: 100vw 100%;
+            transition: width .3s ease;
+        }
+
+        /* ---------- Pricing ---------- */
+        .control {
+            margin-top: 14px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 4px;
+            font-size: .88rem;
+        }
+
+        .control-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--amber);
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .split div {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+            font-size: .72rem;
+            color: var(--paper-dim);
+        }
+
+        .split strong {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .92rem;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* ---------- Tables ---------- */
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table.wiring {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .84rem;
+            min-width: 560px;
+        }
+
+        table.wiring th,
+        table.wiring td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--panel-line);
+            white-space: nowrap;
+        }
+
+        table.wiring th {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .78rem;
+            color: var(--paper-dim);
+            font-weight: 600;
+        }
+
+        table.wiring td:first-child {
+            color: #fff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+        }
+
+        .log-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        /* ---------- Bus monitor ---------- */
+        pre {
+            margin: 0;
+            padding: 14px;
+            overflow: auto;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+            border-radius: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .74rem;
+            line-height: 1.55;
+            color: var(--paper);
+            tab-size: 2;
+        }
+
+        #busMonitor {
+            height: 250px;
+            color: #86efac;
+        }
+
+        #busMonitor .cmd {
+            color: #fcd34d;
+        }
+
+        #busMonitor .bad {
+            color: #fca5a5;
+        }
+
+        .nodes {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .node-row {
+            display: grid;
+            grid-template-columns: 30px 1fr;
+            gap: 8px;
+            align-items: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            color: var(--paper-dim);
+        }
+
+        .node-chips {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 4px;
+        }
+
+        .node-chip {
+            height: 20px;
+            border-radius: 5px;
+            border: 1px solid #166534;
+            background: rgba(34, 197, 94, .2);
+            cursor: pointer;
+            padding: 0;
+            font-size: .62rem;
+            color: #bbf7d0;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .node-chip[data-off="1"] {
+            border-color: #991b1b;
+            background: rgba(239, 68, 68, .3);
+            color: #fecaca;
+        }
+
+        /* ---------- Architecture ---------- */
+        .arch svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            min-width: 700px;
+        }
+
+        .arch text {
+            font-family: 'IBM Plex Mono', monospace;
+            fill: #eeeae1;
+        }
+
+        .bom {
+            margin: 14px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 8px 18px;
+            font-size: .84rem;
+            color: var(--paper-dim);
+        }
+
+        .bom strong {
+            color: var(--paper);
+            font-weight: 500;
+        }
+
+        .note {
+            font-size: .8rem;
+            color: var(--paper-dim);
+            margin-top: 12px;
+        }
+
+        .note strong {
+            color: var(--paper);
+        }
+
+        code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .8em;
+            color: var(--amber);
+        }
+
+        .code-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 20px 0 10px;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border: 0;
+            border-radius: var(--radius);
+            font-family: 'Space Grotesk';
+            font-weight: 600;
+            font-size: .9rem;
+            background: var(--amber);
+            color: #1a1206;
+            cursor: pointer;
+            transition: .2s ease;
+            margin-left: auto;
+        }
+
+        .cta:hover {
+            background: var(--amber-light);
+        }
+
+        #codeBlock {
+            max-height: 440px;
+            color: var(--paper);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--amber);
+            color: #1a1206;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-size: .88rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .15s ease;
+            z-index: 10;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        footer {
+            width: fit-content;
+            max-width: calc(100% - 40px);
+            margin: 0 auto 32px;
+            padding: 10px 18px;
+            text-align: center;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 32, .92);
+            border: 1px solid var(--panel-line);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <a class="back" href="../tools.html">← Back to tools</a>
+        <header class="top">
+            <h1>Arduino Commercial Parking Manager</h1>
+            <p>A three-level, 144-bay car park run by one supervisor on one laptop. Every bay has an overhead HC-SR04
+                sensor and a red and green light. Small Arduino Nano nodes read four bays each and report over RS-485 to
+                a
+                gateway, which feeds this dashboard. Watch cars arrive, get a bay, park and pay, then click any bay,
+                close
+                a level, set prices or run an evacuation drill.</p>
+        </header>
+
+        <section class="kpis" aria-label="Key figures">
+            <div class="kpi" id="kOcc"><span>Occupied</span><strong id="kpiOcc">0 / 144</strong><em
+                    id="kpiOccSub">0%</em></div>
+            <div class="kpi" id="kFree"><span>Free spaces</span><strong id="kpiFree">0</strong><em
+                    id="kpiFreeSub">standard, EV, accessible</em></div>
+            <div class="kpi"><span>Revenue (session)</span><strong id="kpiRev">Rs 0</strong><em id="kpiRevSub">0
+                    exits</em></div>
+            <div class="kpi"><span>Average stay</span><strong id="kpiStay">—</strong><em id="kpiStaySub">no exits
+                    yet</em></div>
+            <div class="kpi" id="kAlerts"><span>Active alerts</span><strong id="kpiAlerts">0</strong><em
+                    id="kpiAlertsSub">all clear</em></div>
+            <div class="kpi"><span>Building clock</span><strong id="kpiClock">Mon 08:30</strong><em id="kpiClockSub">30×
+                    real time</em></div>
+        </section>
+
+        <div class="main-grid">
+            <!-- Floor plan -->
+            <div class="card">
+                <div class="floor-head">
+                    <div class="tabs" id="levelTabs" role="tablist" aria-label="Parking level"></div>
+                    <div class="floor-tools">
+                        <input class="field" id="plateSearch" type="text" placeholder="Find plate, e.g. 5821"
+                            aria-label="Find a vehicle by plate number">
+                        <button class="btn" id="plateGo" type="button">Find</button>
+                        <button class="btn" id="levelCloseBtn" type="button" aria-pressed="false">Close this
+                            level</button>
+                    </div>
+                </div>
+
+                <div class="canvas-wrap" id="canvasWrap">
+                    <canvas id="lotCanvas" width="1080" height="560"
+                        aria-label="Top-down view of the selected parking level. Click a bay to inspect it."></canvas>
+                    <div class="tip" id="tip"></div>
+                </div>
+
+                <div class="legend" aria-label="Legend">
+                    <span><i style="background:#22c55e"></i>Free</span>
+                    <span><i style="background:#ef4444"></i>Occupied</span>
+                    <span><i style="background:#f59e0b"></i>Reserved</span>
+                    <span><i style="background:#38bdf8"></i>Guided to a car</span>
+                    <span><i style="background:#6b7280"></i>Closed</span>
+                    <span><i style="background:#d946ef"></i>Sensor fault</span>
+                    <span><i style="background:#1f2937;border:1px solid #475569"></i>Node offline</span>
+                    <span>EV = charging bay · ACC = accessible · RES = reserved permit</span>
+                </div>
+
+                <div class="sim-controls">
+                    <span class="lbl">Clock</span>
+                    <button class="btn" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+                    <span id="speedBtns" role="group" aria-label="Simulation speed"
+                        style="display:inline-flex;gap:6px"></span>
+                    <div class="grow">
+                        <span class="lbl">Demand</span>
+                        <input id="demandSlider" type="range" min="0.2" max="2" step="0.1" value="0.8"
+                            aria-label="Arrival demand">
+                        <output id="demandOut">0.8×</output>
+                    </div>
+                    <button class="btn" id="fillBtn" type="button">Fill lot to 90%</button>
+                    <button class="btn danger" id="evacBtn" type="button" aria-pressed="false">Evacuation drill</button>
+                </div>
+            </div>
+
+            <!-- Side column -->
+            <aside class="side">
+                <div class="card">
+                    <h2>Selected bay</h2>
+                    <div id="inspector">
+                        <p class="empty">Click a bay on the floor plan, or search a plate, to see its sensor reading,
+                            vehicle and controls.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Gates and guidance</h2>
+                    <div class="sign" id="entrySign">LOT SIGN</div>
+                    <div id="gates"></div>
+                </div>
+
+                <div class="card">
+                    <div class="log-head" style="margin-bottom:8px">
+                        <h2 style="margin:0">Alerts</h2>
+                        <span>
+                            <button class="btn small" id="ackAllBtn" type="button">Acknowledge all</button>
+                        </span>
+                    </div>
+                    <ul class="alerts" id="alerts">
+                        <li><span>No alerts yet.</span></li>
+                    </ul>
+                    <div class="switch-row">
+                        <div>
+                            <p id="alertSoundLabel">Alert tone</p>
+                            <p class="hint">Short beep for new warnings</p>
+                        </div>
+                        <button id="alertSoundBtn" class="switch" type="button" role="switch" aria-checked="false"
+                            aria-labelledby="alertSoundLabel"></button>
+                    </div>
+                    <div class="control">
+                        <div class="control-row">
+                            <label for="alertVol">Tone volume</label>
+                            <span class="control-value" id="alertVolOut">30%</span>
+                        </div>
+                        <input id="alertVol" type="range" min="0" max="100" step="5" value="30">
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Occupancy</h2>
+                <p class="card-sub">What the supervisor sees, based on the sensors. The chart shows the last 24 hours at
+                    5 minute steps.</p>
+                <div class="lvl-bars" id="lvlBars"></div>
+                <div class="canvas-wrap">
+                    <canvas id="histCanvas" width="640" height="190"
+                        aria-label="Occupancy over the last 24 hours"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Pricing and revenue</h2>
+                <p class="card-sub">Fees are worked out at the exit barrier from the entry time on the ticket.</p>
+                <div class="control" style="margin-top:0">
+                    <div class="control-row"><label for="rateSlider">Rate per hour</label><span class="control-value"
+                            id="rateOut"></span></div>
+                    <input id="rateSlider" type="range" min="10" max="150" step="5" value="40">
+                </div>
+                <div class="control">
+                    <div class="control-row"><label for="graceSlider">Free grace period</label><span
+                            class="control-value" id="graceOut"></span></div>
+                    <input id="graceSlider" type="range" min="0" max="60" step="5" value="15">
+                </div>
+                <div class="control">
+                    <div class="control-row"><label for="maxSlider">Daily maximum</label><span class="control-value"
+                            id="maxOut"></span></div>
+                    <input id="maxSlider" type="range" min="100" max="1000" step="50" value="400">
+                </div>
+                <div class="control">
+                    <div class="control-row"><label for="overSlider">Overstay alert after</label><span
+                            class="control-value" id="overOut"></span></div>
+                    <input id="overSlider" type="range" min="2" max="12" step="1" value="6">
+                </div>
+                <div class="split" id="revSplit"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="log-head">
+                <div>
+                    <h2 style="margin:0">Vehicle log</h2>
+                    <p class="card-sub" style="margin:2px 0 0" id="logSub">Most recent exits.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <label class="switch-row"
+                        style="margin:0;padding:0;border:0;gap:8px;font-size:.8rem;color:var(--paper-dim)">
+                        Random faults
+                        <button id="faultsBtn" class="switch" type="button" role="switch" aria-checked="true"
+                            aria-label="Random faults"></button>
+                    </label>
+                    <button class="btn" id="csvBtn" type="button">Export CSV</button>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table class="wiring">
+                    <thead>
+                        <tr>
+                            <th>Plate</th>
+                            <th>Type</th>
+                            <th>Bay</th>
+                            <th>In</th>
+                            <th>Out</th>
+                            <th>Stay</th>
+                            <th>Fee</th>
+                            <th>Paid by</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logRows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>RS-485 bus monitor</h2>
+                <p class="card-sub">The gateway polls one node at a time. Each frame carries the four distances in cm
+                    (0 means no echo) and an XOR checksum. Yellow lines are commands from the supervisor.</p>
+                <pre id="busMonitor" aria-live="off"></pre>
+            </div>
+            <div class="card">
+                <h2>Bay nodes</h2>
+                <p class="card-sub">36 Arduino Nano nodes, 12 per level. Click a node to jump to its first bay. Red
+                    means
+                    the gateway has stopped hearing it.</p>
+                <div class="nodes" id="nodeGrid"></div>
+            </div>
+        </div>
+
+        <div class="card arch">
+            <h2>How one laptop runs the whole car park</h2>
+            <p class="card-sub">Sensors are cheap and dumb, nodes are small, and a single gateway turns 144 bays into a
+                stream of lines the laptop can read over USB.</p>
+            <div class="table-scroll">
+                <svg viewBox="0 0 900 270" role="img"
+                    aria-label="Block diagram: ultrasonic sensors feed Arduino Nano bay nodes, which connect over three RS-485 trunks to an Arduino Mega gateway, which connects over USB to the supervisor laptop. The gateway also drives the barrier relays and the guidance sign.">
+                    <defs>
+                        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                            orient="auto-start-reverse">
+                            <path d="M0 0 L10 5 L0 10 z" fill="#e8a33d" />
+                        </marker>
+                    </defs>
+                    <g stroke-width="2" fill="none">
+                        <rect x="14" y="60" width="150" height="86" rx="10" fill="#161f2b" stroke="#5aa89a" />
+                        <rect x="206" y="40" width="200" height="126" rx="10" fill="#161f2b" stroke="#5aa89a" />
+                        <rect x="494" y="56" width="170" height="94" rx="10" fill="#161f2b" stroke="#e8a33d" />
+                        <rect x="716" y="56" width="170" height="94" rx="10" fill="#161f2b" stroke="#e8a33d" />
+                        <rect x="458" y="188" width="242" height="62" rx="10" fill="#161f2b" stroke="#7fb0e0" />
+                        <path d="M164 103 H206" stroke="#e8a33d" marker-end="url(#arr)" />
+                        <path d="M406 80 H494" stroke="#e8a33d" marker-end="url(#arr)" />
+                        <path d="M406 103 H494" stroke="#e8a33d" marker-end="url(#arr)" />
+                        <path d="M406 126 H494" stroke="#e8a33d" marker-end="url(#arr)" />
+                        <path d="M664 103 H716" stroke="#e8a33d" marker-end="url(#arr)" />
+                        <path d="M579 150 V188" stroke="#7fb0e0" marker-end="url(#arr)" />
+                    </g>
+                    <g font-size="12">
+                        <text x="26" y="86" font-weight="700" font-size="13">HC-SR04 × 4</text>
+                        <text x="26" y="106">overhead, 2.5 m</text>
+                        <text x="26" y="124">one per bay</text>
+                        <text x="218" y="66" font-weight="700" font-size="13">Bay node × 12 per level</text>
+                        <text x="218" y="88">Arduino Nano</text>
+                        <text x="218" y="106">74HC595 for 8 LEDs</text>
+                        <text x="218" y="124">MAX485 to the bus</text>
+                        <text x="218" y="146">address set by DIP switch</text>
+                        <text x="504" y="82" font-weight="700" font-size="13">Gateway</text>
+                        <text x="504" y="102">Arduino Mega 2560</text>
+                        <text x="504" y="120">Serial1-3 = 3 trunks</text>
+                        <text x="504" y="138">Serial0 = USB</text>
+                        <text x="726" y="82" font-weight="700" font-size="13">Supervisor laptop</text>
+                        <text x="726" y="102">this dashboard</text>
+                        <text x="726" y="120">reads JSON lines</text>
+                        <text x="726" y="138">sends L and G commands</text>
+                        <text x="470" y="212" font-weight="700" font-size="13">Gate controller</text>
+                        <text x="470" y="230">barrier relays, loop detectors,</text>
+                        <text x="470" y="244">ticket printer, LED sign</text>
+                    </g>
+                    <g font-size="11" fill="#a9b0ab">
+                        <text x="410" y="72">L1 trunk</text>
+                        <text x="410" y="95">L2 trunk</text>
+                        <text x="410" y="118">L3 trunk</text>
+                        <text x="672" y="96">USB</text>
+                        <text x="672" y="110">115200</text>
+                    </g>
+                    <text x="14" y="186" font-size="11" fill="#a9b0ab">RS-485: one twisted pair per level, 9600 baud,
+                        120 Ω at both ends</text>
+                    <text x="14" y="204" font-size="11" fill="#a9b0ab">Each trunk carries up to 32 nodes. This car park
+                        uses 12 per level.</text>
+                </svg>
+            </div>
+
+            <ul class="bom">
+                <li><strong>Per level (48 bays):</strong> 48 HC-SR04, 12 Arduino Nano, 12 × 74HC595, 12 MAX485 modules.
+                </li>
+                <li><strong>Lights:</strong> 48 red and 48 green LEDs with 96 resistors of 220 Ω (red and green together
+                    look amber for reserved).</li>
+                <li><strong>Cabling:</strong> CAT6 per level, one pair for A and B, one pair for 12 V, a 5 V regulator
+                    at every node.</li>
+                <li><strong>Control room:</strong> 1 Arduino Mega 2560, 3 MAX485 modules, a relay board and a USB cable
+                    to the laptop.</li>
+                <li><strong>Node polling:</strong> 36 nodes, one poll about every 45 ms, so the dashboard refreshes
+                    every bay roughly every 1.6 seconds.</li>
+                <li><strong>Sensor logic:</strong> a bay counts as occupied when 3 readings in a row are under 180 cm
+                    (ceiling 250 cm, car roof about 100 cm).</li>
+            </ul>
+            <p class="note"><strong>On a real laptop</strong> the browser reads the gateway with the Web Serial API
+                (<code>navigator.serial</code>), splits the stream on new lines and parses each JSON object. This page
+                generates the same frames itself so you can see what the supervisor would see.</p>
+
+            <div class="code-tabs">
+                <button class="btn" id="tabNode" type="button" aria-pressed="true">bay_node.ino (Nano)</button>
+                <button class="btn" id="tabGateway" type="button" aria-pressed="false">gateway.ino (Mega 2560)</button>
+                <button class="cta" id="copyCodeBtn" type="button">Copy sketch</button>
+            </div>
+            <pre id="codeBlock" tabindex="0"></pre>
+        </div>
+    </div>
+
+    <div id="statusBanner" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html"
+            style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        (function () {
+            'use strict';
+
+            const $ = (id) => document.getElementById(id);
+            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+            const rand = (a, b) => a + Math.random() * (b - a);
+            const randInt = (a, b) => Math.floor(rand(a, b + 1));
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            const mod = (v, m) => ((v % m) + m) % m;
+            const pad = (n, w = 2) => String(n).padStart(w, '0');
+            const TAU = Math.PI * 2;
+            function angDiff(a, b) { return mod(a - b + Math.PI, TAU) - Math.PI; }
+
+            // =====================================================================
+            // Layout of one level (all three levels share it)
+            // =====================================================================
+            const W = 1080, H = 560;
+            const LEVELS = 3, COLS = 12, ROW_IDS = ['A', 'B', 'C', 'D'];
+            const BX0 = 130, BX1 = 870, BW = (BX1 - BX0) / COLS, BAY_H = 80;
+            // axis: -1 = nose points up, +1 = nose points down. open = y of the open edge facing the aisle.
+            const ROWS = {
+                A: { y: 60, open: 140, axis: -1, aisle: 1 },
+                B: { y: 215, open: 215, axis: 1, aisle: 1 },
+                C: { y: 295, open: 375, axis: -1, aisle: 2 },
+                D: { y: 450, open: 450, axis: 1, aisle: 2 }
+            };
+
+            // One-way loop around the building: east along aisle 2, north up the right side,
+            // west along aisle 1, south down the left side.
+            const LX0 = 75, LX1 = 925, LY0 = 178, LY1 = 412, R = 40;
+            const ARC = Math.PI * R / 2, HZ = LX1 - LX0 - 2 * R, VT = LY1 - LY0 - 2 * R;
+            const S1 = HZ, S2 = S1 + ARC, S3 = S2 + VT, S4 = S3 + ARC, S5 = S4 + HZ, S6 = S5 + ARC, S7 = S6 + VT;
+            const LOOP_LEN = S7 + ARC;
+            const S_UP = S2 + (LY1 - R - 330);       // ramp up portal on the right side
+            const S_DOWN = S6 + (300 - (LY0 + R));   // ramp down portal on the left side
+            const S_EX = S2 + (LY1 - R - 250);       // exit branch on the right side
+
+            function arcPt(cx, cy, th) {
+                return { x: cx + R * Math.cos(th), y: cy + R * Math.sin(th), a: Math.atan2(-Math.cos(th), Math.sin(th)) };
+            }
+
+            function loopPoint(s) {
+                s = mod(s, LOOP_LEN);
+                if (s < S1) return { x: LX0 + R + s, y: LY1, a: 0 };
+                if (s < S2) return arcPt(LX1 - R, LY1 - R, Math.PI / 2 - (s - S1) / R);
+                if (s < S3) return { x: LX1, y: LY1 - R - (s - S2), a: -Math.PI / 2 };
+                if (s < S4) return arcPt(LX1 - R, LY0 + R, -(s - S3) / R);
+                if (s < S5) return { x: LX1 - R - (s - S4), y: LY0, a: Math.PI };
+                if (s < S6) return arcPt(LX0 + R, LY0 + R, -Math.PI / 2 - (s - S5) / R);
+                if (s < S7) return { x: LX0, y: LY0 + R + (s - S6), a: Math.PI / 2 };
+                return arcPt(LX0 + R, LY1 - R, Math.PI - (s - S7) / R);
+            }
+
+            function sOnLane(aisle, x) {
+                const cx = clamp(x, LX0 + R, LX1 - R);
+                return aisle === 2 ? cx - (LX0 + R) : S4 + (LX1 - R - cx);
+            }
+
+            // =====================================================================
+            // Bays and nodes
+            // =====================================================================
+            const bays = [];
+            const bayById = new Map();
+            const nodes = [];
+
+            function bayType(level, row, i) {
+                if (row === 'D' && i < 2) return 'acc';
+                if (level === 1 && row === 'A' && i >= 10) return 'acc';
+                if (level === 1 && (row === 'C' || row === 'D') && i >= 10) return 'ev';
+                if (level === 2 && row === 'D' && i >= 10) return 'ev';
+                if (level === 1 && row === 'A' && i < 4) return 'res';
+                if (level === 2 && row === 'A' && i < 2) return 'res';
+                return 'std';
+            }
+
+            function buildBays() {
+                for (let level = 1; level <= LEVELS; level++) {
+                    let idx = 0;
+                    for (let n = 0; n < 12; n++) {
+                        nodes.push({ id: `L${level}N${pad(n + 1)}`, level, n: n + 1, online: true, alarm: false, misses: 0, bays: [], offlineUntil: 0 });
+                    }
+                    ROW_IDS.forEach((row) => {
+                        const rd = ROWS[row];
+                        for (let i = 0; i < COLS; i++) {
+                            const x = BX0 + i * BW;
+                            const cx = x + BW / 2;
+                            const cy = rd.y + BAY_H / 2;
+                            const laneY = rd.aisle === 1 ? LY0 : LY1;
+                            const node = nodes[nodes.length - 12 + Math.floor(idx / 4)];
+                            const p0x = rd.aisle === 2 ? clamp(cx - 62, LX0 + R + 3, LX1 - R) : clamp(cx + 62, LX0 + R, LX1 - R - 3);
+                            const b = {
+                                id: `L${level}-${row}${pad(i + 1)}`, level, row, i, type: bayType(level, row, i),
+                                x, y: rd.y, w: BW, h: BAY_H, cx, cy, axis: rd.axis, aisle: rd.aisle, laneY, openY: rd.open,
+                                p0: { x: p0x, y: laneY }, ctrl: { x: cx, y: laneY }, e: { x: cx, y: rd.open },
+                                sApp: sOnLane(rd.aisle, p0x), sLane: sOnLane(rd.aisle, cx),
+                                node, slot: idx % 4,
+                                car: null, assignedTo: null, reservedFor: null, closed: false,
+                                hwFault: false, timeouts: 0, sensorAlarm: false,
+                                cm: 250, hits: 0, occ: false,
+                                seenOcc: false, seenCm: 250, seenPlate: null, occSince: null, seenType: null, violation: false,
+                                pingAt: -9999, nextRead: rand(0, 250)
+                            };
+                            bays.push(b);
+                            bayById.set(b.id, b);
+                            node.bays.push(b);
+                            idx++;
+                        }
+                    });
+                }
+            }
+
+            // =====================================================================
+            // Vehicles and paths
+            // =====================================================================
+            const COLORS = ['#e5e7eb', '#9ca3af', '#374151', '#dc2626', '#2563eb', '#0ea5e9', '#d97706', '#15803d', '#7c3aed', '#92400e', '#f3f4f6'];
+            const cars = [];
+            let carSeq = 0;
+
+            function shade(hex, amt) {
+                const n = parseInt(hex.slice(1), 16);
+                const f = (v) => clamp(Math.round(v + (amt > 0 ? (255 - v) * amt : v * amt)), 0, 255);
+                return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
+            }
+
+            function makePlate() {
+                return `BA ${randInt(1, 99)} ${pick(['PA', 'CHA', 'KHA', 'JA', 'SA', 'GA'])} ${randInt(1000, 9999)}`;
+            }
+
+            function makeCar() {
+                const r = Math.random();
+                const type = r < 0.84 ? 'car' : r < 0.94 ? 'ev' : r < 0.97 ? 'pwd' : 'staff';
+                const color = pick(COLORS);
+                return {
+                    id: ++carSeq, plate: makePlate(), type, color, dark: shade(color, -0.32), light: shade(color, 0.28),
+                    rogue: type === 'car' && Math.random() < 0.05,
+                    level: 1, x: -100, y: LY1, ang: 0, speed: 0,
+                    state: 'queue', path: [], si: 0, sd: 0, go: false, atGate: null, rev: false, turn: 0, braking: false,
+                    bay: null, dwell: 0, entryT: 0, leaveAt: 0, parkedAt: 0, evacAt: 0, stuck: 0, ghostUntil: 0,
+                    rampLeft: 0, ramp: null, fade: 1, bill: null
+                };
+            }
+
+            // ---- path segments ----
+            function segLine(x0, y0, x1, y1, o = {}) {
+                return Object.assign({ k: 'line', x0, y0, x1, y1, len: Math.hypot(x1 - x0, y1 - y0), ang: Math.atan2(y1 - y0, x1 - x0) }, o);
+            }
+
+            function segLoop(s0, len, o = {}) {
+                return Object.assign({ k: 'loop', s0, len }, o);
+            }
+
+            function segQuad(p0, c, p1, o = {}) {
+                const ds = [0], ts = [0];
+                let px = p0.x, py = p0.y, total = 0;
+                const N = 20;
+                for (let i = 1; i <= N; i++) {
+                    const t = i / N, u = 1 - t;
+                    const x = u * u * p0.x + 2 * u * t * c.x + t * t * p1.x;
+                    const y = u * u * p0.y + 2 * u * t * c.y + t * t * p1.y;
+                    total += Math.hypot(x - px, y - py);
+                    ds.push(total); ts.push(t);
+                    px = x; py = y;
+                }
+                const cross = (c.x - p0.x) * (p1.y - c.y) - (c.y - p0.y) * (p1.x - c.x);
+                return Object.assign({ k: 'quad', p0, c, p1, ds, ts, len: total, turn: cross > 0 ? 1 : -1 }, o);
+            }
+
+            function posOnSeg(s, d) {
+                d = clamp(d, 0, s.len);
+                if (s.k === 'line') {
+                    const t = s.len ? d / s.len : 0;
+                    return { x: s.x0 + (s.x1 - s.x0) * t, y: s.y0 + (s.y1 - s.y0) * t, a: s.ang };
+                }
+                if (s.k === 'loop') return loopPoint(s.s0 + d);
+                let lo = 0, hi = s.ds.length - 1;
+                while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s.ds[m] <= d) lo = m; else hi = m; }
+                const span = s.ds[hi] - s.ds[lo] || 1;
+                const t = s.ts[lo] + (s.ts[hi] - s.ts[lo]) * ((d - s.ds[lo]) / span), u = 1 - t;
+                const x = u * u * s.p0.x + 2 * u * t * s.c.x + t * t * s.p1.x;
+                const y = u * u * s.p0.y + 2 * u * t * s.c.y + t * t * s.p1.y;
+                const dx = 2 * u * (s.c.x - s.p0.x) + 2 * t * (s.p1.x - s.c.x);
+                const dy = 2 * u * (s.c.y - s.p0.y) + 2 * t * (s.p1.y - s.c.y);
+                return { x, y, a: Math.atan2(dy, dx) };
+            }
+
+            function toBaySegs(fromS, bay) {
+                const segs = [];
+                const len = mod(bay.sApp - fromS, LOOP_LEN);
+                if (len > 0.5) segs.push(segLoop(fromS, len));
+                segs.push(segQuad(bay.p0, bay.ctrl, bay.e, { v: 48 }));
+                segs.push(segLine(bay.e.x, bay.e.y, bay.cx, bay.cy, { v: 34, end: 'park' }));
+                return segs;
+            }
+
+            function exitSegs(fromS) {
+                return [
+                    segLoop(fromS, mod(S_EX - fromS, LOOP_LEN)),
+                    segQuad({ x: LX1, y: 250 }, { x: LX1, y: LY0 }, { x: 990, y: LY0 }, { v: 55 }),
+                    segLine(990, LY0, 1200, LY0, { v: 70, stop: { d: 6, gate: 'exit' }, end: 'gone' })
+                ];
+            }
+
+            function pathFromEntry(bay) {
+                if (bay.level === 1) return toBaySegs(0, bay);
+                const up = segLoop(0, S_UP);
+                up.ramp = { to: bay.level, after: toBaySegs(S_UP, bay) };
+                return [up];
+            }
+
+            function pathToExit(c, bay) {
+                const segs = [segLine(bay.cx, bay.cy, bay.cx, bay.laneY, { rev: true, v: 30 })];
+                if (c.level === 1) return segs.concat(exitSegs(bay.sLane));
+                const down = segLoop(bay.sLane, mod(S_DOWN - bay.sLane, LOOP_LEN));
+                down.ramp = { to: 1, after: exitSegs(S_DOWN) };
+                segs.push(down);
+                return segs;
+            }
+
+            function setPath(c, segs) {
+                c.path = segs; c.si = 0; c.sd = 0; c.go = false; c.atGate = null;
+            }
+
+            // =====================================================================
+            // Global state
+            // =====================================================================
+            const sim = { t: 8.5 * 3600, speed: 30, paused: false, nextArrival: 0, nextSample: 0, nextFault: 0 };
+            const state = {
+                level: 1, selected: null, hover: null,
+                demand: 0.8, emergency: false, autoFaults: true,
+                pending: 0, levelClosed: [false, false, false, false],
+                rate: 40, grace: 15, dailyMax: 400, overstayH: 6, evRate: 25, fine: 500,
+                alertSound: false, alertVol: 0.3, lastFrame: performance.now(), uiTimer: 0, pollTimer: 0, pollIdx: 0,
+                nextPing: 0, mouse: null
+            };
+            const stats = {
+                entries: 0, exits: 0, turnedAway: 0, balked: 0, sumMins: 0,
+                revFees: 0, revEv: 0, revFines: 0, byMethod: { QR: 0, Cash: 0, Card: 0 }
+            };
+            const history = [];
+            const exitLog = [];
+            const allLog = [];
+            const alerts = [];
+            let alertSeq = 0;
+            const busLines = [];
+            let busDirty = true;
+            let toastTimer = null;
+
+            const gates = {
+                entry: { name: 'entry', label: 'Entry gate', x: 40, mode: 'auto', fault: false, arm: 0, target: 0, serving: null, phase: 'idle', timer: 0, msg: 'Idle', flash: 0 },
+                exit: { name: 'exit', label: 'Exit gate', x: 1030, mode: 'auto', fault: false, arm: 0, target: 0, serving: null, phase: 'idle', timer: 0, msg: 'Idle', flash: 0 }
+            };
+
+            // =====================================================================
+            // Clock and arrivals
+            // =====================================================================
+            const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            function clockStr(t, secs) {
+                const day = Math.floor(t / 86400), s = Math.floor(t % 86400);
+                const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+                return `${DAYS[day % 7]} ${pad(hh)}:${pad(mm)}${secs ? ':' + pad(ss) : ''}`;
+            }
+            function hm(t) { const s = Math.floor(t % 86400); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}`; }
+            function durStr(mins) {
+                mins = Math.max(0, Math.round(mins));
+                return mins >= 60 ? `${Math.floor(mins / 60)}h ${pad(mins % 60)}m` : `${mins}m`;
+            }
+
+            function arrivalRate(h) {
+                if (h < 6) return 3;
+                if (h < 8) return 18;
+                if (h < 10) return 60;
+                if (h < 12) return 34;
+                if (h < 14) return 38;
+                if (h < 17) return 28;
+                if (h < 19) return 48;
+                if (h < 22) return 16;
+                return 5;
+            }
+
+            function scheduleArrival() {
+                const rate = arrivalRate((sim.t % 86400) / 3600) * state.demand;
+                const mean = 3600 / Math.max(0.5, rate);
+                sim.nextArrival = sim.t - Math.log(1 - Math.random()) * mean;
+            }
+
+            function dwellSeconds() {
+                const r = Math.random();
+                let m;
+                if (r < 0.22) m = rand(15, 50);
+                else if (r < 0.72) m = rand(60, 200);
+                else if (r < 0.97) m = rand(240, 540);
+                else m = rand(840, 1300);
+                return m * 60;
+            }
+
+            // =====================================================================
+            // Assignment and billing
+            // =====================================================================
+            function assignable(b) {
+                return !b.closed && !b.car && !b.assignedTo && !b.reservedFor && !state.levelClosed[b.level] &&
+                    !b.sensorAlarm && !b.node.alarm && b.node.online;
+            }
+
+            function costToBay(b) {
+                const s = b.level === 1 ? mod(b.sApp, LOOP_LEN) : mod(b.sApp - S_UP, LOOP_LEN);
+                return (b.level - 1) * 5000 + s;
+            }
+
+            function bestOf(list) {
+                let best = null, bc = Infinity;
+                list.forEach((b) => { const c = costToBay(b); if (c < bc) { bc = c; best = b; } });
+                return best;
+            }
+
+            function assignBay(c) {
+                if (c.rogue) {
+                    const rogue = bays.filter((b) => (b.type === 'acc' || b.type === 'ev' || b.type === 'res') && assignable(b));
+                    if (rogue.length) return bestOf(rogue);
+                }
+                const prefs = c.type === 'ev' ? ['ev', 'std'] : c.type === 'pwd' ? ['acc', 'std'] : c.type === 'staff' ? ['res', 'std'] : ['std'];
+                for (const t of prefs) {
+                    const list = bays.filter((b) => b.type === t && assignable(b));
+                    if (list.length) return bestOf(list);
+                }
+                return null;
+            }
+
+            function lotFullFor(typeKey) {
+                const probe = { type: typeKey, rogue: false };
+                return !assignBay(probe);
+            }
+
+            function computeBill(c) {
+                const mins = Math.max(0, (sim.t - c.entryT) / 60);
+                let fee = 0;
+                const days = Math.floor(mins / 1440), rem = mins - days * 1440;
+                if (days > 0 || rem > state.grace) {
+                    fee = days * state.dailyMax + Math.min(state.dailyMax, state.rate * Math.ceil(rem / 60));
+                }
+                const bay = c.lastBay;
+                let ev = 0, fine = 0;
+                if (bay && bay.type === 'ev' && c.type === 'ev') ev = Math.ceil(mins / 60) * state.evRate;
+                if (c.violated) fine = state.fine;
+                const r = Math.random();
+                const method = r < 0.55 ? 'QR' : r < 0.8 ? 'Cash' : 'Card';
+                return { mins, fee, ev, fine, total: fee + ev + fine, method };
+            }
+
+            // =====================================================================
+            // Alerts
+            // =====================================================================
+            let audioCtx = null;
+            function beepAlert(sev) {
+                if (!state.alertSound || state.alertVol <= 0) return;
+                try {
+                    if (!audioCtx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (!AC) return;
+                        audioCtx = new AC();
+                    }
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const t = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(sev === 'crit' ? 1200 : 880, t);
+                    g.gain.setValueAtTime(0.12 * state.alertVol, t);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + (sev === 'crit' ? 0.3 : 0.16));
+                    osc.connect(g); g.connect(audioCtx.destination);
+                    osc.start(t); osc.stop(t + 0.32);
+                } catch (e) { /* audio blocked until a click */ }
+            }
+
+            function raise(key, sev, text, bayId) {
+                if (alerts.some((a) => a.key === key && !a.done)) return;
+                alerts.unshift({ id: ++alertSeq, key, sev, text, bayId: bayId || null, t: sim.t, ack: false, done: false });
+                if (alerts.length > 60) alerts.pop();
+                beepAlert(sev);
+                uiDirty.alerts = true;
+            }
+
+            function resolveAlert(key) {
+                alerts.forEach((a) => { if (a.key === key && !a.done) { a.done = true; uiDirty.alerts = true; } });
+            }
+
+            const uiDirty = { alerts: true, inspector: true, gates: true, log: true };
+
+            // =====================================================================
+            // Bus monitor
+            // =====================================================================
+            function busPush(text, cls) {
+                busLines.push({ text, cls });
+                if (busLines.length > 14) busLines.shift();
+                busDirty = true;
+            }
+
+            function xorSum(s) { let x = 0; for (let i = 0; i < s.length; i++) x ^= s.charCodeAt(i); return pad(x.toString(16).toUpperCase()); }
+
+            function busCommand(b) {
+                const n = b.node;
+                const modes = n.bays.map((x) => (x.closed ? 2 : x.reservedFor ? 1 : 0)).join('');
+                busPush(`> L${n.level},${n.n},${modes}`, 'cmd');
+            }
+
+            // =====================================================================
+            // Sensors and polling
+            // =====================================================================
+            function pointInCar(c, px, py) {
+                const dx = px - c.x, dy = py - c.y, cs = Math.cos(c.ang), sn = Math.sin(c.ang);
+                const lx = dx * cs + dy * sn, ly = -dx * sn + dy * cs;
+                return Math.abs(lx) <= 29 && Math.abs(ly) <= 16;
+            }
+
+            function carOverBay(b) {
+                for (let i = 0; i < cars.length; i++) {
+                    const c = cars[i];
+                    if (c.level !== b.level || c.state === 'ramp' || c.state === 'gone' || c.state === 'queue') continue;
+                    if (pointInCar(c, b.cx, b.cy)) return c;
+                }
+                return null;
+            }
+
+            function readSensor(b, now) {
+                b.pingAt = now;
+                if (!b.node.online) return;
+                let cm;
+                if (b.hwFault) cm = 0;
+                else if (carOverBay(b)) cm = Math.round(rand(96, 108));
+                else cm = Math.round(rand(246, 254));
+                b.cm = cm;
+                if (cm === 0) {
+                    b.timeouts++;
+                    if (b.timeouts >= 4 && !b.sensorAlarm) b.sensorAlarm = true;
+                } else {
+                    b.timeouts = 0;
+                    b.sensorAlarm = false;
+                }
+                const isCar = cm > 0 && cm < 180;
+                if (isCar && b.hits < 3) b.hits++;
+                if (!isCar && b.hits > 0) b.hits--;
+                if (b.hits === 3) b.occ = true;
+                if (b.hits === 0) b.occ = false;
+            }
+
+            function pollNode(node) {
+                const addr = node.n;
+                if (!node.online) {
+                    node.misses++;
+                    busPush(`L${node.level} ?${addr}  -- no reply (${node.misses})`, 'bad');
+                    if (node.misses >= 3 && !node.alarm) {
+                        node.alarm = true;
+                        raise(`node:${node.id}`, 'crit', `Node ${node.id} stopped answering. Bays ${node.bays[0].id} to ${node.bays[3].id} are blind.`, node.bays[0].id);
+                        node.bays.forEach((b) => { b.seenCm = 0; });
+                    }
+                    return;
+                }
+                node.misses = 0;
+                if (node.alarm) { node.alarm = false; resolveAlert(`node:${node.id}`); }
+                const cms = node.bays.map((b) => b.cm);
+                const body = `${addr},${cms.join(',')}`;
+                busPush(`L${node.level} $${body}*${xorSum(body)}`, '');
+                node.bays.forEach((b) => {
+                    b.seenCm = b.cm;
+                    if (b.sensorAlarm) raise(`sensor:${b.id}`, 'crit', `No echo from ${b.id}. Sensor cable or HC-SR04 fault.`, b.id);
+                    else resolveAlert(`sensor:${b.id}`);
+                    if (b.occ && !b.seenOcc) {
+                        b.seenOcc = true;
+                        b.occSince = sim.t;
+                        const c = cars.find((x) => x.bay === b && x.state === 'parked') || b.car;
+                        b.seenPlate = c ? c.plate : null;
+                        b.seenType = c ? c.type : null;
+                        if (c) checkViolation(b, c);
+                    } else if (!b.occ && b.seenOcc) {
+                        b.seenOcc = false;
+                        b.occSince = null;
+                        b.seenPlate = null;
+                        b.seenType = null;
+                        if (b.violation) { b.violation = false; resolveAlert(`viol:${b.id}`); }
+                        resolveAlert(`over:${b.id}`);
+                    }
+                    if (b.seenOcc && b.occSince !== null && sim.t - b.occSince > state.overstayH * 3600) {
+                        raise(`over:${b.id}`, 'warn', `Overstay: ${b.seenPlate || 'vehicle'} in ${b.id} for ${durStr((sim.t - b.occSince) / 60)}.`, b.id);
+                    }
+                });
+                uiDirty.inspector = true;
+            }
+
+            function checkViolation(b, c) {
+                let bad = false, why = '';
+                if (b.type === 'acc' && c.type !== 'pwd') { bad = true; why = 'accessible bay without a permit'; }
+                else if (b.type === 'ev' && c.type !== 'ev') { bad = true; why = 'EV charging bay by a non-EV car'; }
+                else if (b.type === 'res' && c.type !== 'staff') { bad = true; why = 'reserved permit bay'; }
+                else if (b.reservedFor && c.type !== 'staff') { bad = true; why = 'a bay held by the supervisor'; }
+                if (bad) {
+                    b.violation = true;
+                    c.violated = true;
+                    raise(`viol:${b.id}`, 'warn', `${c.plate} is parked in ${why} (${b.id}).`, b.id);
+                }
+            }
+
+            // =====================================================================
+            // Gates
+            // =====================================================================
+            function turnAway(c, reason) {
+                c.state = 'turnaway';
+                c.go = true; c.atGate = null;
+                c.ghostUntil = Infinity;
+                setPath(c, [segLine(c.x, c.y, -170, c.y, { rev: true, v: 55, end: 'gone' })]);
+                c.go = true;
+                stats.turnedAway++;
+                busPush(`# ${c.plate} refused at entry (${reason})`, 'bad');
+            }
+
+            function stepGate(name, g, dt) {
+                g.arm = clamp(g.arm + clamp(g.target - g.arm, -dt * 1.3, dt * 1.3), 0, 1);
+                g.flash = Math.max(0, g.flash - dt);
+                const forcedOpen = g.mode === 'open' || (name === 'exit' && state.emergency);
+                if (!g.serving) {
+                    let best = null;
+                    for (const c of cars) {
+                        if (c.atGate === name && !c.go && c.state !== 'gone' && (!best || c.x > best.x)) best = c;
+                    }
+                    if (best) {
+                        g.serving = best;
+                        g.phase = 'read';
+                        g.timer = name === 'entry' ? 1.3 : (state.emergency ? 0.3 : 2.0);
+                        g.flash = 0.5;
+                        g.msg = name === 'entry' ? `Reading plate ${best.plate}` : `Reading ticket ${best.plate}`;
+                        if (name === 'exit') {
+                            best.lastBay = best.lastBay || best.bay;
+                            g.bill = state.emergency ? { mins: (sim.t - best.entryT) / 60, fee: 0, ev: 0, fine: 0, total: 0, method: 'EVAC' } : computeBill(best);
+                        }
+                        uiDirty.gates = true;
+                    } else {
+                        g.target = (!g.fault && forcedOpen) ? 1 : 0;
+                        if (g.msg !== 'Idle' && g.mode === 'auto') { g.msg = 'Idle'; uiDirty.gates = true; }
+                        return;
+                    }
+                }
+                const c = g.serving;
+                if (c.state === 'gone') { g.serving = null; g.phase = 'idle'; return; }
+                if (g.phase === 'read') {
+                    g.timer -= dt;
+                    if (g.timer > 0) return;
+                    if (name === 'entry') {
+                        const locked = state.emergency || g.mode === 'closed';
+                        if (locked) { turnAway(c, state.emergency ? 'evacuation' : 'gate closed'); g.serving = null; g.phase = 'idle'; g.msg = 'Refused'; uiDirty.gates = true; return; }
+                        const bay = assignBay(c);
+                        if (!bay) { turnAway(c, 'lot full'); g.serving = null; g.phase = 'idle'; g.msg = 'Lot full'; uiDirty.gates = true; return; }
+                        bay.assignedTo = c;
+                        c.bay = bay;
+                        c.path.push(...pathFromEntry(bay));
+                        g.msg = `Ticket printed. Go to ${bay.id}`;
+                        busPush(`# ${c.plate} -> ${bay.id}`, 'cmd');
+                        if (!g.fault && g.mode !== 'open' && state.autoFaults && Math.random() < 0.012) {
+                            g.fault = true;
+                            raise('gate:entry', 'crit', 'Entry barrier is jammed. Clear the fault or lift it by hand.');
+                        }
+                    } else {
+                        g.msg = g.bill.method === 'EVAC' ? 'Evacuation: fee waived' : `Rs ${g.bill.total} paid by ${g.bill.method}`;
+                        if (!g.fault && state.autoFaults && Math.random() < 0.012) {
+                            g.fault = true;
+                            raise('gate:exit', 'crit', 'Exit barrier is jammed. Cars are queuing. Clear the fault.');
+                        }
+                    }
+                    g.phase = 'opening';
+                    uiDirty.gates = true;
+                }
+                if (g.phase === 'opening') {
+                    const blocked = g.fault || (name === 'exit' && g.mode === 'closed' && !state.emergency);
+                    g.target = blocked ? 0 : 1;
+                    if (!blocked && g.arm > 0.95) {
+                        c.go = true;
+                        if (name === 'entry') {
+                            c.entryT = sim.t;
+                            c.state = 'drive';
+                            stats.entries++;
+                        } else {
+                            finishExitBilling(c, g.bill);
+                        }
+                        g.phase = 'passing';
+                    }
+                    return;
+                }
+                if (g.phase === 'passing') {
+                    if (c.x > g.x + 44) { g.phase = 'closing'; g.timer = 0.5; }
+                    return;
+                }
+                if (g.phase === 'closing') {
+                    g.timer -= dt;
+                    if (g.timer <= 0) {
+                        g.target = forcedOpen ? 1 : 0;
+                        g.serving = null;
+                        g.phase = 'idle';
+                        uiDirty.gates = true;
+                    }
+                }
+            }
+
+            function finishExitBilling(c, bill) {
+                stats.exits++;
+                stats.sumMins += bill.mins;
+                stats.revFees += bill.fee;
+                stats.revEv += bill.ev;
+                stats.revFines += bill.fine;
+                if (stats.byMethod[bill.method] !== undefined) stats.byMethod[bill.method] += bill.total;
+                const rec = {
+                    plate: c.plate, type: c.type, bay: c.lastBay ? c.lastBay.id : '-', inT: c.entryT, outT: sim.t,
+                    mins: bill.mins, fee: bill.total, method: bill.method, ev: bill.ev, fine: bill.fine
+                };
+                exitLog.unshift(rec);
+                if (exitLog.length > 12) exitLog.pop();
+                allLog.push(rec);
+                if (allLog.length > 3000) allLog.shift();
+                uiDirty.log = true;
+            }
+
+            // =====================================================================
+            // Car motion
+            // =====================================================================
+            const V_LOOP = 82, ACC = 120, BRK = 260, TURN = 3.6;
+
+            function motionScale() {
+                return clamp(0.9 + Math.log10(Math.max(1, sim.speed)) * 0.6, 0.9, 2);
+            }
+
+            function obstacleLimit(c, seg, vt, dt) {
+                const now = performance.now();
+                if (c.ghostUntil > now) return vt;
+                const m = c.ang + (seg.rev ? Math.PI : 0), cs = Math.cos(m), sn = Math.sin(m);
+                let lim = vt;
+                for (let i = 0; i < cars.length; i++) {
+                    const o = cars[i];
+                    if (o === c || o.level !== c.level || o.state === 'ramp' || o.state === 'gone') continue;
+                    const dx = o.x - c.x, dy = o.y - c.y;
+                    if (dx * dx + dy * dy > 14400) continue;
+                    const f = dx * cs + dy * sn, l = -dx * sn + dy * cs;
+                    if (f > 0 && f < 110 && Math.abs(l) < (o.state === 'parked' ? 20 : 26)) {
+                        lim = Math.min(lim, Math.max(0, (f - 60) / 50) * vt);
+                    }
+                }
+                if (lim < 2 && c.speed < 2) c.stuck += dt; else c.stuck = 0;
+                if (c.stuck > 7) { c.ghostUntil = now + 3000; c.stuck = 0; }
+                return lim;
+            }
+
+            function startRamp(c, ramp) {
+                c.state = 'ramp';
+                c.ramp = ramp;
+                c.rampLeft = 1.4 + 1.8 * Math.abs(ramp.to - c.level);
+                c.speed = 0;
+            }
+
+            function leaveRamp(c) {
+                const ramp = c.ramp;
+                c.level = ramp.to;
+                const wasLeaving = c.bay === null || c.leaving;
+                c.state = wasLeaving ? 'leave' : 'drive';
+                setPath(c, ramp.after);
+                const p = posOnSeg(c.path[0], 0);
+                c.x = p.x; c.y = p.y; c.ang = p.a; c.speed = 30;
+                c.ramp = null;
+            }
+
+            function finishPath(c, end) {
+                if (end === 'park') {
+                    c.state = 'parked';
+                    c.speed = 0;
+                    c.ang = c.bay.axis < 0 ? -Math.PI / 2 : Math.PI / 2;
+                    c.x = c.bay.cx; c.y = c.bay.cy;
+                    c.bay.car = c;
+                    c.bay.assignedTo = null;
+                    c.parkedAt = sim.t;
+                    c.leaveAt = sim.t + c.dwell;
+                    c.evacAt = performance.now() + rand(600, 26000);
+                    c.rev = false; c.turn = 0; c.braking = false;
+                } else {
+                    c.state = 'gone';
+                }
+            }
+
+            function stepCar(c, dt, ms) {
+                if (c.state === 'gone') return;
+                if (c.state === 'parked') {
+                    if (sim.t >= c.leaveAt || (state.emergency && performance.now() >= c.evacAt)) startLeaving(c);
+                    return;
+                }
+                if (c.state === 'ramp') {
+                    c.rampLeft -= dt;
+                    if (c.rampLeft <= 0) leaveRamp(c);
+                    return;
+                }
+                let seg = c.path[c.si];
+                if (!seg) { finishPath(c, 'gone'); return; }
+                const holding = !!(seg.stop && !c.go && c.sd >= seg.stop.d - 0.01);
+                c.atGate = holding ? seg.stop.gate : null;
+                let vt = (seg.v || V_LOOP) * (seg.k === 'loop' || !seg.v ? ms : 1);
+                vt = holding ? 0 : Math.min(vt, obstacleLimit(c, seg, vt, dt));
+                c.speed += clamp(vt - c.speed, -BRK * dt, ACC * dt);
+                const p = posOnSeg(seg, c.sd);
+                const tgt = seg.rev ? p.a + Math.PI : p.a;
+                const err = angDiff(tgt, c.ang);
+                c.ang += clamp(err, -TURN * dt, TURN * dt);
+                const slow = Math.max(0.12, 1 - Math.abs(err) / 1.1);
+                if (!holding) c.sd += c.speed * slow * dt;
+                if (seg.stop && !c.go && c.sd > seg.stop.d) c.sd = seg.stop.d;
+                c.braking = holding || vt < c.speed - 6;
+                c.rev = !!seg.rev;
+                c.turn = seg.k === 'quad' ? seg.turn : 0;
+                while (c.sd >= seg.len) {
+                    c.sd -= seg.len;
+                    if (seg.ramp) { startRamp(c, seg.ramp); return; }
+                    const end = seg.end;
+                    c.si++;
+                    if (end) { finishPath(c, end); return; }
+                    seg = c.path[c.si];
+                    if (!seg) { finishPath(c, 'gone'); return; }
+                }
+                const q = posOnSeg(seg, c.sd);
+                c.x = q.x; c.y = q.y;
+                if (c.state === 'turnaway' && c.x < -10) c.fade = clamp((c.x + 120) / 110, 0, 1);
+            }
+
+            function startLeaving(c) {
+                const bay = c.bay;
+                if (!bay) { c.state = 'gone'; return; }
+                bay.car = null;
+                c.lastBay = bay;
+                c.leaving = true;
+                c.state = 'leave';
+                c.bay = null;
+                setPath(c, pathToExit(c, bay));
+                c.speed = 0;
+            }
+
+            // =====================================================================
+            // Spawning
+            // =====================================================================
+            function spawnCar() {
+                const c = makeCar();
+                c.dwell = dwellSeconds();
+                c.state = 'queue';
+                setPath(c, [segLine(-100, LY1, LX0 + R, LY1, { v: 70, stop: { d: 108, gate: 'entry' } })]);
+                cars.push(c);
+                return c;
+            }
+
+            function entryClear() {
+                return !cars.some((c) => c.level === 1 && c.state === 'queue' && c.x < -35 && c.x > -190);
+            }
+
+            function populate(fraction) {
+                const target = Math.round(bays.length * fraction);
+                let guard = 0;
+                while (bays.filter((b) => b.car).length < target && guard++ < 600) {
+                    const c = makeCar();
+                    c.rogue = false;
+                    const bay = assignBay(c);
+                    if (!bay) break;
+                    const elapsed = rand(5, 260) * 60;
+                    c.dwell = Math.max(elapsed + 600, dwellSeconds());
+                    c.entryT = sim.t - elapsed;
+                    c.bay = bay; c.level = bay.level;
+                    c.x = bay.cx; c.y = bay.cy;
+                    c.ang = bay.axis < 0 ? -Math.PI / 2 : Math.PI / 2;
+                    c.state = 'parked';
+                    c.parkedAt = c.entryT;
+                    c.leaveAt = c.entryT + c.dwell;
+                    c.evacAt = performance.now() + rand(600, 26000);
+                    bay.car = c;
+                    cars.push(c);
+                    // let the sensors confirm it straight away
+                    bay.cm = 100; bay.hits = 3; bay.occ = true; bay.seenOcc = true; bay.seenCm = 100;
+                    bay.occSince = c.entryT; bay.seenPlate = c.plate; bay.seenType = c.type;
+                    stats.entries++;
+                }
+            }
+
+            // =====================================================================
+            // Faults
+            // =====================================================================
+            function randomFaults() {
+                if (!state.autoFaults) return;
+                const r = Math.random();
+                if (r < 0.05) {
+                    const b = pick(bays.filter((x) => !x.hwFault));
+                    b.hwFault = true;
+                    b.faultUntil = sim.t + rand(10, 40) * 60;
+                } else if (r < 0.085) {
+                    const n = pick(nodes.filter((x) => x.online));
+                    n.online = false;
+                    n.offlineUntil = sim.t + rand(6, 20) * 60;
+                }
+                nodes.forEach((n) => { if (!n.online && n.offlineUntil && sim.t > n.offlineUntil) { n.online = true; n.offlineUntil = 0; } });
+                bays.forEach((b) => { if (b.hwFault && b.faultUntil && sim.t > b.faultUntil) { b.hwFault = false; b.faultUntil = 0; } });
+            }
+
+            // =====================================================================
+            // Status helpers
+            // =====================================================================
+            function ledState(b) {
+                if (!b.node.online) return 'off';
+                if (b.sensorAlarm) return 'fault';
+                if (b.closed || state.levelClosed[b.level]) return 'closed';
+                if (b.occ) return 'occupied';
+                if (b.reservedFor || b.type === 'res') return 'reserved';
+                if (b.assignedTo) return 'incoming';
+                return 'free';
+            }
+
+            function seenStatus(b) {
+                if (b.node.alarm) return 'fault';
+                if (b.sensorAlarm) return 'fault';
+                if (b.closed || state.levelClosed[b.level]) return 'closed';
+                if (b.seenOcc) return 'occupied';
+                if (b.reservedFor || b.type === 'res') return 'reserved';
+                if (b.assignedTo) return 'incoming';
+                return 'free';
+            }
+
+            const TYPE_NAME = { std: 'Standard', acc: 'Accessible', ev: 'EV charging', res: 'Reserved permit' };
+
+            function levelStats(level) {
+                let total = 0, occ = 0, free = 0, closed = 0, fault = 0;
+                bays.forEach((b) => {
+                    if (b.level !== level) return;
+                    total++;
+                    const s = seenStatus(b);
+                    if (s === 'occupied') occ++;
+                    else if (s === 'closed') closed++;
+                    else if (s === 'fault') fault++;
+                    else if (s === 'free' && b.type !== 'res') free++;
+                });
+                return { total, occ, free, closed, fault };
+            }
+
+            // =====================================================================
+            // Canvas
+            // =====================================================================
+            const cv = $('lotCanvas');
+            const surf = { ctx: cv.getContext('2d'), k: 1 };
+            const bgCache = {};
+
+            function fitCanvas() {
+                const cssW = cv.getBoundingClientRect().width || W;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                cv.width = Math.round(cssW * dpr);
+                cv.height = Math.round(cssW * dpr * H / W);
+                surf.k = cv.width / W;
+                Object.keys(bgCache).forEach((k) => delete bgCache[k]);
+            }
+
+            function rr(c, x, y, w, h, r) {
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.lineTo(x + w - r, y);
+                c.quadraticCurveTo(x + w, y, x + w, y + r);
+                c.lineTo(x + w, y + h - r);
+                c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                c.lineTo(x + r, y + h);
+                c.quadraticCurveTo(x, y + h, x, y + h - r);
+                c.lineTo(x, y + r);
+                c.quadraticCurveTo(x, y, x + r, y);
+                c.closePath();
+            }
+
+            function hatch(c, x, y, w, h, color) {
+                c.save();
+                c.beginPath(); c.rect(x, y, w, h); c.clip();
+                c.strokeStyle = color; c.lineWidth = 3;
+                for (let i = -h; i < w + h; i += 12) { c.beginPath(); c.moveTo(x + i, y + h); c.lineTo(x + i + h, y); c.stroke(); }
+                c.restore();
+            }
+
+            function paintStatic(c, level) {
+                c.fillStyle = '#232b36';
+                c.fillRect(0, 0, W, H);
+                let seed = level * 97 + 13;
+                const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+                for (let i = 0; i < 1200; i++) {
+                    c.fillStyle = `rgba(255,255,255,${(rnd() * 0.04).toFixed(3)})`;
+                    c.fillRect(rnd() * W, rnd() * H, 1.6, 1.6);
+                }
+                // building walls
+                c.fillStyle = '#10151c';
+                c.fillRect(0, 0, W, 10); c.fillRect(0, H - 10, W, 10);
+                // lane paint
+                c.setLineDash([14, 14]);
+                c.strokeStyle = 'rgba(232,163,61,.35)'; c.lineWidth = 2;
+                [LY0, LY1].forEach((y) => { c.beginPath(); c.moveTo(LX0 + R, y); c.lineTo(LX1 - R, y); c.stroke(); });
+                c.setLineDash([]);
+                // arrows along the loop
+                c.fillStyle = 'rgba(255,255,255,.22)';
+                for (let s = 40; s < LOOP_LEN; s += 160) {
+                    const p = loopPoint(s);
+                    c.save(); c.translate(p.x, p.y); c.rotate(p.a);
+                    c.beginPath(); c.moveTo(10, 0); c.lineTo(-4, -8); c.lineTo(-1, 0); c.lineTo(-4, 8); c.closePath(); c.fill();
+                    c.restore();
+                }
+                // bay lines and numbers
+                c.strokeStyle = 'rgba(222,226,234,.72)';
+                c.lineWidth = 2;
+                ROW_IDS.forEach((row) => {
+                    const rd = ROWS[row];
+                    for (let i = 0; i <= COLS; i++) {
+                        const x = BX0 + i * BW;
+                        c.beginPath(); c.moveTo(x, rd.y); c.lineTo(x, rd.y + BAY_H); c.stroke();
+                    }
+                    const backY = rd.axis < 0 ? rd.y : rd.y + BAY_H;
+                    c.beginPath(); c.moveTo(BX0, backY); c.lineTo(BX1, backY); c.stroke();
+                    c.fillStyle = 'rgba(222,226,234,.5)';
+                    c.font = '600 10px "IBM Plex Mono", monospace';
+                    c.textAlign = 'center';
+                    for (let i = 0; i < COLS; i++) {
+                        c.fillText(`${row}${pad(i + 1)}`, BX0 + (i + 0.5) * BW, rd.axis < 0 ? rd.y + 13 : rd.y + BAY_H - 6);
+                    }
+                });
+                // columns
+                c.fillStyle = '#4b5563';
+                [60, 295, 530].forEach((y) => {
+                    for (let i = 0; i <= COLS; i += 3) c.fillRect(BX0 + i * BW - 5, y - 5, 10, 10);
+                });
+                // ramps
+                if (level < LEVELS) {
+                    hatch(c, 893, 305, 64, 50, 'rgba(232,163,61,.45)');
+                    c.fillStyle = '#e8a33d';
+                    c.beginPath(); c.moveTo(925, 311); c.lineTo(917, 325); c.lineTo(933, 325); c.closePath(); c.fill();
+                    c.font = '700 11px "IBM Plex Mono", monospace'; c.textAlign = 'center';
+                    c.fillText(`UP L${level + 1}`, 925, 345);
+                }
+                if (level > 1) {
+                    hatch(c, 43, 275, 64, 50, 'rgba(90,168,154,.5)');
+                    c.fillStyle = '#5aa89a';
+                    c.beginPath(); c.moveTo(75, 313); c.lineTo(67, 299); c.lineTo(83, 299); c.closePath(); c.fill();
+                    c.font = '700 11px "IBM Plex Mono", monospace'; c.textAlign = 'center';
+                    c.fillText(`DOWN L${level - 1}`, 75, 290);
+                }
+                if (level === 1) {
+                    // entry and exit roads
+                    c.fillStyle = '#2c3541';
+                    c.fillRect(0, LY1 - 20, 120, 40);
+                    c.fillRect(985, LY0 - 20, 95, 40);
+                    c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 2;
+                    c.beginPath(); c.moveTo(14, LY1 - 20); c.lineTo(14, LY1 + 20); c.stroke();
+                    c.beginPath(); c.moveTo(1002, LY0 - 20); c.lineTo(1002, LY0 + 20); c.stroke();
+                    c.fillStyle = 'rgba(232,163,61,.9)';
+                    c.font = '700 11px "IBM Plex Mono", monospace'; c.textAlign = 'left';
+                    c.fillText('ENTRY', 8, LY1 + 40);
+                    c.textAlign = 'right';
+                    c.fillText('EXIT', W - 8, LY0 + 40);
+                }
+                c.textAlign = 'left';
+            }
+
+            function staticFor(level) {
+                if (!bgCache[level]) {
+                    const oc = document.createElement('canvas');
+                    oc.width = cv.width; oc.height = cv.height;
+                    const octx = oc.getContext('2d');
+                    octx.setTransform(surf.k, 0, 0, surf.k, 0, 0);
+                    paintStatic(octx, level);
+                    bgCache[level] = oc;
+                }
+                return bgCache[level];
+            }
+
+            const LED = {
+                free: '#22c55e', occupied: '#ef4444', reserved: '#f59e0b', incoming: '#38bdf8',
+                closed: '#6b7280', fault: '#d946ef', off: '#2b333f'
+            };
+
+            function drawBays(c, now) {
+                const blink2 = Math.floor(now / 250) % 2 === 0;
+                const blink1 = Math.floor(now / 500) % 2 === 0;
+                bays.forEach((b) => {
+                    if (b.level !== state.level) return;
+                    const st = ledState(b);
+                    const tint = { free: 'rgba(34,197,94,.07)', occupied: 'rgba(239,68,68,.11)', reserved: 'rgba(245,158,11,.14)', incoming: 'rgba(56,189,248,.14)', closed: 'rgba(100,116,139,.18)', fault: 'rgba(217,70,239,.14)', off: 'rgba(0,0,0,.2)' }[st];
+                    c.fillStyle = tint;
+                    c.fillRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
+                    if (st === 'closed') hatch(c, b.x + 1, b.y + 1, b.w - 2, b.h - 2, 'rgba(148,163,184,.25)');
+                    // type tag near the open edge
+                    if (b.type !== 'std') {
+                        const col = b.type === 'ev' ? '#34d399' : b.type === 'acc' ? '#60a5fa' : '#c4b5fd';
+                        c.fillStyle = col;
+                        c.globalAlpha = 0.9;
+                        c.font = '700 9px "IBM Plex Mono", monospace';
+                        c.textAlign = 'center';
+                        c.fillText(b.type === 'ev' ? 'EV' : b.type === 'acc' ? 'ACC' : 'RES', b.cx, b.axis < 0 ? b.y + BAY_H - 6 : b.y + 13);
+                        c.globalAlpha = 1;
+                        c.strokeStyle = col; c.lineWidth = 1.5; c.globalAlpha = 0.5;
+                        c.strokeRect(b.x + 3, b.y + 3, b.w - 6, b.h - 6);
+                        c.globalAlpha = 1;
+                    }
+                    if (b.violation && blink1) {
+                        c.strokeStyle = '#ef4444'; c.lineWidth = 3; c.setLineDash([6, 4]);
+                        c.strokeRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4);
+                        c.setLineDash([]);
+                    }
+                    if (st === 'fault' && blink2) {
+                        c.strokeStyle = '#d946ef'; c.lineWidth = 2;
+                        c.strokeRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4);
+                    }
+                });
+            }
+
+            function drawCarSprite(c, car, now) {
+                c.save();
+                c.translate(car.x, car.y);
+                c.rotate(car.ang);
+                if (car.fade < 1) c.globalAlpha = car.fade;
+                const moving = car.speed > 3 && car.state !== 'parked';
+                // soft shadow
+                c.fillStyle = 'rgba(0,0,0,.35)';
+                rr(c, -26, -11, 56, 30, 9); c.fill();
+                // headlight cone
+                if (moving && !car.rev) {
+                    const g = c.createLinearGradient(28, 0, 78, 0);
+                    g.addColorStop(0, 'rgba(255,244,190,.28)');
+                    g.addColorStop(1, 'rgba(255,244,190,0)');
+                    c.fillStyle = g;
+                    c.beginPath(); c.moveTo(28, -9); c.lineTo(78, -22); c.lineTo(78, 22); c.lineTo(28, 9); c.closePath(); c.fill();
+                }
+                // body
+                const body = c.createLinearGradient(0, -15, 0, 15);
+                body.addColorStop(0, car.light);
+                body.addColorStop(1, car.dark);
+                c.fillStyle = body;
+                rr(c, -28, -15, 56, 30, 9); c.fill();
+                c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = 1; c.stroke();
+                // glass
+                c.fillStyle = '#18212e';
+                c.beginPath(); c.moveTo(-16, -12); c.lineTo(-22, -9); c.lineTo(-22, 9); c.lineTo(-16, 12); c.closePath(); c.fill();
+                c.beginPath(); c.moveTo(12, -12); c.lineTo(20, -10); c.lineTo(20, 10); c.lineTo(12, 12); c.closePath(); c.fill();
+                // roof
+                c.fillStyle = car.light;
+                rr(c, -15, -11, 27, 22, 5); c.fill();
+                c.fillStyle = 'rgba(0,0,0,.12)';
+                rr(c, -15, -11, 27, 22, 5); c.fill();
+                // type marks on the roof
+                if (car.type === 'ev') {
+                    c.fillStyle = '#16a34a';
+                    c.beginPath(); c.moveTo(-1, -8); c.lineTo(-6, 1); c.lineTo(-2, 1); c.lineTo(-4, 8); c.lineTo(3, -2); c.lineTo(-1, -2); c.closePath(); c.fill();
+                } else if (car.type === 'pwd') {
+                    c.fillStyle = '#2563eb';
+                    c.beginPath(); c.arc(-2, 0, 5, 0, TAU); c.fill();
+                } else if (car.type === 'staff') {
+                    c.fillStyle = '#facc15';
+                    c.fillRect(-7, -4, 10, 8);
+                }
+                // headlights (front is +x)
+                c.fillStyle = moving ? '#fff7cc' : '#d9d3a6';
+                c.fillRect(24, -12, 4, 6); c.fillRect(24, 6, 4, 6);
+                // tail lights
+                const brake = car.braking || car.state === 'queue' && car.speed < 2;
+                c.shadowColor = '#ff3b30';
+                c.shadowBlur = brake ? 8 : 0;
+                c.fillStyle = brake ? '#ff3b30' : '#8f1d17';
+                c.fillRect(-28, -12, 4, 6); c.fillRect(-28, 6, 4, 6);
+                c.shadowBlur = 0;
+                if (car.rev && car.state !== 'parked') {
+                    c.fillStyle = '#ffffff';
+                    c.fillRect(-28, -4, 3, 3); c.fillRect(-28, 1, 3, 3);
+                }
+                // indicators
+                if (car.turn && Math.floor(now / 260) % 2 === 0) {
+                    c.fillStyle = '#ffb020';
+                    const side = car.turn > 0 ? 1 : -1;
+                    c.fillRect(24, side * 12 - 2, 4, 4);
+                    c.fillRect(-28, side * 12 - 2, 4, 4);
+                }
+                c.restore();
+            }
+
+            function drawPods(c, now) {
+                bays.forEach((b) => {
+                    if (b.level !== state.level) return;
+                    const st = ledState(b);
+                    let col = LED[st];
+                    if (st === 'incoming' && Math.floor(now / 250) % 2) col = '#0c4a6e';
+                    if (st === 'fault' && Math.floor(now / 250) % 2) col = '#4a044e';
+                    const lit = st !== 'off' && st !== 'closed';
+                    if (lit) {
+                        const g = c.createRadialGradient(b.cx, b.cy, 0, b.cx, b.cy, 16);
+                        g.addColorStop(0, col + 'aa');
+                        g.addColorStop(1, col + '00');
+                        c.fillStyle = g;
+                        c.beginPath(); c.arc(b.cx, b.cy, 16, 0, TAU); c.fill();
+                    }
+                    c.fillStyle = '#10151c';
+                    rr(c, b.cx - 9, b.cy - 6, 18, 12, 4); c.fill();
+                    c.strokeStyle = '#33404f'; c.lineWidth = 1; c.stroke();
+                    c.fillStyle = col;
+                    c.beginPath(); c.arc(b.cx, b.cy, 3.6, 0, TAU); c.fill();
+                    const age = now - b.pingAt;
+                    if (age >= 0 && age < 520 && b.node.online) {
+                        const t = age / 520;
+                        c.strokeStyle = `rgba(125,211,252,${(0.8 * (1 - t)).toFixed(2)})`;
+                        c.lineWidth = 1.5;
+                        c.beginPath(); c.arc(b.cx, b.cy, 4 + t * 24, 0, TAU); c.stroke();
+                    }
+                });
+            }
+
+            function drawBarrier(c, g, post, closedAng, openAng, accent) {
+                c.save();
+                c.translate(post.x, post.y);
+                c.fillStyle = '#1b2430'; rr(c, -9, -9, 18, 18, 4); c.fill();
+                c.strokeStyle = '#3a4757'; c.lineWidth = 1.5; c.stroke();
+                const ang = closedAng + (openAng - closedAng) * g.arm;
+                c.rotate(ang);
+                const len = 46;
+                c.fillStyle = '#f5f5f5'; c.fillRect(0, -3, len, 6);
+                c.fillStyle = '#dc2626';
+                for (let i = 0; i < len; i += 12) c.fillRect(i + 6, -3, 6, 6);
+                c.restore();
+                c.fillStyle = g.fault ? '#ef4444' : g.arm > 0.5 ? '#22c55e' : '#ef4444';
+                c.beginPath(); c.arc(post.x, post.y, 3, 0, TAU); c.fill();
+                if (g.fault) {
+                    c.fillStyle = '#ef4444';
+                    c.font = '700 10px "IBM Plex Mono", monospace'; c.textAlign = 'center';
+                    c.fillText('JAM', post.x, post.y - 14);
+                }
+            }
+
+            function drawGates(c, now) {
+                if (state.level !== 1) return;
+                const en = gates.entry, ex = gates.exit;
+                // kiosks
+                c.fillStyle = '#1b2430'; rr(c, 16, 440, 34, 40, 5); c.fill(); c.strokeStyle = '#3a4757'; c.stroke();
+                c.fillStyle = en.flash > 0 ? '#ffffff' : '#7dd3fc'; c.fillRect(22, 446, 22, 10);
+                c.fillStyle = '#a9b0ab'; c.font = '600 8px "IBM Plex Mono", monospace'; c.textAlign = 'center'; c.fillText('TICKET', 33, 472);
+                c.fillStyle = '#1b2430'; rr(c, 1012, 140, 34, 40, 5); c.fill(); c.strokeStyle = '#3a4757'; c.stroke();
+                c.fillStyle = '#e8a33d'; c.fillRect(1018, 146, 22, 10);
+                c.fillStyle = '#a9b0ab'; c.fillText('PAY', 1029, 172);
+                drawBarrier(c, en, { x: 40, y: 436 }, -Math.PI / 2, -Math.PI);
+                drawBarrier(c, ex, { x: 1030, y: 154 }, Math.PI / 2, 0);
+                // ANPR flash
+                if (en.flash > 0) {
+                    c.fillStyle = `rgba(255,255,255,${Math.min(0.55, en.flash)})`;
+                    c.beginPath(); c.arc(30, 412, 26, 0, TAU); c.fill();
+                }
+                // fee display above a car at the exit
+                if (ex.serving && ex.bill && ex.phase !== 'read') {
+                    const label = ex.bill.method === 'EVAC' ? 'FREE' : `Rs ${ex.bill.total}`;
+                    c.font = '700 12px "IBM Plex Mono", monospace';
+                    const w = c.measureText(label).width + 16;
+                    c.fillStyle = 'rgba(10,15,22,.92)'; rr(c, ex.serving.x - w / 2, ex.serving.y - 40, w, 20, 6); c.fill();
+                    c.fillStyle = '#e8a33d'; c.fillText(label, ex.serving.x, ex.serving.y - 26);
+                }
+                c.textAlign = 'left';
+            }
+
+            function drawOverlays(c, now) {
+                const total = bays.filter((b) => b.level === state.level).length;
+                const st = levelStats(state.level);
+                c.font = '700 13px "IBM Plex Mono", monospace';
+                c.textAlign = 'left';
+                const label = `LEVEL ${state.level}   ${st.occ} / ${total} occupied${state.levelClosed[state.level] ? '   CLOSED' : ''}`;
+                const w = c.measureText(label).width + 20;
+                c.fillStyle = 'rgba(10,15,22,.88)'; rr(c, 10, 14, w, 24, 6); c.fill();
+                c.fillStyle = state.levelClosed[state.level] ? '#fca5a5' : '#eeeae1';
+                c.fillText(label, 20, 31);
+                if (state.emergency) {
+                    const a = 0.12 + 0.1 * Math.sin(now / 160);
+                    c.fillStyle = `rgba(239,68,68,${a.toFixed(2)})`;
+                    c.fillRect(0, 0, W, H);
+                    c.fillStyle = 'rgba(185,28,28,.94)'; rr(c, W / 2 - 150, 14, 300, 28, 7); c.fill();
+                    c.fillStyle = '#fff'; c.textAlign = 'center';
+                    c.fillText('EVACUATION: EXIT BARRIER OPEN', W / 2, 33);
+                    c.textAlign = 'left';
+                }
+                const sel = state.selected && bayById.get(state.selected);
+                if (sel && sel.level === state.level) {
+                    c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.setLineDash([7, 5]);
+                    c.lineDashOffset = -now / 40;
+                    c.strokeRect(sel.x + 1.5, sel.y + 1.5, sel.w - 3, sel.h - 3);
+                    c.setLineDash([]); c.lineDashOffset = 0;
+                }
+                const hov = state.hover && bayById.get(state.hover);
+                if (hov && hov.level === state.level && hov !== sel) {
+                    c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 1.5;
+                    c.strokeRect(hov.x + 1.5, hov.y + 1.5, hov.w - 3, hov.h - 3);
+                }
+            }
+
+            function drawLot(now) {
+                const c = surf.ctx;
+                c.setTransform(1, 0, 0, 1, 0, 0);
+                c.drawImage(staticFor(state.level), 0, 0);
+                c.setTransform(surf.k, 0, 0, surf.k, 0, 0);
+                drawBays(c, now);
+                const onLevel = cars.filter((x) => x.level === state.level && x.state !== 'ramp' && x.state !== 'gone');
+                onLevel.filter((x) => x.state === 'parked').forEach((x) => drawCarSprite(c, x, now));
+                onLevel.filter((x) => x.state !== 'parked').forEach((x) => drawCarSprite(c, x, now));
+                drawPods(c, now);
+                drawGates(c, now);
+                drawOverlays(c, now);
+            }
+
+            // =====================================================================
+            // History chart
+            // =====================================================================
+            const hist = { cv: $('histCanvas'), ctx: $('histCanvas').getContext('2d'), k: 1 };
+            function fitHist() {
+                const cssW = hist.cv.getBoundingClientRect().width || 640;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                hist.cv.width = Math.round(cssW * dpr);
+                hist.cv.height = Math.round(cssW * dpr * 190 / 640);
+                hist.k = hist.cv.width / 640;
+            }
+
+            function drawHistory() {
+                const c = hist.ctx, w = 640, h = 190, x0 = 34, x1 = 626, y0 = 12, y1 = 156;
+                c.setTransform(hist.k, 0, 0, hist.k, 0, 0);
+                c.fillStyle = '#0a0f16'; c.fillRect(0, 0, w, h);
+                const total = bays.length;
+                const tEnd = sim.t, tStart = tEnd - 86400;
+                const X = (t) => x0 + (x1 - x0) * (t - tStart) / 86400;
+                const Y = (v) => y1 - (y1 - y0) * v / total;
+                c.strokeStyle = 'rgba(90,168,154,.16)'; c.lineWidth = 1;
+                c.font = '500 9.5px "IBM Plex Mono", monospace'; c.fillStyle = '#a9b0ab';
+                c.textAlign = 'right';
+                [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+                    const y = Y(total * f);
+                    c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+                    c.fillText(String(Math.round(total * f)), x0 - 4, y + 3);
+                });
+                c.textAlign = 'center';
+                const firstHour = Math.ceil(tStart / 10800) * 10800;
+                for (let t = firstHour; t <= tEnd; t += 10800) {
+                    const x = X(t);
+                    c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke();
+                    c.fillText(hm(t), x, y1 + 14);
+                }
+                // 90% line
+                c.strokeStyle = 'rgba(239,68,68,.45)'; c.setLineDash([5, 4]);
+                c.beginPath(); c.moveTo(x0, Y(total * 0.9)); c.lineTo(x1, Y(total * 0.9)); c.stroke();
+                c.setLineDash([]);
+                const pts = history.filter((p) => p.t >= tStart);
+                if (pts.length > 1) {
+                    c.beginPath();
+                    c.moveTo(X(pts[0].t), y1);
+                    pts.forEach((p) => c.lineTo(X(p.t), Y(p.occ)));
+                    c.lineTo(X(pts[pts.length - 1].t), y1);
+                    c.closePath();
+                    c.fillStyle = 'rgba(232,163,61,.2)'; c.fill();
+                    c.beginPath();
+                    pts.forEach((p, i) => { if (i) c.lineTo(X(p.t), Y(p.occ)); else c.moveTo(X(p.t), Y(p.occ)); });
+                    c.strokeStyle = '#e8a33d'; c.lineWidth = 2; c.stroke();
+                }
+                c.fillStyle = '#a9b0ab'; c.textAlign = 'left';
+                c.fillText('occupied bays, last 24 h', x0 + 4, h - 6);
+            }
+
+            // =====================================================================
+            // DOM: dashboard
+            // =====================================================================
+            const lastText = new Map();
+            function setText(el, text) { if (lastText.get(el) !== text) { lastText.set(el, text); el.textContent = text; } }
+            function setHTML(el, html) { if (lastText.get(el) !== html) { lastText.set(el, html); el.innerHTML = html; } }
+            function money(n) { return 'Rs ' + Math.round(n).toLocaleString('en-IN'); }
+
+            function buildTabs() {
+                const box = $('levelTabs');
+                box.innerHTML = '';
+                for (let l = 1; l <= LEVELS; l++) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'tab';
+                    b.setAttribute('role', 'tab');
+                    b.dataset.level = String(l);
+                    b.innerHTML = `Level ${l} <small id="tabSub${l}"></small>`;
+                    b.addEventListener('click', () => setLevel(l));
+                    box.appendChild(b);
+                }
+            }
+
+            function setLevel(l) {
+                state.level = l;
+                updateTabs();
+            }
+
+            function updateTabs() {
+                document.querySelectorAll('.tab').forEach((t) => {
+                    const l = Number(t.dataset.level);
+                    t.setAttribute('aria-selected', String(l === state.level));
+                    t.dataset.closed = state.levelClosed[l] ? '1' : '0';
+                    const st = levelStats(l);
+                    setText($('tabSub' + l), `${st.occ}/${st.total}`);
+                });
+                const lb = $('levelCloseBtn');
+                lb.setAttribute('aria-pressed', String(state.levelClosed[state.level]));
+                setText(lb, state.levelClosed[state.level] ? `Reopen level ${state.level}` : 'Close this level');
+            }
+
+            function updateKpis() {
+                let occ = 0, free = 0, evFree = 0, accFree = 0, stdFree = 0;
+                bays.forEach((b) => {
+                    const s = seenStatus(b);
+                    if (s === 'occupied') occ++;
+                    if (s === 'free') {
+                        if (b.type === 'ev') evFree++;
+                        else if (b.type === 'acc') accFree++;
+                        else if (b.type === 'std') stdFree++;
+                    }
+                });
+                free = stdFree + evFree + accFree;
+                const total = bays.length;
+                setText($('kpiOcc'), `${occ} / ${total}`);
+                setText($('kpiOccSub'), `${Math.round(occ / total * 100)}% full`);
+                $('kOcc').dataset.tone = occ / total > 0.9 ? 'crit' : occ / total > 0.7 ? 'warn' : 'ok';
+                setText($('kpiFree'), String(free));
+                setText($('kpiFreeSub'), `${stdFree} standard · ${evFree} EV · ${accFree} accessible`);
+                $('kFree').dataset.tone = stdFree === 0 ? 'crit' : stdFree < 10 ? 'warn' : 'ok';
+                const rev = stats.revFees + stats.revEv + stats.revFines;
+                setText($('kpiRev'), money(rev));
+                setText($('kpiRevSub'), `${stats.exits} exits · ${stats.turnedAway + stats.balked} turned away`);
+                setText($('kpiStay'), stats.exits ? durStr(stats.sumMins / stats.exits) : '—');
+                setText($('kpiStaySub'), stats.exits ? `${stats.entries} entries so far` : 'no exits yet');
+                const active = alerts.filter((a) => !a.ack && !a.done).length;
+                setText($('kpiAlerts'), String(active));
+                const crit = alerts.some((a) => !a.ack && !a.done && a.sev === 'crit');
+                $('kAlerts').dataset.tone = active === 0 ? 'ok' : crit ? 'crit' : 'warn';
+                setText($('kpiAlertsSub'), active === 0 ? 'all clear' : crit ? 'critical needs action' : 'needs a look');
+                setText($('kpiClock'), clockStr(sim.t, false));
+                setText($('kpiClockSub'), sim.paused ? 'paused' : `${sim.speed}× real time`);
+            }
+
+            function updateSign() {
+                const parts = [];
+                let anyFree = false;
+                for (let l = 1; l <= LEVELS; l++) {
+                    const st = levelStats(l);
+                    const stdFree = bays.filter((b) => b.level === l && b.type === 'std' && assignable(b)).length;
+                    if (stdFree > 0) anyFree = true;
+                    parts.push(state.levelClosed[l] ? `L${l} <b>CLOSED</b>` : `L${l} <b>${stdFree > 0 ? pad(stdFree) : 'FULL'}</b>`);
+                }
+                const sign = $('entrySign');
+                let html;
+                if (state.emergency) html = '<b>EMERGENCY</b><br>ENTRY CLOSED · EXIT OPEN';
+                else if (gates.entry.mode === 'closed') html = '<b>ENTRY CLOSED</b><br>PLEASE USE OTHER GATE';
+                else if (!anyFree) html = '<b>LOT FULL</b><br>PLEASE WAIT';
+                else html = `FREE SPACES<br>${parts.join(' · ')}`;
+                sign.classList.toggle('full', state.emergency || !anyFree || gates.entry.mode === 'closed');
+                setHTML(sign, html);
+            }
+
+            function updateGatesDom() {
+                const box = $('gates');
+                const html = ['entry', 'exit'].map((name) => {
+                    const g = gates[name];
+                    const queue = name === 'entry'
+                        ? cars.filter((c) => c.state === 'queue').length + state.pending
+                        : cars.filter((c) => c.atGate === 'exit' || (c.state === 'leave' && c.level === 1 && c.x > 880 && c.y < 300)).length;
+                    const stat = g.fault ? 'JAMMED' : g.arm > 0.6 ? 'OPEN' : 'CLOSED';
+                    return `<div class="gate" data-gate="${name}">
+                        <div class="gate-top"><strong>${g.label}</strong><span class="badge ${g.fault ? 'st-fault' : g.arm > 0.6 ? 'st-free' : 'st-closed'}">${stat}</span></div>
+                        <p>${g.msg} · queue ${queue}</p>
+                        <div class="btnrow">
+                            <button class="btn small" data-gmode="auto" aria-pressed="${g.mode === 'auto'}">Auto</button>
+                            <button class="btn small" data-gmode="open" aria-pressed="${g.mode === 'open'}">Hold open</button>
+                            <button class="btn small" data-gmode="closed" aria-pressed="${g.mode === 'closed'}">Lock shut</button>
+                            ${g.fault ? '<button class="btn small danger" data-gfix="1">Clear jam</button>' : ''}
+                        </div>
+                    </div>`;
+                }).join('');
+                setHTML(box, html);
+            }
+
+            function updateAlertsDom() {
+                const list = $('alerts');
+                if (!alerts.length) { setHTML(list, '<li><span>No alerts yet.</span></li>'); return; }
+                const html = alerts.slice(0, 14).map((a) => {
+                    const status = a.done ? 'resolved' : a.ack ? 'acknowledged' : '';
+                    return `<li data-sev="${a.sev}" data-done="${a.done || a.ack ? 1 : 0}">
+                        <span>${a.text}</span>
+                        ${a.done || a.ack ? `<span class="badge">${status}</span>` : `<button class="btn small" data-ack="${a.id}">Ack</button>`}
+                        <time>${clockStr(a.t, false)}${a.bayId ? ` · <a href="#" data-goto="${a.bayId}" style="color:var(--amber)">${a.bayId}</a>` : ''}</time>
+                    </li>`;
+                }).join('');
+                setHTML(list, html);
+            }
+
+            function updateLevelBars() {
+                const html = [1, 2, 3].map((l) => {
+                    const st = levelStats(l);
+                    const pct = st.total ? Math.round(st.occ / st.total * 100) : 0;
+                    return `<div class="lvl-bar"><span>L${l}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><span>${st.occ}/${st.total} · ${pct}%</span></div>`;
+                }).join('');
+                setHTML($('lvlBars'), html);
+            }
+
+            function updateRevenue() {
+                const rev = stats.revFees + stats.revEv + stats.revFines;
+                setHTML($('revSplit'),
+                    `<div>Total<strong>${money(rev)}</strong></div>
+                     <div>Parking fees<strong>${money(stats.revFees)}</strong></div>
+                     <div>EV charging<strong>${money(stats.revEv)}</strong></div>
+                     <div>Fines<strong>${money(stats.revFines)}</strong></div>
+                     <div>QR<strong>${money(stats.byMethod.QR)}</strong></div>
+                     <div>Cash<strong>${money(stats.byMethod.Cash)}</strong></div>
+                     <div>Card<strong>${money(stats.byMethod.Card)}</strong></div>`);
+            }
+
+            function updateLog() {
+                const type = { car: 'Car', ev: 'EV', pwd: 'Accessible', staff: 'Permit' };
+                setHTML($('logRows'), exitLog.length ? exitLog.map((r) =>
+                    `<tr><td>${r.plate}</td><td>${type[r.type]}</td><td>${r.bay}</td><td>${hm(r.inT)}</td><td>${hm(r.outT)}</td><td>${durStr(r.mins)}</td><td>${money(r.fee)}${r.fine ? ' (fine)' : ''}</td><td>${r.method}</td></tr>`).join('')
+                    : '<tr><td colspan="8" style="color:var(--paper-dim)">No vehicles have left yet. Raise the clock speed or wait a minute.</td></tr>');
+                setText($('logSub'), `Most recent exits. ${allLog.length} recorded this session, ${cars.filter((c) => c.state === 'parked').length} parked now.`);
+            }
+
+            function updateBus() {
+                if (!busDirty) return;
+                busDirty = false;
+                const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+                const html = busLines.map((l) => `<span class="${l.cls}">${esc(l.text)}</span>`).join('\n');
+                const mon = $('busMonitor');
+                mon.innerHTML = html;
+                mon.scrollTop = mon.scrollHeight;
+            }
+
+            function buildNodeGrid() {
+                const box = $('nodeGrid');
+                box.innerHTML = '';
+                for (let l = 1; l <= LEVELS; l++) {
+                    const row = document.createElement('div');
+                    row.className = 'node-row';
+                    row.innerHTML = `<span>L${l}</span><div class="node-chips" id="nodeChips${l}"></div>`;
+                    box.appendChild(row);
+                    const chips = row.querySelector('.node-chips');
+                    nodes.filter((n) => n.level === l).forEach((n) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'node-chip';
+                        b.id = 'chip' + n.id;
+                        b.textContent = String(n.n);
+                        b.title = `${n.id}: ${n.bays[0].id} to ${n.bays[3].id}`;
+                        b.addEventListener('click', () => selectBay(n.bays[0], true));
+                        chips.appendChild(b);
+                    });
+                }
+            }
+
+            function updateNodeGrid() {
+                nodes.forEach((n) => {
+                    const el = $('chip' + n.id);
+                    el.dataset.off = n.alarm || !n.online ? '1' : '0';
+                });
+            }
+
+            // ---- inspector ----
+            function selectBay(b, jump) {
+                state.selected = b.id;
+                if (jump || b.level !== state.level) setLevel(b.level);
+                uiDirty.inspector = true;
+            }
+
+            function renderInspector() {
+                const box = $('inspector');
+                const b = state.selected && bayById.get(state.selected);
+                if (!b) return;
+                const st = seenStatus(b);
+                const car = b.seenPlate;
+                let fee = '—';
+                if (b.seenOcc && b.occSince !== null) {
+                    const mins = (sim.t - b.occSince) / 60;
+                    const days = Math.floor(mins / 1440), rem = mins - days * 1440;
+                    fee = money(days > 0 || rem > state.grace ? days * state.dailyMax + Math.min(state.dailyMax, state.rate * Math.ceil(rem / 60)) : 0);
+                }
+                const statusText = { free: 'Free', occupied: 'Occupied', reserved: 'Reserved', incoming: 'Guided car', closed: 'Closed', fault: 'Fault' }[st];
+                const html = `
+                    <div class="insp-head"><strong>${b.id}</strong><span class="badge st-${st}">${statusText}</span></div>
+                    <dl class="kv">
+                        <dt>Type</dt><dd>${TYPE_NAME[b.type]}</dd>
+                        <dt>Sensor</dt><dd>${b.node.alarm || !b.node.online ? 'no reply' : b.seenCm === 0 ? 'no echo' : b.seenCm + ' cm'}</dd>
+                        <dt>Node</dt><dd>${b.node.id} · slot ${b.slot + 1}</dd>
+                        <dt>Vehicle</dt><dd>${car || (b.seenOcc ? 'unknown' : '—')}</dd>
+                        <dt>Parked since</dt><dd>${b.occSince !== null ? hm(b.occSince) + ' (' + durStr((sim.t - b.occSince) / 60) + ')' : '—'}</dd>
+                        <dt>Fee so far</dt><dd>${fee}</dd>
+                        <dt>Hold</dt><dd>${b.reservedFor || (b.type === 'res' ? 'permit holders' : '—')}</dd>
+                    </dl>
+                    ${b.violation ? '<p style="color:#fca5a5;font-size:.8rem;margin:0 0 10px">Unauthorised vehicle in this bay.</p>' : ''}
+                    <div class="btnrow">
+                        <button class="btn small" data-act="reserve" aria-pressed="${!!b.reservedFor}">${b.reservedFor ? 'Release hold' : 'Hold bay'}</button>
+                        <button class="btn small" data-act="close" aria-pressed="${b.closed}">${b.closed ? 'Reopen bay' : 'Close bay'}</button>
+                        ${b.violation ? '<button class="btn small" data-act="attendant">Send attendant</button>' : ''}
+                        <button class="btn small" data-act="fault">${b.hwFault ? 'Replace sensor' : 'Break sensor'}</button>
+                        <button class="btn small" data-act="node">${b.node.online ? 'Cut node power' : 'Restore node'}</button>
+                    </div>`;
+                setHTML(box, html);
+            }
+
+            function inspectorAction(act) {
+                const b = state.selected && bayById.get(state.selected);
+                if (!b) return;
+                if (act === 'reserve') {
+                    b.reservedFor = b.reservedFor ? null : 'Supervisor hold';
+                    busCommand(b);
+                } else if (act === 'close') {
+                    b.closed = !b.closed;
+                    busCommand(b);
+                } else if (act === 'attendant') {
+                    resolveAlert(`viol:${b.id}`);
+                    alerts.forEach((a) => { if (a.key === `viol:${b.id}`) a.ack = true; });
+                    toast(`Attendant sent to ${b.id}. A fine of ${money(state.fine)} will be added at the exit.`);
+                } else if (act === 'fault') {
+                    b.hwFault = !b.hwFault;
+                    b.faultUntil = 0;
+                    if (!b.hwFault) { b.timeouts = 0; }
+                } else if (act === 'node') {
+                    b.node.online = !b.node.online;
+                    b.node.offlineUntil = 0;
+                }
+                uiDirty.inspector = true;
+            }
+
+            // ---- toast ----
+            function toast(msg) {
+                const t = $('statusBanner');
+                t.textContent = msg;
+                t.classList.add('show');
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(() => t.classList.remove('show'), 2600);
+            }
+
+            // =====================================================================
+            // Controls
+            // =====================================================================
+            function buildSpeedButtons() {
+                const box = $('speedBtns');
+                [1, 10, 30, 60].forEach((s) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'btn';
+                    b.textContent = `${s}×`;
+                    b.dataset.speed = String(s);
+                    b.setAttribute('aria-pressed', String(s === sim.speed));
+                    b.addEventListener('click', () => {
+                        sim.speed = s;
+                        box.querySelectorAll('.btn').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.speed) === s)));
+                    });
+                    box.appendChild(b);
+                });
+            }
+
+            function updatePricingLabels() {
+                setText($('rateOut'), `Rs ${state.rate} / hour`);
+                setText($('graceOut'), `${state.grace} min`);
+                setText($('maxOut'), `Rs ${state.dailyMax}`);
+                setText($('overOut'), `${state.overstayH} hours`);
+                setText($('demandOut'), `${state.demand.toFixed(1)}×`);
+                setText($('alertVolOut'), `${Math.round(state.alertVol * 100)}%`);
+            }
+
+            function toggleEmergency() {
+                state.emergency = !state.emergency;
+                const btn = $('evacBtn');
+                btn.setAttribute('aria-pressed', String(state.emergency));
+                setText(btn, state.emergency ? 'End drill' : 'Evacuation drill');
+                if (state.emergency) {
+                    raise('evac', 'crit', 'Evacuation drill started. Entry closed, exit barrier forced open, fees waived.');
+                    parkedEvacSchedule();
+                } else {
+                    resolveAlert('evac');
+                    toast('Drill ended. Normal operation resumed.');
+                }
+                uiDirty.gates = true;
+            }
+
+            function parkedEvacSchedule() {
+                const now = performance.now();
+                cars.forEach((c) => { if (c.state === 'parked') c.evacAt = now + rand(600, 26000); });
+            }
+
+            function findPlate() {
+                const q = $('plateSearch').value.toUpperCase().replace(/\s+/g, '');
+                if (!q) return;
+                const car = cars.find((c) => c.plate.replace(/\s+/g, '').includes(q) && (c.state === 'parked' || c.bay));
+                if (car && car.bay) {
+                    selectBay(car.bay, true);
+                    toast(`${car.plate} is in ${car.bay.id}.`);
+                    return;
+                }
+                const rec = allLog.slice().reverse().find((r) => r.plate.replace(/\s+/g, '').includes(q));
+                if (rec) toast(`${rec.plate} left at ${hm(rec.outT)} from ${rec.bay}.`);
+                else toast('No vehicle with that plate is in the car park.');
+            }
+
+            function exportCsv() {
+                const header = 'plate,type,bay,entry,exit,minutes,fee_rs,method,ev_rs,fine_rs\n';
+                const rows = allLog.map((r) => [r.plate, r.type, r.bay, clockStr(r.inT, true), clockStr(r.outT, true), Math.round(r.mins), r.fee, r.method, r.ev, r.fine].join(',')).join('\n');
+                const blob = new Blob([header + rows], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'parking-log.csv';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                toast(`Exported ${allLog.length} rows.`);
+            }
+
+            // ---- canvas pointer ----
+            function bayAt(px, py) {
+                for (const b of bays) {
+                    if (b.level === state.level && px >= b.x && px < b.x + b.w && py >= b.y && py < b.y + b.h) return b;
+                }
+                return null;
+            }
+
+            function bindCanvas() {
+                const wrap = $('canvasWrap'), tip = $('tip');
+                const toLogical = (e) => {
+                    const r = cv.getBoundingClientRect();
+                    return { x: (e.clientX - r.left) * (W / (r.width || W)), y: (e.clientY - r.top) * (H / (r.height || H)), px: e.clientX - r.left, py: e.clientY - r.top };
+                };
+                cv.addEventListener('click', (e) => {
+                    const p = toLogical(e);
+                    const b = bayAt(p.x, p.y);
+                    if (b) selectBay(b, false);
+                });
+                cv.addEventListener('pointermove', (e) => {
+                    const p = toLogical(e);
+                    const b = bayAt(p.x, p.y);
+                    state.hover = b ? b.id : null;
+                    if (b) {
+                        const stt = { free: 'free', occupied: 'occupied', reserved: 'reserved', incoming: 'guided car', closed: 'closed', fault: 'fault' }[seenStatus(b)];
+                        tip.textContent = `${b.id} · ${TYPE_NAME[b.type]} · ${stt}${b.seenPlate ? ' · ' + b.seenPlate : ''}`;
+                        tip.style.display = 'block';
+                        tip.style.left = Math.min(p.px, wrap.clientWidth - 260) + 'px';
+                        tip.style.top = p.py + 'px';
+                    } else tip.style.display = 'none';
+                });
+                cv.addEventListener('pointerleave', () => { state.hover = null; tip.style.display = 'none'; });
+            }
+
+            function bindUi() {
+                $('inspector').addEventListener('click', (e) => {
+                    const b = e.target.closest('[data-act]');
+                    if (b) inspectorAction(b.dataset.act);
+                });
+                $('gates').addEventListener('click', (e) => {
+                    const gEl = e.target.closest('.gate');
+                    if (!gEl) return;
+                    const g = gates[gEl.dataset.gate];
+                    const m = e.target.closest('[data-gmode]');
+                    if (m) {
+                        g.mode = m.dataset.gmode;
+                        g.msg = g.mode === 'auto' ? 'Idle' : g.mode === 'open' ? 'Held open by supervisor' : 'Locked shut by supervisor';
+                        uiDirty.gates = true;
+                    }
+                    if (e.target.closest('[data-gfix]')) {
+                        g.fault = false;
+                        resolveAlert(`gate:${g.name}`);
+                        g.msg = 'Fault cleared';
+                        uiDirty.gates = true;
+                    }
+                });
+                $('alerts').addEventListener('click', (e) => {
+                    const a = e.target.closest('[data-ack]');
+                    if (a) { const al = alerts.find((x) => x.id === Number(a.dataset.ack)); if (al) { al.ack = true; uiDirty.alerts = true; } }
+                    const g = e.target.closest('[data-goto]');
+                    if (g) { e.preventDefault(); const b = bayById.get(g.dataset.goto); if (b) selectBay(b, true); }
+                });
+                $('ackAllBtn').addEventListener('click', () => { alerts.forEach((a) => { a.ack = true; }); uiDirty.alerts = true; });
+                $('pauseBtn').addEventListener('click', () => {
+                    sim.paused = !sim.paused;
+                    $('pauseBtn').setAttribute('aria-pressed', String(sim.paused));
+                    setText($('pauseBtn'), sim.paused ? 'Resume' : 'Pause');
+                });
+                $('demandSlider').addEventListener('input', (e) => { state.demand = parseFloat(e.target.value); updatePricingLabels(); scheduleArrival(); });
+                $('fillBtn').addEventListener('click', () => { populate(0.9); toast('Lot filled to about 90%.'); uiDirty.inspector = true; });
+                $('evacBtn').addEventListener('click', toggleEmergency);
+                $('levelCloseBtn').addEventListener('click', () => {
+                    state.levelClosed[state.level] = !state.levelClosed[state.level];
+                    bays.filter((b) => b.level === state.level).forEach((b) => { if (b.node.online) busCommand(b); });
+                    toast(state.levelClosed[state.level] ? `Level ${state.level} closed to new cars.` : `Level ${state.level} reopened.`);
+                });
+                $('plateGo').addEventListener('click', findPlate);
+                $('plateSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') findPlate(); });
+                $('csvBtn').addEventListener('click', exportCsv);
+                $('faultsBtn').addEventListener('click', () => {
+                    state.autoFaults = !state.autoFaults;
+                    $('faultsBtn').setAttribute('aria-checked', String(state.autoFaults));
+                });
+                [['rateSlider', 'rate'], ['graceSlider', 'grace'], ['maxSlider', 'dailyMax'], ['overSlider', 'overstayH']].forEach(([id, key]) => {
+                    $(id).addEventListener('input', (e) => { state[key] = parseInt(e.target.value, 10); updatePricingLabels(); uiDirty.inspector = true; });
+                });
+                $('alertSoundBtn').addEventListener('click', () => {
+                    state.alertSound = !state.alertSound;
+                    $('alertSoundBtn').setAttribute('aria-checked', String(state.alertSound));
+                    if (state.alertSound) beepAlert('warn');
+                });
+                $('alertVol').addEventListener('input', (e) => { state.alertVol = (parseInt(e.target.value, 10) || 0) / 100; updatePricingLabels(); });
+            }
+
+            // =====================================================================
+            // Sketches
+            // =====================================================================
+            const NODE_SKETCH = String.raw`// Parking bay node: Arduino Nano, 4 HC-SR04 sensors, 8 LEDs (red + green per bay)
+// on a 74HC595, and a MAX485 module to the RS-485 trunk.
+// The gateway polls this node. The node answers with its four distances.
+// Parts per node: 4 x HC-SR04, 1 x 74HC595, 8 x LED + 220 ohm, 1 x MAX485, 1 x 4-way DIP switch.
+#include <SoftwareSerial.h>
+
+const uint8_t TRIG[4] = {2, 4, 6, 8};
+const uint8_t ECHO[4] = {3, 5, 7, 9};
+const uint8_t LATCH_PIN = 10, DATA_PIN = 11, CLOCK_PIN = 12;   // 74HC595
+const uint8_t DE_RE_PIN = 13;                    // MAX485 DE and /RE tied together
+const uint8_t ADDR_PINS[4] = {A0, A1, A2, A3};   // DIP switch to GND: address 1..15
+SoftwareSerial bus(A4, A5);                      // RX (MAX485 RO), TX (MAX485 DI)
+
+const unsigned int OCCUPIED_BELOW_CM = 180;      // ceiling 250 cm, car roof about 100 cm
+const uint8_t CONFIRM_READS = 3;                 // 3 readings in a row before the state changes
+const unsigned long PING_EVERY_MS = 250;
+
+enum LedMode : uint8_t { AUTO = 0, RESERVED = 1, CLOSED = 2 };
+
+uint8_t address = 0;
+unsigned int distanceCm[4] = {0, 0, 0, 0};
+uint8_t hits[4] = {0, 0, 0, 0};
+bool occupied[4] = {false, false, false, false};
+LedMode ledMode[4] = {AUTO, AUTO, AUTO, AUTO};
+unsigned long lastPing = 0;
+char line[32];
+uint8_t lineLen = 0;
+
+unsigned int measureCm(uint8_t i) {
+  digitalWrite(TRIG[i], LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG[i], HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG[i], LOW);
+  unsigned long us = pulseIn(ECHO[i], HIGH, 25000UL);   // 0 means no echo
+  return (unsigned int)((us * 0.0343) / 2.0);
+}
+
+void updateSensors() {
+  for (uint8_t i = 0; i < 4; i++) {
+    distanceCm[i] = measureCm(i);
+    bool car = distanceCm[i] > 0 && distanceCm[i] < OCCUPIED_BELOW_CM;
+    if (car && hits[i] < CONFIRM_READS) hits[i]++;
+    if (!car && hits[i] > 0) hits[i]--;
+    if (hits[i] == CONFIRM_READS) occupied[i] = true;
+    if (hits[i] == 0) occupied[i] = false;
+    delay(30);                          // one sensor at a time, so echoes never overlap
+  }
+}
+
+void updateLeds() {
+  byte out = 0;
+  for (uint8_t i = 0; i < 4; i++) {
+    bool green = false, red = false;
+    if (ledMode[i] == CLOSED) {
+      // both off
+    } else if (occupied[i]) {
+      red = true;
+    } else if (ledMode[i] == RESERVED) {
+      red = true; green = true;         // red + green side by side looks amber
+    } else {
+      green = true;
+    }
+    if (green) out |= (1 << (2 * i));
+    if (red)   out |= (1 << (2 * i + 1));
+  }
+  digitalWrite(LATCH_PIN, LOW);
+  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, out);
+  digitalWrite(LATCH_PIN, HIGH);
+}
+
+byte checksum(const char *s) {
+  byte x = 0;
+  while (*s) x ^= *s++;
+  return x;
+}
+
+void sendReport() {
+  char body[40];
+  snprintf(body, sizeof(body), "%u,%u,%u,%u,%u", address,
+           distanceCm[0], distanceCm[1], distanceCm[2], distanceCm[3]);
+  char frame[56];
+  snprintf(frame, sizeof(frame), "$%s*%02X", body, checksum(body));
+  digitalWrite(DE_RE_PIN, HIGH);        // transmit
+  bus.println(frame);
+  delay(8);                             // let the last byte leave before releasing the bus
+  digitalWrite(DE_RE_PIN, LOW);         // listen again
+}
+
+void handleLine(const char *s) {
+  if (s[0] == '?' && (uint8_t)atoi(s + 1) == address) {
+    sendReport();                       // poll: ?3
+  } else if (s[0] == 'L' && (uint8_t)atoi(s + 1) == address) {
+    const char *comma = strchr(s, ',');   // light modes: L3,0102
+    if (comma && strlen(comma + 1) >= 4) {
+      for (uint8_t i = 0; i < 4; i++) ledMode[i] = (LedMode)((comma[1 + i] - '0') & 3);
+      updateLeds();
+    }
+  }
+}
+
+void readBus() {
+  while (bus.available()) {
+    char c = bus.read();
+    if (c == '\n') {
+      line[lineLen] = 0;
+      handleLine(line);
+      lineLen = 0;
+    } else if (c != '\r' && lineLen < sizeof(line) - 1) {
+      line[lineLen++] = c;
+    }
+  }
+}
+
+void setup() {
+  for (uint8_t i = 0; i < 4; i++) {
+    pinMode(TRIG[i], OUTPUT);
+    pinMode(ECHO[i], INPUT);
+    pinMode(ADDR_PINS[i], INPUT_PULLUP);
+  }
+  pinMode(LATCH_PIN, OUTPUT);
+  pinMode(DATA_PIN, OUTPUT);
+  pinMode(CLOCK_PIN, OUTPUT);
+  pinMode(DE_RE_PIN, OUTPUT);
+  digitalWrite(DE_RE_PIN, LOW);
+  for (uint8_t i = 0; i < 4; i++) {
+    if (digitalRead(ADDR_PINS[i]) == LOW) address |= (1 << i);
+  }
+  bus.begin(9600);
+  updateLeds();
+}
+
+void loop() {
+  readBus();
+  if (millis() - lastPing >= PING_EVERY_MS) {
+    lastPing = millis();
+    updateSensors();
+    updateLeds();
+  }
+}`;
+
+            const GATEWAY_SKETCH = String.raw`// Parking gateway: Arduino Mega 2560 in the control room.
+//   Serial  = USB to the supervisor laptop (115200 baud)
+//   Serial1 / Serial2 / Serial3 = RS-485 trunks for levels 1, 2, 3 (one MAX485 each)
+//   Pin 30 = entry barrier relay, pin 31 = exit barrier relay (active LOW relay board)
+//
+// To the laptop (one JSON object per line):
+//   {"level":1,"frame":"$3,104,251,250,98*5A"}   a node's four distances
+//   {"level":1,"node":5,"offline":true}          a node stopped answering
+// From the laptop (one command per line):
+//   L1,5,0102   set light modes on level 1, node 5 (0 auto, 1 reserved, 2 closed)
+//   GE1 / GE0   open / close the entry barrier        GX1 / GX0   exit barrier
+
+const uint8_t NODES_PER_LEVEL = 12;
+const uint8_t DE_RE_PIN[3] = {22, 23, 24};
+const uint8_t RELAY_PIN[2] = {30, 31};
+HardwareSerial *trunk[3] = {&Serial1, &Serial2, &Serial3};
+
+uint8_t misses[3][NODES_PER_LEVEL + 1];
+uint8_t pollLevel = 0;
+uint8_t pollNode = 1;
+char cmd[40];
+uint8_t cmdLen = 0;
+
+void sendToTrunk(uint8_t lvl, const char *text) {
+  digitalWrite(DE_RE_PIN[lvl], HIGH);
+  trunk[lvl]->println(text);
+  trunk[lvl]->flush();
+  digitalWrite(DE_RE_PIN[lvl], LOW);
+}
+
+bool readLine(HardwareSerial &port, char *buf, size_t size, unsigned long timeoutMs) {
+  size_t len = 0;
+  unsigned long start = millis();
+  while (millis() - start < timeoutMs) {
+    while (port.available()) {
+      char c = port.read();
+      if (c == '\n') {
+        buf[len] = 0;
+        return len > 0;
+      }
+      if (c != '\r' && len < size - 1) buf[len++] = c;
+    }
+  }
+  return false;
+}
+
+bool checksumOk(const char *frame) {          // frame looks like $3,104,251,250,98*5A
+  if (frame[0] != '$') return false;
+  const char *star = strchr(frame, '*');
+  if (!star) return false;
+  byte x = 0;
+  for (const char *p = frame + 1; p < star; p++) x ^= *p;
+  return x == (byte)strtol(star + 1, NULL, 16);
+}
+
+void pollNextNode() {
+  char ask[8], buf[48];
+  snprintf(ask, sizeof(ask), "?%u", pollNode);
+  while (trunk[pollLevel]->available()) trunk[pollLevel]->read();   // drop stale bytes
+  sendToTrunk(pollLevel, ask);
+
+  if (readLine(*trunk[pollLevel], buf, sizeof(buf), 60) && checksumOk(buf)) {
+    misses[pollLevel][pollNode] = 0;
+    Serial.print("{\"level\":");
+    Serial.print(pollLevel + 1);
+    Serial.print(",\"frame\":\"");
+    Serial.print(buf);
+    Serial.println("\"}");
+  } else if (++misses[pollLevel][pollNode] == 3) {
+    Serial.print("{\"level\":");
+    Serial.print(pollLevel + 1);
+    Serial.print(",\"node\":");
+    Serial.print(pollNode);
+    Serial.println(",\"offline\":true}");
+  }
+}
+
+void handleLaptop(const char *s) {
+  int lvl, node;
+  char modes[8];
+  if (s[0] == 'L' && sscanf(s + 1, "%d,%d,%4s", &lvl, &node, modes) == 3 && lvl >= 1 && lvl <= 3) {
+    char out[16];
+    snprintf(out, sizeof(out), "L%d,%s", node, modes);
+    sendToTrunk(lvl - 1, out);
+  } else if (s[0] == 'G' && (s[1] == 'E' || s[1] == 'X')) {
+    digitalWrite(RELAY_PIN[s[1] == 'X'], s[2] == '1' ? LOW : HIGH);
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  Serial1.begin(9600);
+  Serial2.begin(9600);
+  Serial3.begin(9600);
+  for (uint8_t i = 0; i < 3; i++) {
+    pinMode(DE_RE_PIN[i], OUTPUT);
+    digitalWrite(DE_RE_PIN[i], LOW);
+  }
+  for (uint8_t i = 0; i < 2; i++) {
+    pinMode(RELAY_PIN[i], OUTPUT);
+    digitalWrite(RELAY_PIN[i], HIGH);       // barriers down
+  }
+}
+
+void loop() {
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == '\n') {
+      cmd[cmdLen] = 0;
+      handleLaptop(cmd);
+      cmdLen = 0;
+    } else if (c != '\r' && cmdLen < sizeof(cmd) - 1) {
+      cmd[cmdLen++] = c;
+    }
+  }
+
+  pollNextNode();                           // one node per pass, about every 45 ms
+  if (++pollNode > NODES_PER_LEVEL) {
+    pollNode = 1;
+    pollLevel = (pollLevel + 1) % 3;
+  }
+}`;
+
+            let activeSketch = 'node';
+            function showSketch(which) {
+                activeSketch = which;
+                $('codeBlock').textContent = which === 'node' ? NODE_SKETCH : GATEWAY_SKETCH;
+                $('tabNode').setAttribute('aria-pressed', String(which === 'node'));
+                $('tabGateway').setAttribute('aria-pressed', String(which === 'gateway'));
+            }
+
+            function copySketch() {
+                const text = activeSketch === 'node' ? NODE_SKETCH : GATEWAY_SKETCH;
+                const done = () => toast('Sketch copied to clipboard');
+                const fallback = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'absolute';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); done(); }
+                    catch (e) { toast('Copy failed. Select the sketch and copy it manually.'); }
+                    document.body.removeChild(ta);
+                };
+                if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+                else fallback();
+            }
+
+            // =====================================================================
+            // Main loop
+            // =====================================================================
+            function tick(now) {
+                const dt = Math.min(0.1, (now - state.lastFrame) / 1000);
+                state.lastFrame = now;
+                const ms = motionScale();
+
+                if (!sim.paused) {
+                    sim.t += dt * sim.speed;
+
+                    // arrivals
+                    let guard = 0;
+                    while (sim.t >= sim.nextArrival && guard++ < 8) {
+                        if (state.pending < 6) state.pending++; else stats.balked++;
+                        scheduleArrival();
+                    }
+                    if (state.pending > 0 && entryClear()) {
+                        const noRoom = state.emergency || gates.entry.mode === 'closed' || lotFullFor('car') && lotFullFor('ev') && lotFullFor('pwd');
+                        state.pending--;
+                        if (noRoom) stats.balked++;
+                        else spawnCar();
+                    }
+
+                    cars.forEach((c) => stepCar(c, dt, ms));
+                    stepGate('entry', gates.entry, dt);
+                    stepGate('exit', gates.exit, dt);
+
+                    // cleanup
+                    for (let i = cars.length - 1; i >= 0; i--) {
+                        const c = cars[i];
+                        if (c.state === 'gone') {
+                            if (c.bay && c.bay.assignedTo === c) c.bay.assignedTo = null;
+                            if (gates.entry.serving === c) gates.entry.serving = null;
+                            if (gates.exit.serving === c) gates.exit.serving = null;
+                            cars.splice(i, 1);
+                        }
+                    }
+
+                    // history sample and random faults
+                    if (sim.t >= sim.nextSample) {
+                        history.push({ t: sim.t, occ: bays.filter((b) => b.seenOcc).length });
+                        if (history.length > 300) history.shift();
+                        sim.nextSample = sim.t + 300;
+                        uiDirty.hist = true;
+                    }
+                    if (sim.t >= sim.nextFault) {
+                        sim.nextFault = sim.t + 60;
+                        randomFaults();
+                    }
+                }
+
+                // sensors read every 250 ms of real time, staggered per bay
+                bays.forEach((b) => {
+                    if (now >= b.nextRead) {
+                        b.nextRead = now + 250;
+                        readSensor(b, now);
+                    }
+                });
+                // gateway polls one node about every 45 ms
+                state.pollTimer += dt * 1000;
+                while (state.pollTimer >= 45) {
+                    state.pollTimer -= 45;
+                    pollNode(nodes[state.pollIdx]);
+                    state.pollIdx = (state.pollIdx + 1) % nodes.length;
+                }
+
+                drawLot(now);
+
+                state.uiTimer += dt;
+                if (state.uiTimer >= 0.25) {
+                    state.uiTimer = 0;
+                    updateKpis();
+                    updateTabs();
+                    updateSign();
+                    updateLevelBars();
+                    updateRevenue();
+                    updateNodeGrid();
+                    updateBus();
+                    if (uiDirty.gates || true) { updateGatesDom(); uiDirty.gates = false; }
+                    if (uiDirty.alerts) { updateAlertsDom(); uiDirty.alerts = false; }
+                    if (uiDirty.log) { updateLog(); uiDirty.log = false; }
+                    if (state.selected) { renderInspector(); uiDirty.inspector = false; }
+                    if (uiDirty.hist || history.length) { drawHistory(); uiDirty.hist = false; }
+                }
+                window.requestAnimationFrame(tick);
+            }
+
+            function init() {
+                buildBays();
+                buildTabs();
+                buildNodeGrid();
+                buildSpeedButtons();
+                bindCanvas();
+                bindUi();
+                fitCanvas();
+                fitHist();
+                showSketch('node');
+                $('tabNode').addEventListener('click', () => showSketch('node'));
+                $('tabGateway').addEventListener('click', () => showSketch('gateway'));
+                $('copyCodeBtn').addEventListener('click', copySketch);
+                updatePricingLabels();
+
+                populate(0.34);
+                // seed 24 hours of history so the chart is not empty
+                for (let i = 288; i > 0; i--) {
+                    const t = sim.t - i * 300;
+                    const h = (t % 86400) / 3600;
+                    const base = h < 6 ? 0.08 : h < 8 ? 0.2 : h < 10 ? 0.55 : h < 17 ? 0.6 : h < 20 ? 0.45 : 0.18;
+                    history.push({ t, occ: Math.round(bays.length * clamp(base + rand(-0.04, 0.04), 0, 1)) });
+                }
+                sim.nextSample = sim.t + 300;
+                sim.nextFault = sim.t + 60;
+                scheduleArrival();
+                busPush('# gateway online, polling 36 nodes on 3 RS-485 trunks', 'cmd');
+                setLevel(1);
+
+                window.addEventListener('resize', () => { fitCanvas(); fitHist(); });
+                if (window.ResizeObserver) new ResizeObserver(() => { fitCanvas(); fitHist(); }).observe(cv);
+                window.requestAnimationFrame(tick);
+            }
+
+            /*__DEBUG__*/
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+            else init();
+        })();
+    </script>
+</body>
+
+</html>

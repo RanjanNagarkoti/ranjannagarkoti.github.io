@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-METZ5B5FQX');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
+        crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <title>Arduino Home Parking Sensor Simulator — Ranjan Nagarkoti</title>
+    <meta name="description"
+        content="Interactive Arduino home garage parking sensor with an HC-SR04 ultrasonic sensor, a 4-LED proximity bar and a piezo buzzer. Drag the car, watch the echo timing, see the breadboard wiring and copy the sketch.">
+
+    <!-- SEO Enhancements -->
+    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/arduino-parking-sensor-simulator.html">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Arduino Home Parking Sensor Simulator — Ranjan Nagarkoti">
+    <meta property="og:description"
+        content="Drag a car toward the garage wall and watch an HC-SR04 ultrasonic sensor, LED bar and piezo react. Includes breadboard wiring and a copyable Arduino sketch.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/arduino-parking-sensor-simulator.html">
+    <meta property="og:site_name" content="Ranjan Nagarkoti Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arduino Home Parking Sensor Simulator — Ranjan Nagarkoti">
+    <meta name="twitter:description"
+        content="Drag a car toward the garage wall and watch an HC-SR04 ultrasonic sensor, LED bar and piezo react. Includes breadboard wiring and a copyable Arduino sketch.">
+
+    <!-- Schema.org Structured Data for WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Arduino Home Parking Sensor Simulator",
+      "description": "Interactive simulator for an Arduino HC-SR04 ultrasonic parking sensor with LED proximity bar and piezo buzzer, including echo timing, breadboard wiring and a copyable C++ sketch",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web-based",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ranjan Nagarkoti",
+        "url": "https://www.ranjannagarkoti.com.np/"
+      },
+      "datePublished": "2026-12-12",
+      "keywords": "arduino, hc-sr04, ultrasonic, parking sensor, reverse radar, pulseIn, piezo, breadboard"
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ranjannagarkoti.com.np/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.ranjannagarkoti.com.np/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Arduino Home Parking Sensor Simulator",
+          "item": "https://www.ranjannagarkoti.com.np/arduino-parking-sensor-simulator.html"
+        }
+      ]
+    }
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Same design tokens as index.html, tools.html and futsal-calculator.html */
+        :root {
+            --ink: #0f1720;
+            --panel: #161f2b;
+            --panel-line: #26313f;
+            --paper: #eeeae1;
+            --paper-dim: #a9b0ab;
+            --amber: #e8a33d;
+            --amber-light: #f0ae4c;
+            --teal: #5aa89a;
+            --red: #d97066;
+            --blue: #7fb0e0;
+            --radius: 10px;
+            --maxw: 920px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Green self-healing cutting mat: 5 mm fine grid, bolder line every 5 cm, speckled PVC surface */
+        body {
+            margin: 0;
+            background-color: #24634a;
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, .12), transparent 60%),
+                linear-gradient(to right, rgba(255, 255, 255, .32) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .32) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(255, 255, 255, .11) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .11) 1px, transparent 1px),
+                radial-gradient(rgba(0, 0, 0, .12) 1px, transparent 1.2px);
+            background-size: 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px, 4px 4px;
+            color: var(--paper);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            margin: 0 0 .3em;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            color: var(--amber);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        canvas:focus-visible,
+        pre:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            text-decoration: none;
+            margin-bottom: 18px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 32, .9);
+            border: 1px solid var(--panel-line);
+        }
+
+        .back:hover {
+            color: var(--paper);
+        }
+
+        header.top {
+            margin-bottom: 24px;
+            padding: 20px 22px;
+            border-radius: var(--radius);
+            background: rgba(15, 23, 32, .92);
+            border: 1px solid var(--panel-line);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        header.top p {
+            color: var(--paper-dim);
+            max-width: 64ch;
+            margin: 6px 0 0;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--panel-line);
+            border-radius: var(--radius);
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .card .card-sub {
+            color: var(--paper-dim);
+            font-size: .85rem;
+            margin: 0 0 16px;
+            max-width: 72ch;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .grid-2>.card {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 760px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- Stage ---------- */
+        .stage-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 16px;
+            margin-bottom: 12px;
+        }
+
+        .zone {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .zone-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--teal);
+            box-shadow: 0 0 10px var(--teal);
+            transition: background-color .15s linear, box-shadow .15s linear;
+        }
+
+        .zone-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--paper-dim);
+        }
+
+        .zone-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 0;
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .76rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            color: var(--paper-dim);
+        }
+
+        .pill.main {
+            color: var(--teal);
+            font-size: .85rem;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--panel-line);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        #garageCanvas {
+            cursor: grab;
+            touch-action: none;
+        }
+
+        #garageCanvas.dragging {
+            cursor: grabbing;
+        }
+
+        .hint-line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px 14px;
+            margin: 8px 2px 0;
+            font-size: .78rem;
+            color: var(--paper-dim);
+        }
+
+        /* ---------- LED bar ---------- */
+        .ledbar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+        }
+
+        .ledcell {
+            text-align: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            color: var(--paper-dim);
+        }
+
+        .ledlens {
+            --on: 0;
+            --rgb: 16, 185, 129;
+            height: 22px;
+            margin-bottom: 6px;
+            border-radius: 999px;
+            background: rgba(var(--rgb), calc(.14 + var(--on) * .76));
+            border: 1px solid rgba(var(--rgb), calc(.3 + var(--on) * .6));
+            box-shadow: 0 0 calc(var(--on) * 20px) rgba(var(--rgb), calc(var(--on) * .8));
+            transition: background-color 60ms linear, box-shadow 60ms linear;
+        }
+
+        .ledbar-meta {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            color: var(--paper-dim);
+            padding-bottom: 2px;
+        }
+
+        /* ---------- Modes ---------- */
+        .modes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+            align-items: center;
+        }
+
+        .mode-btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--panel-line);
+            background: transparent;
+            color: var(--paper);
+            transition: .2s ease;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .mode-btn[aria-pressed="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #1a1206;
+        }
+
+        .mode-btn[aria-pressed="true"]:hover {
+            background: var(--amber-light);
+        }
+
+        .mode-btn.demo {
+            margin-left: auto;
+            border-style: dashed;
+        }
+
+        .mode-desc {
+            width: 100%;
+            margin: 2px 0 0;
+            font-size: .84rem;
+            color: var(--paper-dim);
+        }
+
+        /* ---------- Scope ---------- */
+        .scope-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 760px) {
+            .scope-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .formula {
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            line-height: 1.7;
+            color: var(--paper-dim);
+        }
+
+        .formula .hot {
+            color: var(--teal);
+        }
+
+        .formula .warm {
+            color: var(--amber);
+        }
+
+        .formula .live {
+            display: block;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--panel-line);
+            color: #7dd3fc;
+        }
+
+        /* ---------- Breadboard ---------- */
+        .readouts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 16px;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: var(--ink);
+            border: 1px dashed var(--panel-line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--paper-dim);
+        }
+
+        .readouts strong {
+            color: var(--paper);
+            font-weight: 500;
+        }
+
+        .pinstates {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pinstates .lbl {
+            margin-right: 4px;
+        }
+
+        .pinchip {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--panel-line);
+            color: var(--paper-dim);
+            transition: background-color 80ms linear, border-color 80ms linear;
+        }
+
+        .pinchip[data-hi="1"] {
+            color: #fff;
+        }
+
+        .pinchip.c-green[data-hi="1"] {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, .22);
+        }
+
+        .pinchip.c-yellow[data-hi="1"] {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, .22);
+        }
+
+        .pinchip.c-orange[data-hi="1"] {
+            border-color: #f97316;
+            background: rgba(249, 115, 22, .22);
+        }
+
+        .pinchip.c-red[data-hi="1"] {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, .22);
+        }
+
+        .pinchip.c-tone[data-hi="1"] {
+            border-color: var(--amber);
+            background: rgba(232, 163, 61, .22);
+        }
+
+        .bb-scroll {
+            overflow-x: auto;
+            border-radius: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .bb-scroll svg {
+            width: 100%;
+            min-width: 600px;
+            height: auto;
+            display: block;
+        }
+
+        .bb-text {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            fill: #4f4938;
+        }
+
+        .bb-text-light {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            fill: #eeeae1;
+        }
+
+        .bb-holes rect {
+            fill: #6e6857;
+        }
+
+        .bb-led {
+            --on: 0;
+        }
+
+        .bb-led .bb-glow {
+            opacity: var(--on);
+            transition: opacity 80ms linear;
+        }
+
+        .bb-led .bb-dome {
+            fill: rgba(var(--rgb), calc(.3 + var(--on) * .7));
+            transition: fill 80ms linear;
+        }
+
+        #bbButton {
+            cursor: pointer;
+        }
+
+        #bbCap {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 75ms ease;
+        }
+
+        .bb-pressed #bbCap {
+            transform: translateY(2px) scale(.9);
+        }
+
+        .bb-piezo .waves {
+            opacity: 0;
+        }
+
+        .bb-piezo[data-sound="1"] .waves {
+            opacity: 1;
+        }
+
+        .bb-piezo[data-sound="1"] .disc {
+            animation: buzz .06s linear 2;
+        }
+
+        #bbModule .xdcr {
+            transition: opacity 80ms linear;
+        }
+
+        #bbModule[data-ping="1"] .ring {
+            stroke: #7dd3fc;
+            stroke-width: 2.4;
+        }
+
+        @keyframes buzz {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(.8px, 0);
+            }
+
+            100% {
+                transform: translate(-.8px, 0);
+            }
+        }
+
+        /* ---------- Controls ---------- */
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .control {
+            margin-top: 18px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+            font-size: .9rem;
+        }
+
+        .control-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            color: var(--amber);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--amber);
+            cursor: pointer;
+        }
+
+        .range-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: .75rem;
+            color: var(--paper-dim);
+        }
+
+        .presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .preset {
+            padding: 8px 0;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .8rem;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .preset:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .link-btn {
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            font-size: .82rem;
+            color: var(--paper-dim);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            color: var(--amber);
+        }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--panel-line);
+        }
+
+        .switch-row p {
+            margin: 0;
+            font-size: .9rem;
+        }
+
+        .switch-row .hint {
+            font-size: .78rem;
+            color: var(--paper-dim);
+        }
+
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 999px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--paper-dim);
+            transition: transform .15s ease, background .15s ease;
+        }
+
+        .switch[aria-checked="true"] {
+            background: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .switch[aria-checked="true"]::after {
+            transform: translateX(20px);
+            background: #1a1206;
+        }
+
+        /* ---------- Zone table ---------- */
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table.wiring {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .86rem;
+            min-width: 440px;
+        }
+
+        table.wiring th,
+        table.wiring td {
+            text-align: left;
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--panel-line);
+        }
+
+        table.wiring th {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .8rem;
+            color: var(--paper-dim);
+            font-weight: 600;
+        }
+
+        table.wiring td:first-child {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        table.wiring code,
+        .note code,
+        .learn code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .8rem;
+            color: var(--amber);
+        }
+
+        table.wiring tr[data-active="1"] td {
+            background: rgba(232, 163, 61, .09);
+        }
+
+        .learn {
+            margin: 16px 0 0;
+            padding: 14px 0 0;
+            border-top: 1px solid var(--panel-line);
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            font-size: .85rem;
+            color: var(--paper-dim);
+        }
+
+        .learn strong {
+            color: var(--paper);
+            font-weight: 500;
+        }
+
+        .note {
+            font-size: .8rem;
+            color: var(--paper-dim);
+            margin-top: 12px;
+        }
+
+        .note strong {
+            color: var(--paper);
+        }
+
+        pre {
+            margin: 0;
+            padding: 16px;
+            overflow: auto;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+            border-radius: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            line-height: 1.55;
+            color: var(--paper);
+            tab-size: 2;
+        }
+
+        #arduinoCodeBlock {
+            max-height: 420px;
+        }
+
+        .code-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 22px 0 8px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .code-head h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: var(--radius);
+            font-family: 'Space Grotesk';
+            font-weight: 600;
+            font-size: .92rem;
+            background: var(--amber);
+            color: #1a1206;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .cta:hover {
+            background: var(--amber-light);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--amber);
+            color: #1a1206;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-size: .88rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .15s ease;
+            z-index: 10;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        footer {
+            width: fit-content;
+            max-width: calc(100% - 40px);
+            margin: 0 auto 32px;
+            padding: 10px 18px;
+            text-align: center;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 32, .92);
+            border: 1px solid var(--panel-line);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <a class="back" href="../tools.html">← Back to tools</a>
+        <header class="top">
+            <h1>Arduino Home Parking Sensor</h1>
+            <p>Reverse into your garage with confidence. An HC-SR04 ultrasonic sensor on the wall measures the gap to
+                your bumper, four LEDs show how close you are and a piezo beeps faster the nearer you get. Drag the car
+                to try it, then follow the wiring and copy the sketch.</p>
+        </header>
+
+        <!-- Garage stage -->
+        <div class="card">
+            <div class="stage-head">
+                <div class="zone">
+                    <span class="zone-dot" id="zoneDot"></span>
+                    <div>
+                        <div class="zone-label">Proximity zone</div>
+                        <p class="zone-title" id="zoneTitle">CLEAR • SAFE</p>
+                    </div>
+                </div>
+                <div class="pills">
+                    <span class="pill main" id="distPill">READS: 65.0 cm</span>
+                    <span class="pill" id="echoPill">ECHO: 3790 µs</span>
+                </div>
+            </div>
+
+            <div class="canvas-wrap">
+                <canvas id="garageCanvas" width="900" height="300" tabindex="0" role="slider"
+                    aria-label="Car distance from the garage wall sensor, 4 to 100 centimetres. Use the left and right arrow keys."
+                    aria-valuemin="4" aria-valuemax="100" aria-valuenow="65"></canvas>
+            </div>
+            <div class="hint-line">
+                <span>Drag the car, use the slider, or press the arrow keys while the garage is focused.</span>
+                <span id="soundHint">Buzzer sound is off. Turn it on in the controls.</span>
+            </div>
+
+            <div class="ledbar" aria-label="Dashboard LED proximity bar">
+                <div class="ledbar-meta">
+                    <span>DASHBOARD LED BAR</span>
+                    <span id="beepRateLabel">PIEZO: SILENT</span>
+                </div>
+                <div class="ledcell">
+                    <div class="ledlens" id="dashLed0" style="--rgb:16,185,129"></div>
+                    <span id="dashLbl0">D4 · &lt;75 cm</span>
+                </div>
+                <div class="ledcell">
+                    <div class="ledlens" id="dashLed1" style="--rgb:245,158,11"></div>
+                    <span id="dashLbl1">D5 · &lt;50 cm</span>
+                </div>
+                <div class="ledcell">
+                    <div class="ledlens" id="dashLed2" style="--rgb:249,115,22"></div>
+                    <span id="dashLbl2">D6 · &lt;30 cm</span>
+                </div>
+                <div class="ledcell">
+                    <div class="ledlens" id="dashLed3" style="--rgb:239,68,68"></div>
+                    <span id="dashLbl3">D7 · &lt;15 cm</span>
+                </div>
+            </div>
+
+            <div class="modes" id="modeButtons" role="group" aria-label="Sensor mode"></div>
+        </div>
+
+        <!-- Echo timing -->
+        <div class="card">
+            <h2>Echo timing</h2>
+            <p class="card-sub">What the Arduino actually sees on its two sensor pins. TRIG gets a 10 µs pulse, the
+                sensor sends ultrasound, and ECHO stays high until the reflection returns. <code
+                    style="font-family:'IBM Plex Mono',monospace;color:var(--amber)">pulseIn()</code> measures that
+                width.</p>
+            <div class="scope-grid">
+                <div class="canvas-wrap">
+                    <canvas id="scopeCanvas" width="640" height="190"
+                        aria-label="Oscilloscope view of the TRIG and ECHO pins"></canvas>
+                </div>
+                <div class="formula">
+                    <span>// speed of sound in the code</span>
+                    <span class="hot">distance = echoUs * 0.0343 / 2;</span>
+                    <span class="live" id="formulaLive">(3790 µs × 0.0343) / 2 = 65.0 cm</span>
+                    <span class="live warm" id="tempNote">20 °C: sound travels at 343 m/s, so the code is exact.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Breadboard -->
+        <div class="card">
+            <h2>Breadboard wiring</h2>
+            <p class="card-sub">The HC-SR04 gets 5 V and GND and talks on D9 (TRIG) and D10 (ECHO). Four LEDs on D4 to
+                D7
+                each have a 220 Ω resistor, the piezo sits on D8 and the mode button on D2 uses the internal pull-up.
+                Everything reacts live to the garage above.</p>
+
+            <div class="readouts" aria-live="off">
+                <div>Mode presses: <strong id="buttonPressCount">0</strong></div>
+                <div>Pin 2 (button): <strong id="d2State">HIGH</strong></div>
+                <div class="pinstates" id="pinStates"></div>
+            </div>
+
+            <div class="bb-scroll">
+                <svg id="breadboardSvg" viewBox="0 0 666 384" role="img"
+                    aria-label="Breadboard diagram: HC-SR04 with VCC to 5 volts, GND to ground, TRIG to pin D9 and ECHO to pin D10; four LEDs with 220 ohm resistors on pins D4 to D7; a piezo buzzer on D8; a push button on D2">
+                    <defs>
+                        <radialGradient id="glowGreen">
+                            <stop offset="0" stop-color="#22d39a" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#22d39a" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowYellow">
+                            <stop offset="0" stop-color="#ffb52e" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#ffb52e" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowOrange">
+                            <stop offset="0" stop-color="#ff8a3d" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#ff8a3d" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowRed">
+                            <stop offset="0" stop-color="#ff5a4d" stop-opacity=".95" />
+                            <stop offset="1" stop-color="#ff5a4d" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="mesh" cx=".5" cy=".5" r=".5">
+                            <stop offset="0" stop-color="#2b3441" />
+                            <stop offset="1" stop-color="#0f141b" />
+                        </radialGradient>
+                        <linearGradient id="boardShade" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#efeadb" />
+                            <stop offset="1" stop-color="#ddd6c1" />
+                        </linearGradient>
+                        <linearGradient id="pcbBlue" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#2a6bc4" />
+                            <stop offset="1" stop-color="#1b4a94" />
+                        </linearGradient>
+                        <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#e5e8ee" />
+                            <stop offset="1" stop-color="#9aa3b2" />
+                        </linearGradient>
+                    </defs>
+
+                    <g transform="translate(0 20)">
+                        <!-- Arduino digital header -->
+                        <rect x="328" y="14" width="154" height="34" rx="4" fill="#0e5f66" stroke="#0a4448" />
+                        <text class="bb-text-light" x="334" y="27" style="font-size:9px">ARDUINO UNO</text>
+                        <g id="headerPins" fill="#d4af37"></g>
+                        <g id="headerLabels" class="bb-text-light" style="font-size:9px"></g>
+
+                        <!-- HC-SR04 ultrasonic module -->
+                        <g id="bbModule" data-ping="0">
+                            <rect x="489" y="2" width="148" height="60" rx="4" fill="url(#pcbBlue)" stroke="#143a78" />
+                            <circle cx="526" cy="31" r="23" fill="url(#silver)" stroke="#6b7384" class="ring" />
+                            <circle cx="526" cy="31" r="18" fill="url(#mesh)" />
+                            <circle cx="526" cy="31" r="12" fill="none" stroke="#3a4558" stroke-dasharray="1.5 2.5" />
+                            <circle cx="526" cy="31" r="4" fill="#0a0e13" />
+                            <circle cx="600" cy="31" r="23" fill="url(#silver)" stroke="#6b7384" class="ring" />
+                            <circle cx="600" cy="31" r="18" fill="url(#mesh)" />
+                            <circle cx="600" cy="31" r="12" fill="none" stroke="#3a4558" stroke-dasharray="1.5 2.5" />
+                            <circle cx="600" cy="31" r="4" fill="#0a0e13" />
+                            <rect x="552" y="12" width="22" height="9" rx="2" fill="url(#silver)" stroke="#6b7384" />
+                            <rect x="556" y="26" width="14" height="6" rx="1" fill="#10151c" />
+                            <text x="563" y="43" text-anchor="middle" fill="#cfe1ff"
+                                style="font:600 5.6px 'IBM Plex Mono',monospace">HC-SR04</text>
+                            <text x="526" y="8" text-anchor="middle" fill="#cfe1ff"
+                                style="font:500 6px 'IBM Plex Mono',monospace">T</text>
+                            <text x="600" y="8" text-anchor="middle" fill="#cfe1ff"
+                                style="font:500 6px 'IBM Plex Mono',monospace">R</text>
+                            <g fill="#e8d28a" id="modulePins">
+                                <rect x="540" y="62" width="4" height="9" />
+                                <rect x="554" y="62" width="4" height="9" />
+                                <rect x="568" y="62" width="4" height="9" />
+                                <rect x="582" y="62" width="4" height="9" />
+                            </g>
+                            <g fill="#cfe1ff" text-anchor="middle" style="font:500 5.4px 'IBM Plex Mono',monospace">
+                                <text x="542" y="57">VCC</text>
+                                <text x="556" y="57">TRG</text>
+                                <text x="570" y="57">ECH</text>
+                                <text x="584" y="57">GND</text>
+                            </g>
+                        </g>
+
+                        <!-- Breadboard body -->
+                        <rect x="10" y="72" width="646" height="284" rx="10" fill="url(#boardShade)" stroke="#b8b19b" />
+                        <rect x="10" y="226" width="646" height="24" fill="#cfc8b4" />
+                        <line x1="10" y1="226" x2="656" y2="226" stroke="#b8b19b" />
+                        <line x1="10" y1="250" x2="656" y2="250" stroke="#b8b19b" />
+                        <!-- power rails -->
+                        <line x1="24" y1="90" x2="640" y2="90" stroke="#d9534f" stroke-width="2" />
+                        <line x1="24" y1="122" x2="640" y2="122" stroke="#3b82c4" stroke-width="2" />
+                        <text class="bb-text" x="14" y="103" style="font-size:9px">+</text>
+                        <text class="bb-text" x="14" y="116" style="font-size:9px">−</text>
+                        <g class="bb-holes" id="bbHoles"></g>
+
+                        <!-- Tactile push button (4 legs, straddles the centre gap) -->
+                        <g id="bbButton">
+                            <g stroke="#b9b9c1" stroke-width="3" stroke-linecap="round">
+                                <line x1="94" y1="216" x2="94" y2="226" />
+                                <line x1="136" y1="216" x2="136" y2="226" />
+                                <line x1="94" y1="252" x2="94" y2="262" />
+                                <line x1="136" y1="252" x2="136" y2="262" />
+                            </g>
+                            <rect x="86" y="222" width="58" height="34" rx="6" fill="#26262c" stroke="#101014" />
+                            <rect x="90" y="226" width="50" height="3" rx="1.5" fill="#fff" opacity=".08" />
+                            <circle id="bbCap" cx="115" cy="239" r="11.5" fill="#e8a33d" stroke="#b27419"
+                                stroke-width="1.5" />
+                            <circle cx="115" cy="239" r="5" fill="#f4c46f" opacity=".6" />
+                            <rect x="86" y="222" width="58" height="34" fill="transparent" />
+                        </g>
+
+                        <!-- 4 x (resistor + LED) and the piezo, generated from JS -->
+                        <g id="bbChains"></g>
+                        <!-- jumper wires drawn on top, generated from JS -->
+                        <g id="bbWires"></g>
+
+                        <!-- Labels -->
+                        <text class="bb-text" x="100" y="314">Mode button: D2 → GND</text>
+                        <text class="bb-text" x="100" y="340" style="font-size:9.5px">Long LED leg (+) faces the
+                            resistor. Every cathode (−) goes to the GND rail.</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Controls + zones -->
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-head">
+                    <h2>Sensor and vehicle controls</h2>
+                    <button id="resetControlsBtn" class="link-btn" type="button">Reset to defaults</button>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="distanceSlider">Distance to wall</label>
+                        <span class="control-value" id="distanceLabel"></span>
+                    </div>
+                    <input id="distanceSlider" type="range" min="4" max="100" step="1" value="65" />
+                    <div class="range-ends"><span>4 cm (wall)</span><span>100 cm (far)</span></div>
+                    <div class="presets" id="presets">
+                        <button type="button" class="preset" data-cm="85">85 cm</button>
+                        <button type="button" class="preset" data-cm="45">45 cm</button>
+                        <button type="button" class="preset" data-cm="22">22 cm</button>
+                        <button type="button" class="preset" data-cm="10">10 cm</button>
+                    </div>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="tempSlider">Air temperature</label>
+                        <span class="control-value" id="tempLabel"></span>
+                    </div>
+                    <input id="tempSlider" type="range" min="-10" max="45" step="1" value="20" />
+                    <div class="range-ends"><span>−10 °C</span><span>45 °C</span></div>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="brightnessSlider">LED brightness</label>
+                        <span class="control-value" id="brightnessLabel"></span>
+                    </div>
+                    <input id="brightnessSlider" type="range" min="20" max="100" step="5" value="100" />
+                    <div class="range-ends"><span>Dim</span><span>Full</span></div>
+                </div>
+
+                <div class="switch-row">
+                    <div>
+                        <p id="noiseLabel">Sensor noise</p>
+                        <p class="hint">Adds jitter and the odd missed echo, smoothed in code</p>
+                    </div>
+                    <button id="noiseToggleBtn" class="switch" type="button" role="switch" aria-checked="false"
+                        aria-labelledby="noiseLabel"></button>
+                </div>
+
+                <div class="switch-row">
+                    <div>
+                        <p id="soundLabel">Buzzer sound</p>
+                        <p class="hint" id="soundSwitchHint">Off. Turn on to hear the piezo.</p>
+                    </div>
+                    <button id="soundToggleBtn" class="switch" type="button" role="switch" aria-checked="false"
+                        aria-labelledby="soundLabel"></button>
+                </div>
+
+                <div class="control">
+                    <div class="control-row">
+                        <label for="volumeSlider">Buzzer volume</label>
+                        <span class="control-value" id="volumeLabel"></span>
+                    </div>
+                    <input id="volumeSlider" type="range" min="0" max="100" step="5" value="40" />
+                    <div class="range-ends"><span>Quiet</span><span>Loud</span></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Zones and alerts</h2>
+                <p class="card-sub">The highlighted row is the zone you are in right now. Thresholds scale with the
+                    selected mode.</p>
+                <div class="table-scroll">
+                    <table class="wiring" id="zoneTable">
+                        <thead>
+                            <tr>
+                                <th>Zone</th>
+                                <th>Distance</th>
+                                <th>LEDs lit</th>
+                                <th>Piezo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="zoneRows"></tbody>
+                    </table>
+                </div>
+
+                <ul class="learn">
+                    <li><strong>The timing math.</strong> Sound covers 0.0343 cm per microsecond. It travels there and
+                        back, so the code divides the echo time by two.</li>
+                    <li><strong>Temperature matters.</strong> Sound is slower in cold air, so a cold garage makes the
+                        sensor read a little too far. Slide the temperature and watch the error.</li>
+                    <li><strong>Smoothing.</strong> The sketch averages readings so one bad echo cannot flip the LEDs or
+                        trigger a false alarm.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Code + wiring -->
+        <div class="card">
+            <h2>Wiring and sketch</h2>
+            <p class="card-sub">You need an Arduino Uno or Nano, an HC-SR04 sensor, 4 LEDs (green, yellow, orange, red),
+                4 resistors of 220 Ω, 1 piezo buzzer, 1 push button and jumper wires.</p>
+
+            <div class="table-scroll">
+                <table class="wiring">
+                    <thead>
+                        <tr>
+                            <th>Part</th>
+                            <th>Arduino pin</th>
+                            <th>In series</th>
+                            <th>Other side</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HC-SR04 VCC</td>
+                            <td><code>5V</code></td>
+                            <td>none</td>
+                            <td>power</td>
+                        </tr>
+                        <tr>
+                            <td>HC-SR04 TRIG</td>
+                            <td><code>D9</code> (output)</td>
+                            <td>none</td>
+                            <td>sensor TRIG</td>
+                        </tr>
+                        <tr>
+                            <td>HC-SR04 ECHO</td>
+                            <td><code>D10</code> (input)</td>
+                            <td>none</td>
+                            <td>sensor ECHO</td>
+                        </tr>
+                        <tr>
+                            <td>HC-SR04 GND</td>
+                            <td><code>GND</code></td>
+                            <td>none</td>
+                            <td>ground</td>
+                        </tr>
+                        <tr>
+                            <td>Green, yellow, orange, red LEDs</td>
+                            <td><code>D4, D5, D6, D7</code></td>
+                            <td>220 Ω to LED anode (+)</td>
+                            <td>cathode (−) to GND</td>
+                        </tr>
+                        <tr>
+                            <td>Piezo buzzer</td>
+                            <td><code>D8</code> (tone)</td>
+                            <td>none (a passive piezo can be driven directly)</td>
+                            <td>GND</td>
+                        </tr>
+                        <tr>
+                            <td>Mode push button</td>
+                            <td><code>D2</code> (INPUT_PULLUP)</td>
+                            <td>none</td>
+                            <td>GND</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note"><strong>Why 220 Ω:</strong> each LED draws roughly 8 to 14 mA from a 5 V pin, under the
+                Uno's
+                20 mA per-pin limit. The HC-SR04 runs from 5 V and draws about 15 mA, so the Uno's USB supply is plenty.
+                Keep the sensor aimed straight at the flat part of the bumper for the best echo.</p>
+
+            <div class="code-head">
+                <h3>parking_sensor.ino</h3>
+                <button id="copyCodeBtn" class="cta" type="button">Copy sketch</button>
+            </div>
+            <pre id="arduinoCodeBlock" tabindex="0"></pre>
+        </div>
+    </div>
+
+    <div id="statusBanner" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html"
+            style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        (function () {
+            'use strict';
+
+            const $ = (id) => document.getElementById(id);
+            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+            // ---------- Modes (match the sketch) ----------
+            const BASE = [75, 50, 30, 15];   // cm: first LED, second, third, stop
+            const MODES = [
+                { id: 'normal', name: 'Normal', scale: 1.0, desc: 'Standard thresholds. First LED at 75 cm, stop alarm under 15 cm.' },
+                { id: 'tight', name: 'Tight garage', scale: 0.6, desc: 'Every threshold is ×0.6, so you can pull in closer before the alarm. First LED at 45 cm, stop under 9 cm.' },
+                { id: 'visual', name: 'Visual only', scale: 1.0, desc: 'The LEDs work as normal but the piezo stays silent.' }
+            ];
+
+            const state = {
+                modeIndex: 0,
+                dist: 65,            // true gap in cm
+                temp: 20,
+                noise: false,
+                demo: false, demoDir: -1, demoHold: 0,
+                brightness: 100,
+                soundOn: false, volume: 0.4,
+                dragging: false, dragOffset: 0,
+                reading: 65, smooth: 65, echoUs: 3790,
+                lastSense: 0, lastDist: 65, reversingUntil: 0,
+                beepTimer: 0,
+                pressCount: 0, lastPressAt: -Infinity,
+                lastFrame: performance.now()
+            };
+
+            const els = {
+                zoneDot: $('zoneDot'), zoneTitle: $('zoneTitle'),
+                distPill: $('distPill'), echoPill: $('echoPill'),
+                garage: $('garageCanvas'), scope: $('scopeCanvas'),
+                soundHint: $('soundHint'), beepRate: $('beepRateLabel'),
+                dashLeds: [0, 1, 2, 3].map((i) => $('dashLed' + i)),
+                dashLbls: [0, 1, 2, 3].map((i) => $('dashLbl' + i)),
+                modeButtons: $('modeButtons'),
+                formulaLive: $('formulaLive'), tempNote: $('tempNote'),
+                svg: $('breadboardSvg'), bbButton: $('bbButton'), bbModule: $('bbModule'),
+                pinStates: $('pinStates'), d2State: $('d2State'), pressCount: $('buttonPressCount'),
+                distSlider: $('distanceSlider'), distLabel: $('distanceLabel'),
+                tempSlider: $('tempSlider'), tempLabel: $('tempLabel'),
+                bright: $('brightnessSlider'), brightLabel: $('brightnessLabel'),
+                noiseToggle: $('noiseToggleBtn'),
+                soundToggle: $('soundToggleBtn'), soundSwitchHint: $('soundSwitchHint'),
+                volume: $('volumeSlider'), volumeLabel: $('volumeLabel'),
+                presets: $('presets'), reset: $('resetControlsBtn'),
+                zoneRows: $('zoneRows'),
+                code: $('arduinoCodeBlock'), copy: $('copyCodeBtn'), toast: $('statusBanner')
+            };
+
+            let bbLeds = [];
+            let chips = [];       // D4..D7
+            let toneChip = null;  // D8
+            let bbPiezo = null;
+            let toastTimer = null;
+            let lastText = new Map();
+
+            function setText(el, text) {
+                if (lastText.get(el) !== text) {
+                    lastText.set(el, text);
+                    el.textContent = text;
+                }
+            }
+
+            function gauss() {
+                return (Math.random() + Math.random() + Math.random() + Math.random() - 2) * 1.7;
+            }
+
+            // ---------- Zones ----------
+            function thresholds() {
+                const sc = MODES[state.modeIndex].scale;
+                return BASE.map((v) => v * sc);
+            }
+
+            function zoneOf(cm) {
+                const T = thresholds();
+                if (cm < T[3]) return { lvl: 4, leds: [1, 1, 1, 1], title: 'STOP • BRAKE NOW', color: '#ef4444', interval: 0, freq: 2750, beep: 'continuous alarm' };
+                if (cm < T[2]) return { lvl: 3, leds: [1, 1, 1, 0], title: 'CLOSE • CAUTION', color: '#f97316', interval: 180, freq: 2400, beep: 'rapid, every 180 ms' };
+                if (cm < T[1]) return { lvl: 2, leds: [1, 1, 0, 0], title: 'APPROACHING', color: '#f59e0b', interval: 360, freq: 2100, beep: 'medium, every 360 ms' };
+                if (cm < T[0]) return { lvl: 1, leds: [1, 0, 0, 0], title: 'OBJECT DETECTED', color: '#10b981', interval: 700, freq: 1850, beep: 'slow, every 700 ms' };
+                return { lvl: 0, leds: [0, 0, 0, 0], title: 'CLEAR • SAFE', color: '#5aa89a', interval: 0, freq: 0, beep: 'silent' };
+            }
+
+            // ---------- Audio (Web Audio piezo) ----------
+            let audioCtx = null;
+            let alarm = null;
+
+            function ensureAudio() {
+                if (audioCtx) return true;
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return false;
+                audioCtx = new AC();
+                return true;
+            }
+
+            function chirp(freq, dur) {
+                if (!state.soundOn || state.volume <= 0 || !ensureAudio()) return;
+                try {
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const t = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, t);
+                    g.gain.setValueAtTime(0.12 * state.volume, t);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + dur);
+                } catch (e) { /* audio blocked until a click */ }
+            }
+
+            function setAlarm(on, freq) {
+                const want = on && state.soundOn && state.volume > 0 && ensureAudio();
+                if (want && !alarm) {
+                    try {
+                        if (audioCtx.state === 'suspended') audioCtx.resume();
+                        const osc = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        osc.type = 'square';
+                        osc.frequency.value = freq;
+                        g.gain.value = 0.0001;
+                        osc.connect(g);
+                        g.connect(audioCtx.destination);
+                        osc.start();
+                        g.gain.setTargetAtTime(0.1 * state.volume, audioCtx.currentTime, 0.02);
+                        alarm = { osc, g };
+                    } catch (e) { alarm = null; }
+                } else if (!want && alarm) {
+                    const a = alarm;
+                    alarm = null;
+                    try {
+                        a.g.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.02);
+                        a.osc.stop(audioCtx.currentTime + 0.12);
+                    } catch (e) { /* already stopped */ }
+                } else if (want && alarm) {
+                    alarm.g.gain.setTargetAtTime(0.1 * state.volume, audioCtx.currentTime, 0.03);
+                    alarm.osc.frequency.setTargetAtTime(freq, audioCtx.currentTime, 0.02);
+                }
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) setAlarm(false, 0);
+            });
+
+            // ---------- Breadboard (generated on a 14 px hole grid) ----------
+            function buildBreadboard() {
+                const GX = (i) => 24 + 14 * i;
+                const xs = [];
+                for (let i = 0; i < 45; i++) xs.push(GX(i));
+                const rows = [100, 112];
+                for (let j = 0; j < 6; j++) rows.push(146 + 14 * j);
+                for (let k = 0; k < 6; k++) rows.push(262 + 14 * k);
+                let holes = '';
+                rows.forEach((y) => xs.forEach((x) => {
+                    holes += `<rect x="${x - 2}" y="${y - 2}" width="4" height="4" rx="1"/>`;
+                }));
+                $('bbHoles').innerHTML = holes;
+
+                const CHAINS = [
+                    { pin: 'D4', label: 'SAFE', rgb: '16,185,129', glow: 'glowGreen', flange: '#0a2219', edge: '#04110c', wire: '#3da35d' },
+                    { pin: 'D5', label: 'NEAR', rgb: '245,158,11', glow: 'glowYellow', flange: '#2b1d08', edge: '#140d03', wire: '#e3c53d' },
+                    { pin: 'D6', label: 'CLOSE', rgb: '249,115,22', glow: 'glowOrange', flange: '#2b1506', edge: '#140a03', wire: '#e8913a' },
+                    { pin: 'D7', label: 'STOP', rgb: '239,68,68', glow: 'glowRed', flange: '#2a1114', edge: '#120709', wire: '#e0573f' }
+                ];
+
+                // Header pins left to right. Targets increase left to right, so the jumpers never cross.
+                const header = [
+                    { n: '5V', color: '#d9534f' }, { n: 'GND', color: '#3a3a42' },
+                    { n: 'D2', color: '#aeb4ba' },
+                    { n: 'D4', color: CHAINS[0].wire }, { n: 'D5', color: CHAINS[1].wire },
+                    { n: 'D6', color: CHAINS[2].wire }, { n: 'D7', color: CHAINS[3].wire },
+                    { n: 'D8', color: '#8a6bd6' },
+                    { n: 'D9', color: '#36b6c9' }, { n: 'D10', color: '#d98cc4' }
+                ];
+                const hx = (k) => 342 + 14 * k;
+                let pinsSvg = '';
+                let labelsSvg = '';
+                header.forEach((h, k) => {
+                    pinsSvg += `<rect x="${hx(k) - 3}" y="34" width="6" height="10" rx="1"/>`;
+                    labelsSvg += `<text transform="translate(${hx(k) + 3} 10) rotate(-90)">${h.n}</text>`;
+                });
+                $('headerPins').innerHTML = pinsSvg;
+                $('headerLabels').innerHTML = labelsSvg;
+
+                const wire = (d, color) =>
+                    `<path d="${d}" stroke="#000" stroke-opacity=".4" stroke-width="6.5"/>` +
+                    `<path d="${d}" stroke="${color}" stroke-width="4"/>`;
+                const drop = (k, x2, y2) => `M${hx(k)} 39 C${hx(k)} 70 ${x2} 70 ${x2} ${y2}`;
+                // To a module pin: finish by coming in from below-left, because jumpers plug on from underneath
+                const toPin = (k, x2) => `M${hx(k)} 39 C${hx(k)} 66 ${x2 - 22} 80 ${x2} 71`;
+
+                let wires = '';
+                const dots = [[38, 100], [66, 112], [94, 160], [94, 290], [38, 112], [500, 160], [528, 146], [528, 112], [542, 100], [584, 112]];
+                wires += wire(drop(0, 38, 100), header[0].color);                 // Arduino 5V -> + rail
+                wires += wire(drop(1, 66, 112), header[1].color);                 // Arduino GND -> - rail
+                wires += wire(drop(2, 94, 160), header[2].color);                 // D2 -> button
+                wires += wire('M94 290 C58 290 28 240 38 112', '#3a3a42');        // button -> GND rail
+                wires += wire(toPin(8, 556), header[8].color);                    // D9 -> TRIG
+                wires += wire(toPin(9, 570), header[9].color);                    // D10 -> ECHO
+                wires += wire('M542 71 L542 100', '#d9534f');                     // sensor VCC -> + rail
+                wires += wire('M584 71 L584 112', '#3a3a42');                     // sensor GND -> - rail
+
+                let chainsSvg = '';
+                CHAINS.forEach((c, n) => {
+                    const x = GX(11 + 6 * n);   // jumper / resistor leg 1 column
+                    const rx = x + 9;           // resistor body
+                    const xa = x + 42;          // resistor leg 2 and LED anode column
+                    const xc = x + 56;          // LED cathode column
+                    const cx = x + 49;          // LED centre
+
+                    wires += wire(drop(n + 3, x, 160), header[n + 3].color);
+                    wires += wire(`M${xc} 146 C${xc + 9} 134 ${xc + 9} 124 ${xc} 112`, '#3a3a42');
+                    dots.push([x, 160], [xc, 146], [xc, 112]);
+
+                    chainsSvg += `
+                        <g stroke="#b9b9c1" stroke-width="2.4" stroke-linecap="round">
+                            <line x1="${x}" y1="216" x2="${rx}" y2="216"/>
+                            <line x1="${rx + 24}" y1="216" x2="${xa}" y2="216"/>
+                        </g>
+                        <rect x="${rx}" y="210" width="24" height="12" rx="5" fill="#d9b98a" stroke="#a98a5c"/>
+                        <rect x="${rx + 3}" y="210" width="3" height="12" fill="#c0392b"/>
+                        <rect x="${rx + 8}" y="210" width="3" height="12" fill="#c0392b"/>
+                        <rect x="${rx + 13}" y="210" width="3" height="12" fill="#7a4a21"/>
+                        <rect x="${rx + 19}" y="210" width="3" height="12" fill="#c9a227"/>
+                        <text class="bb-text" x="${x + 21}" y="243" text-anchor="middle">220 Ω</text>
+                        <g class="bb-led" style="--rgb:${c.rgb}">
+                            <circle class="bb-glow" cx="${cx}" cy="188" r="40" fill="url(#${c.glow})"/>
+                            <circle cx="${cx}" cy="188" r="14" fill="${c.flange}" stroke="${c.edge}"/>
+                            <circle class="bb-dome" cx="${cx}" cy="188" r="11"/>
+                            <ellipse cx="${cx - 4}" cy="183" rx="3.6" ry="2.2" fill="#fff" opacity=".4"/>
+                            <text class="bb-text" x="${xa}" y="209" text-anchor="middle" style="font-size:9px">+</text>
+                            <text class="bb-text" x="${xc}" y="209" text-anchor="middle" style="font-size:9px">−</text>
+                        </g>
+                        <text class="bb-text" x="${x + 28}" y="282" text-anchor="middle">${c.label}</text>
+                        <text class="bb-text" x="${x + 28}" y="296" text-anchor="middle">${c.pin}</text>`;
+                });
+
+                // Piezo buzzer: + on D8 (column 500), - to the GND rail (column 528)
+                wires += wire(drop(7, 500, 160), header[7].color);
+                wires += wire('M528 146 C537 134 537 124 528 112', '#3a3a42');
+                chainsSvg += `
+                    <g id="bbPiezo" class="bb-piezo" data-sound="0">
+                        <g class="disc">
+                            <circle cx="514" cy="188" r="17" fill="#1d1d22" stroke="#0a0a0c" stroke-width="1.5"/>
+                            <circle cx="514" cy="188" r="11" fill="none" stroke="#3a3a44"/>
+                            <circle cx="514" cy="188" r="3" fill="#060607"/>
+                        </g>
+                        <g class="waves" fill="none" stroke="#5aa89a" stroke-width="2" stroke-linecap="round">
+                            <path d="M535 181 Q540 188 535 195"/>
+                            <path d="M541 176 Q550 188 541 200"/>
+                            <path d="M547 171 Q560 188 547 205"/>
+                        </g>
+                        <text class="bb-text" x="500" y="209" text-anchor="middle" style="font-size:9px">+</text>
+                        <text class="bb-text" x="528" y="209" text-anchor="middle" style="font-size:9px">−</text>
+                    </g>
+                    <text class="bb-text" x="514" y="282" text-anchor="middle">PIEZO</text>
+                    <text class="bb-text" x="514" y="296" text-anchor="middle">D8</text>`;
+
+                $('bbChains').innerHTML = chainsSvg;
+                $('bbWires').innerHTML =
+                    `<g fill="none" stroke-linecap="round">${wires}</g>` +
+                    `<g fill="#cfcfd6" stroke="#8d8d96" stroke-width=".8">${dots.map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3"/>`).join('')}</g>`;
+
+                bbLeds = Array.from($('bbChains').querySelectorAll('.bb-led'));
+                bbPiezo = $('bbPiezo');
+
+                const chipDefs = [['D4', 'c-green'], ['D5', 'c-yellow'], ['D6', 'c-orange'], ['D7', 'c-red'], ['D8 piezo', 'c-tone']];
+                els.pinStates.innerHTML = '<span class="lbl">Output pins:</span>';
+                chipDefs.forEach(([text, cls]) => {
+                    const chip = document.createElement('span');
+                    chip.className = `pinchip ${cls}`;
+                    chip.textContent = text;
+                    els.pinStates.appendChild(chip);
+                });
+                const all = Array.from(els.pinStates.querySelectorAll('.pinchip'));
+                chips = all.slice(0, 4);
+                toneChip = all[4];
+            }
+
+            // ---------- Canvas helpers ----------
+            function rr(c, x, y, w, h, r) {
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.lineTo(x + w - r, y);
+                c.quadraticCurveTo(x + w, y, x + w, y + r);
+                c.lineTo(x + w, y + h - r);
+                c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                c.lineTo(x + r, y + h);
+                c.quadraticCurveTo(x, y + h, x, y + h - r);
+                c.lineTo(x, y + r);
+                c.quadraticCurveTo(x, y, x + r, y);
+                c.closePath();
+            }
+
+            function makeSurface(canvas, W, H) {
+                const surf = { canvas, W, H, ctx: canvas.getContext('2d'), k: 1 };
+                surf.fit = function () {
+                    const cssW = canvas.getBoundingClientRect().width || W;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    canvas.width = Math.round(cssW * dpr);
+                    canvas.height = Math.round(cssW * dpr * H / W);
+                    surf.k = canvas.width / W;
+                };
+                surf.fit();
+                return surf;
+            }
+
+            const G = { W: 900, H: 300, wall: 64, ppc: 6, cy: 150 };
+            const garage = makeSurface(els.garage, G.W, G.H);
+            const scope = makeSurface(els.scope, 640, 190);
+            const waves = [];
+            let lastWave = 0;
+
+            // ---------- Garage drawing ----------
+            function drawCar(c, bumperX, braking, reversing) {
+                const x = bumperX, yc = G.cy, len = 214, wid = 104;
+                c.save();
+                // soft shadow
+                c.fillStyle = 'rgba(0,0,0,.35)';
+                rr(c, x + 6, yc - wid / 2 + 8, len, wid, 28);
+                c.fill();
+                // wheels peeking out
+                c.fillStyle = '#0b0e12';
+                [[x + 34, -1], [x + 34, 1], [x + 150, -1], [x + 150, 1]].forEach(([wx, s]) => {
+                    rr(c, wx, yc + s * (wid / 2 - 2) - (s < 0 ? 4 : 2), 38, 8, 3);
+                    c.fill();
+                });
+                // body
+                const body = c.createLinearGradient(0, yc - wid / 2, 0, yc + wid / 2);
+                body.addColorStop(0, '#b9c6dc');
+                body.addColorStop(0.5, '#8aa0c4');
+                body.addColorStop(1, '#5d77a3');
+                c.fillStyle = body;
+                rr(c, x, yc - wid / 2, len, wid, 28);
+                c.fill();
+                c.strokeStyle = 'rgba(10,20,40,.55)';
+                c.lineWidth = 2;
+                c.stroke();
+                // bonnet/boot shading
+                c.fillStyle = 'rgba(255,255,255,.12)';
+                rr(c, x + 8, yc - wid / 2 + 8, 36, wid - 16, 12);
+                c.fill();
+                rr(c, x + len - 56, yc - wid / 2 + 8, 46, wid - 16, 14);
+                c.fill();
+                // glass
+                c.fillStyle = '#1a2433';
+                c.beginPath();
+                c.moveTo(x + 52, yc - 40); c.lineTo(x + 66, yc - 34); c.lineTo(x + 66, yc + 34); c.lineTo(x + 52, yc + 40);
+                c.closePath(); c.fill();
+                c.beginPath();
+                c.moveTo(x + len - 76, yc - 38); c.lineTo(x + len - 98, yc - 34); c.lineTo(x + len - 98, yc + 34); c.lineTo(x + len - 76, yc + 38);
+                c.closePath(); c.fill();
+                // roof
+                const roof = c.createLinearGradient(0, yc - 34, 0, yc + 34);
+                roof.addColorStop(0, '#d5deed');
+                roof.addColorStop(1, '#9fb1cf');
+                c.fillStyle = roof;
+                rr(c, x + 66, yc - 36, len - 164, 72, 10);
+                c.fill();
+                c.fillStyle = 'rgba(40,55,85,.75)';
+                c.font = '600 10px "IBM Plex Mono", monospace';
+                c.textAlign = 'center';
+                c.fillText('DRAG ME', x + 66 + (len - 164) / 2, yc + 4);
+                // mirrors
+                c.fillStyle = '#7d93b8';
+                rr(c, x + len - 92, yc - wid / 2 - 5, 14, 8, 3); c.fill();
+                rr(c, x + len - 92, yc + wid / 2 - 3, 14, 8, 3); c.fill();
+                // headlights (front, right side)
+                c.fillStyle = '#f6efc4';
+                rr(c, x + len - 8, yc - 40, 7, 20, 3); c.fill();
+                rr(c, x + len - 8, yc + 20, 7, 20, 3); c.fill();
+                // rear lights, facing the wall
+                const glow = braking ? 1 : 0.55;
+                c.shadowColor = '#ff3b30';
+                c.shadowBlur = braking ? 22 : 8;
+                c.fillStyle = `rgba(255,59,48,${glow})`;
+                rr(c, x - 1, yc - 44, 9, 24, 3); c.fill();
+                rr(c, x - 1, yc + 20, 9, 24, 3); c.fill();
+                c.shadowBlur = 0;
+                if (reversing) {
+                    c.shadowColor = '#ffffff';
+                    c.shadowBlur = 16;
+                    c.fillStyle = '#ffffff';
+                    rr(c, x - 1, yc - 17, 8, 12, 2); c.fill();
+                    rr(c, x - 1, yc + 5, 8, 12, 2); c.fill();
+                    c.shadowBlur = 0;
+                }
+                c.restore();
+            }
+
+            function drawGarage(now) {
+                const c = garage.ctx;
+                const bumper = G.wall + state.dist * G.ppc;
+                const zone = zoneOf(state.smooth);
+                const T = thresholds();
+                c.setTransform(garage.k, 0, 0, garage.k, 0, 0);
+                c.clearRect(0, 0, G.W, G.H);
+
+                // concrete floor
+                const floor = c.createLinearGradient(0, 0, 0, G.H);
+                floor.addColorStop(0, '#222c3a');
+                floor.addColorStop(1, '#161d28');
+                c.fillStyle = floor;
+                c.fillRect(0, 0, G.W, G.H);
+                c.strokeStyle = 'rgba(255,255,255,.04)';
+                c.lineWidth = 1;
+                for (let x = G.wall; x < G.W; x += 60) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, G.H); c.stroke(); }
+                for (let y = 30; y < G.H; y += 60) { c.beginPath(); c.moveTo(G.wall, y); c.lineTo(G.W, y); c.stroke(); }
+
+                // zone bands (clipped to the bay)
+                const bands = [
+                    [0, T[3], 'rgba(239,68,68,.30)'],
+                    [T[3], T[2], 'rgba(249,115,22,.24)'],
+                    [T[2], T[1], 'rgba(245,158,11,.18)'],
+                    [T[1], T[0], 'rgba(16,185,129,.13)']
+                ];
+                bands.forEach(([a, b, col]) => {
+                    c.fillStyle = col;
+                    c.fillRect(G.wall + a * G.ppc, 62, (b - a) * G.ppc, 176);
+                });
+                c.strokeStyle = 'rgba(255,255,255,.35)';
+                c.setLineDash([6, 5]);
+                T.forEach((t) => {
+                    c.beginPath(); c.moveTo(G.wall + t * G.ppc, 62); c.lineTo(G.wall + t * G.ppc, 238); c.stroke();
+                });
+                c.setLineDash([]);
+
+                // bay lines
+                c.fillStyle = '#e3c53d';
+                c.fillRect(G.wall, 58, G.W - G.wall, 5);
+                c.fillRect(G.wall, 237, G.W - G.wall, 5);
+
+                // ruler
+                c.fillStyle = 'rgba(238,234,225,.75)';
+                c.strokeStyle = 'rgba(238,234,225,.5)';
+                c.font = '500 10px "IBM Plex Mono", monospace';
+                c.textAlign = 'center';
+                for (let cm = 0; cm <= 100; cm += 10) {
+                    const x = G.wall + cm * G.ppc;
+                    c.beginPath(); c.moveTo(x, 268); c.lineTo(x, cm % 50 === 0 ? 256 : 262); c.stroke();
+                    if (cm % 20 === 0 || cm === 10) c.fillText(cm + '', x, 288);
+                }
+                c.textAlign = 'left';
+                c.fillText('cm', G.wall + 100 * G.ppc + 8, 288);
+                c.beginPath(); c.moveTo(G.wall, 268); c.lineTo(G.wall + 600, 268); c.stroke();
+
+                // wall with hazard stripe
+                const wall = c.createLinearGradient(0, 0, G.wall, 0);
+                wall.addColorStop(0, '#3a4556');
+                wall.addColorStop(1, '#556178');
+                c.fillStyle = wall;
+                c.fillRect(0, 0, G.wall, G.H);
+                c.save();
+                c.beginPath(); c.rect(G.wall - 10, 0, 10, G.H); c.clip();
+                for (let y = -20; y < G.H + 20; y += 20) {
+                    c.fillStyle = '#e8a33d';
+                    c.beginPath(); c.moveTo(G.wall - 10, y); c.lineTo(G.wall, y - 10); c.lineTo(G.wall, y + 2); c.lineTo(G.wall - 10, y + 12); c.fill();
+                }
+                c.restore();
+                c.fillStyle = 'rgba(255,255,255,.45)';
+                c.font = '600 10px "IBM Plex Mono", monospace';
+                c.save(); c.translate(18, 262); c.rotate(-Math.PI / 2); c.textAlign = 'left'; c.fillText('GARAGE WALL', 0, 0); c.restore();
+
+                // HC-SR04 on the wall, side view
+                c.fillStyle = '#1e5aa8';
+                rr(c, G.wall - 22, G.cy - 30, 22, 60, 3); c.fill();
+                c.strokeStyle = '#0f2f5c'; c.lineWidth = 1.5; c.stroke();
+                [-14, 14].forEach((dy) => {
+                    c.fillStyle = '#c3cad6';
+                    c.beginPath(); c.ellipse(G.wall + 1, G.cy + dy, 6, 11, 0, 0, Math.PI * 2); c.fill();
+                    c.fillStyle = '#1b222d';
+                    c.beginPath(); c.ellipse(G.wall + 2, G.cy + dy, 3.5, 8, 0, 0, Math.PI * 2); c.fill();
+                });
+
+                // beam cone
+                const cone = c.createLinearGradient(G.wall, 0, bumper, 0);
+                cone.addColorStop(0, 'rgba(56,189,248,.20)');
+                cone.addColorStop(1, 'rgba(56,189,248,.03)');
+                c.fillStyle = cone;
+                c.beginPath();
+                c.moveTo(G.wall + 4, G.cy - 3);
+                c.lineTo(bumper, G.cy - Math.tan(0.26) * (bumper - G.wall));
+                c.lineTo(bumper, G.cy + Math.tan(0.26) * (bumper - G.wall));
+                c.lineTo(G.wall + 4, G.cy + 3);
+                c.closePath();
+                c.fill();
+
+                // pings: out (blue) then echo (green)
+                if (now - lastWave > 420) { waves.push({ t0: now }); lastWave = now; }
+                const SPEED = 760, dpx = Math.max(10, bumper - G.wall - 4);
+                for (let i = waves.length - 1; i >= 0; i--) {
+                    const e = (now - waves[i].t0) / 1000 * SPEED;
+                    if (e > dpx * 2 + 30) { waves.splice(i, 1); continue; }
+                    c.lineWidth = 2.5;
+                    c.lineCap = 'round';
+                    if (e < dpx) {
+                        for (let k = 0; k < 3; k++) {
+                            const r = e - k * 14;
+                            if (r < 4) continue;
+                            c.strokeStyle = `rgba(56,189,248,${(0.75 - k * 0.22) * (1 - e / (dpx * 1.25))})`;
+                            c.beginPath(); c.arc(G.wall + 2, G.cy, r, -0.34, 0.34); c.stroke();
+                        }
+                    } else {
+                        const back = e - dpx;
+                        for (let k = 0; k < 3; k++) {
+                            const r = back - k * 14;
+                            if (r < 3) continue;
+                            c.strokeStyle = `rgba(52,211,153,${(0.8 - k * 0.22) * (1 - back / (dpx * 1.2))})`;
+                            c.beginPath(); c.arc(bumper, G.cy, r, Math.PI - 0.38, Math.PI + 0.38); c.stroke();
+                        }
+                    }
+                }
+
+                // car
+                const reversing = now < state.reversingUntil;
+                drawCar(c, bumper, zone.lvl >= 3, reversing);
+                if (zone.lvl === 4 && Math.floor(now / 140) % 2 === 0) {
+                    c.strokeStyle = 'rgba(239,68,68,.9)';
+                    c.lineWidth = 3;
+                    rr(c, bumper - 4, G.cy - 56, 222, 112, 30);
+                    c.stroke();
+                }
+
+                // distance dimension line
+                const dy = 40;
+                c.strokeStyle = '#7dd3fc'; c.fillStyle = '#7dd3fc'; c.lineWidth = 1.5;
+                c.beginPath(); c.moveTo(G.wall, dy); c.lineTo(bumper, dy); c.stroke();
+                c.beginPath(); c.moveTo(G.wall, dy - 6); c.lineTo(G.wall, dy + 6); c.moveTo(bumper, dy - 6); c.lineTo(bumper, dy + 6); c.stroke();
+                const label = `${state.smooth.toFixed(1)} cm`;
+                c.font = '600 13px "IBM Plex Mono", monospace';
+                const tw = c.measureText(label).width + 16;
+                const mid = Math.max(G.wall + tw / 2 + 2, (G.wall + bumper) / 2);
+                c.fillStyle = 'rgba(15,23,32,.92)';
+                rr(c, mid - tw / 2, dy - 14, tw, 22, 6); c.fill();
+                c.strokeStyle = 'rgba(125,211,252,.5)'; c.lineWidth = 1; c.stroke();
+                c.fillStyle = '#7dd3fc';
+                c.textAlign = 'center';
+                c.fillText(label, mid, dy + 2);
+                c.textAlign = 'left';
+
+                // stop-zone banner
+                if (zone.lvl === 4) {
+                    c.fillStyle = 'rgba(239,68,68,.92)';
+                    rr(c, G.W - 190, 12, 176, 26, 6); c.fill();
+                    c.fillStyle = '#fff';
+                    c.font = '700 12px "IBM Plex Mono", monospace';
+                    c.textAlign = 'center';
+                    c.fillText('STOP  STOP  STOP', G.W - 102, 29);
+                    c.textAlign = 'left';
+                }
+            }
+
+            // ---------- Scope drawing ----------
+            function drawScope(now) {
+                const c = scope.ctx, W = 640, H = 190, x0 = 62, x1 = 616, TMAX = 6600;
+                c.setTransform(scope.k, 0, 0, scope.k, 0, 0);
+                c.fillStyle = '#0a0f16';
+                c.fillRect(0, 0, W, H);
+                // grid
+                c.strokeStyle = 'rgba(90,168,154,.14)';
+                c.lineWidth = 1;
+                for (let i = 0; i <= 11; i++) { const x = x0 + (x1 - x0) * i / 11; c.beginPath(); c.moveTo(x, 10); c.lineTo(x, H - 26); c.stroke(); }
+                for (let i = 0; i <= 4; i++) { const y = 10 + (H - 36) * i / 4; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); }
+                const X = (us) => x0 + (x1 - x0) * Math.min(us, TMAX) / TMAX;
+
+                c.font = '500 10px "IBM Plex Mono", monospace';
+                c.fillStyle = '#a9b0ab';
+                c.textAlign = 'center';
+                for (let us = 0; us <= 6000; us += 1000) c.fillText(us === 0 ? '0' : (us / 1000) + ' ms', X(us), H - 10);
+                c.textAlign = 'left';
+
+                const yT = 62, yE = 138, hh = 26;
+                c.fillStyle = '#e8a33d';
+                c.fillText('TRIG D9', 8, yT - 8);
+                c.fillStyle = '#5aa89a';
+                c.fillText('ECHO D10', 8, yE - 8);
+
+                // TRIG: 10 us pulse, drawn wide enough to see
+                c.strokeStyle = '#e8a33d';
+                c.lineWidth = 2;
+                c.beginPath();
+                c.moveTo(x0, yT); c.lineTo(x0 + 1, yT); c.lineTo(x0 + 1, yT - hh); c.lineTo(x0 + 4, yT - hh); c.lineTo(x0 + 4, yT); c.lineTo(x1, yT);
+                c.stroke();
+                c.fillStyle = '#e8a33d';
+                c.fillText('10 µs', x0 + 10, yT - hh + 8);
+
+                // ECHO: high after the 8-cycle burst for echoUs
+                const burst = 210;
+                const eStart = burst, eEnd = burst + state.echoUs;
+                c.strokeStyle = '#5aa89a';
+                c.lineWidth = 2.5;
+                c.beginPath();
+                c.moveTo(x0, yE);
+                c.lineTo(X(eStart), yE); c.lineTo(X(eStart), yE - hh); c.lineTo(X(eEnd), yE - hh); c.lineTo(X(eEnd), yE); c.lineTo(x1, yE);
+                c.stroke();
+                c.fillStyle = 'rgba(90,168,154,.14)';
+                c.fillRect(X(eStart), yE - hh, X(eEnd) - X(eStart), hh);
+                // width annotation
+                c.strokeStyle = '#7dd3fc'; c.fillStyle = '#7dd3fc'; c.lineWidth = 1.2;
+                const ay = yE + 14;
+                c.beginPath(); c.moveTo(X(eStart), ay); c.lineTo(X(eEnd), ay);
+                c.moveTo(X(eStart), ay - 4); c.lineTo(X(eStart), ay + 4); c.moveTo(X(eEnd), ay - 4); c.lineTo(X(eEnd), ay + 4); c.stroke();
+                c.textAlign = 'center';
+                c.fillText(`${Math.round(state.echoUs)} µs`, (X(eStart) + X(eEnd)) / 2, ay + 13);
+                c.textAlign = 'left';
+
+                // sweeping cursor, one sweep per ping
+                const sweep = ((now % 1100) / 1100);
+                c.strokeStyle = 'rgba(238,234,225,.28)';
+                c.beginPath(); c.moveTo(x0 + (x1 - x0) * sweep, 8); c.lineTo(x0 + (x1 - x0) * sweep, H - 26); c.stroke();
+            }
+
+            // ---------- Sensor + state update ----------
+            function senseTick(now) {
+                if (now - state.lastSense < 66) return;
+                state.lastSense = now;
+                const c = (331.3 + 0.606 * state.temp) / 10000;       // cm per microsecond at this temperature
+                let echo = (2 * state.dist) / c;
+                state.echoUs = echo;
+                if (state.noise) {
+                    echo += gauss() * 17;
+                    if (Math.random() < 0.015) {
+                        // missed echo: the sketch keeps the previous value
+                        if (els.bbModule) els.bbModule.dataset.ping = '1';
+                        return;
+                    }
+                }
+                state.reading = (echo * 0.0343) / 2;                  // the sketch always assumes 343 m/s
+                state.smooth = state.smooth * 0.6 + state.reading * 0.4;
+                els.bbModule.dataset.ping = (Math.floor(now / 200) % 2 === 0) ? '1' : '0';
+            }
+
+            function updateUI(now) {
+                const mode = MODES[state.modeIndex];
+                const zone = zoneOf(state.smooth);
+                const T = thresholds();
+                const flash = Math.floor(now / 120) % 2 === 0;
+                const factor = state.brightness / 100;
+
+                setText(els.zoneTitle, zone.title);
+                els.zoneDot.style.backgroundColor = zone.color;
+                els.zoneDot.style.boxShadow = `0 0 10px ${zone.color}`;
+                setText(els.distPill, `READS: ${state.smooth.toFixed(1)} cm`);
+                setText(els.echoPill, `ECHO: ${Math.round(state.echoUs)} µs`);
+                setText(els.formulaLive, `(${Math.round(state.echoUs)} µs × 0.0343) / 2 = ${(state.echoUs * 0.0343 / 2).toFixed(1)} cm`);
+
+                const err = (0.0343 / ((331.3 + 0.606 * state.temp) / 10000) - 1) * 100;
+                setText(els.tempNote, Math.abs(err) < 0.3
+                    ? `${state.temp} °C: sound travels at ${(331.3 + 0.606 * state.temp).toFixed(0)} m/s, so the code is spot on.`
+                    : `${state.temp} °C: sound travels at ${(331.3 + 0.606 * state.temp).toFixed(0)} m/s, so the sensor reads ${Math.abs(err).toFixed(1)}% too ${err > 0 ? 'far' : 'near'}.`);
+
+                els.garage.setAttribute('aria-valuenow', String(Math.round(state.dist)));
+                setText(els.distLabel, `${state.dist.toFixed(0)} cm (${(state.dist / 2.54).toFixed(1)} in)`);
+                if (document.activeElement !== els.distSlider) els.distSlider.value = String(Math.round(state.dist));
+
+                // LEDs on dashboard + breadboard + chips (all four flash together in the stop zone)
+                const lit = zone.leds.map((v) => (v && (zone.lvl < 4 || flash)) ? 1 : 0);
+                lit.forEach((on, i) => {
+                    const lvl = on ? factor.toFixed(2) : '0';
+                    els.dashLeds[i].style.setProperty('--on', lvl);
+                    bbLeds[i].style.setProperty('--on', lvl);
+                    if (on) chips[i].setAttribute('data-hi', '1'); else chips[i].removeAttribute('data-hi');
+                    setText(els.dashLbls[i], `D${4 + i} · <${Math.round(T[i])} cm`);
+                });
+
+                // zone table highlight
+                els.zoneRows.querySelectorAll('tr').forEach((tr, i) => {
+                    const lvl = 4 - i;
+                    if (zone.lvl === lvl) tr.setAttribute('data-active', '1'); else tr.removeAttribute('data-active');
+                });
+
+                // piezo: what the Arduino would do, whether or not the simulator is muted
+                const toning = mode.id !== 'visual' && zone.lvl > 0;
+                setText(els.beepRate, mode.id === 'visual' ? 'PIEZO: MUTED (VISUAL ONLY)' : `PIEZO: ${zone.beep.toUpperCase()}`);
+
+                if (mode.id !== 'visual' && zone.interval > 0) {
+                    state.beepTimer += state.dtMs;
+                    if (state.beepTimer >= zone.interval) {
+                        state.beepTimer = 0;
+                        chirp(zone.freq, 0.05);
+                        pulsePiezo(90);
+                    }
+                } else {
+                    state.beepTimer = 0;
+                }
+                const continuous = toning && zone.lvl === 4;
+                setAlarm(continuous, zone.freq);
+                if (continuous) {
+                    bbPiezo.dataset.sound = '1';
+                    toneChip.setAttribute('data-hi', '1');
+                } else if (!state.pulseUntil || now > state.pulseUntil) {
+                    bbPiezo.dataset.sound = '0';
+                    toneChip.removeAttribute('data-hi');
+                }
+            }
+
+            function pulsePiezo(ms) {
+                state.pulseUntil = performance.now() + ms;
+                bbPiezo.dataset.sound = '1';
+                toneChip.setAttribute('data-hi', '1');
+            }
+
+            // ---------- Loop ----------
+            function loop(now) {
+                const dt = Math.min(100, now - state.lastFrame);
+                state.lastFrame = now;
+                state.dtMs = dt;
+
+                if (state.demo && !state.dragging) {
+                    if (state.demoHold > 0) {
+                        state.demoHold -= dt;
+                    } else {
+                        state.dist += state.demoDir * dt * 0.022;
+                        const stopAt = Math.max(thresholds()[3] * 0.62, 4.5);
+                        if (state.dist <= stopAt) {
+                            state.dist = stopAt; state.demoDir = 1; state.demoHold = 1800;
+                        } else if (state.dist >= 92) {
+                            state.dist = 92; state.demoDir = -1; state.demoHold = 900;
+                        }
+                    }
+                }
+                // reversing lights while the gap is shrinking
+                if (state.dist < state.lastDist - 0.02) state.reversingUntil = now + 350;
+                state.lastDist = state.dist;
+
+                senseTick(now);
+                updateUI(now);
+                drawGarage(now);
+                drawScope(now);
+                window.requestAnimationFrame(loop);
+            }
+
+            // ---------- Interaction ----------
+            function setDist(cm) {
+                state.dist = clamp(cm, 4, 100);
+            }
+
+            function logicalX(e) {
+                const r = els.garage.getBoundingClientRect();
+                return (e.clientX - r.left) * (G.W / (r.width || G.W));
+            }
+
+            function bindCanvas() {
+                els.garage.addEventListener('pointerdown', (e) => {
+                    els.garage.setPointerCapture(e.pointerId);
+                    els.garage.focus({ preventScroll: true });
+                    if (state.demo) setDemo(false);
+                    state.dragging = true;
+                    els.garage.classList.add('dragging');
+                    const x = logicalX(e);
+                    const bumper = G.wall + state.dist * G.ppc;
+                    state.dragOffset = (x >= bumper && x <= bumper + 214) ? x - bumper : 60;
+                    setDist((x - state.dragOffset - G.wall) / G.ppc);
+                });
+                els.garage.addEventListener('pointermove', (e) => {
+                    if (!state.dragging) return;
+                    setDist((logicalX(e) - state.dragOffset - G.wall) / G.ppc);
+                });
+                const stop = () => { state.dragging = false; els.garage.classList.remove('dragging'); };
+                els.garage.addEventListener('pointerup', stop);
+                els.garage.addEventListener('pointercancel', stop);
+                els.garage.addEventListener('keydown', (e) => {
+                    const step = e.shiftKey ? 10 : 2;
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); if (state.demo) setDemo(false); setDist(state.dist - step); }
+                    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); if (state.demo) setDemo(false); setDist(state.dist + step); }
+                });
+            }
+
+            function buildModeButtons() {
+                MODES.forEach((m, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'mode-btn';
+                    b.textContent = m.name;
+                    b.addEventListener('click', () => setMode(i));
+                    els.modeButtons.appendChild(b);
+                });
+                const demo = document.createElement('button');
+                demo.type = 'button';
+                demo.id = 'demoBtn';
+                demo.className = 'mode-btn demo';
+                demo.setAttribute('aria-pressed', 'false');
+                demo.textContent = 'Demo: auto reverse park';
+                demo.addEventListener('click', () => setDemo(!state.demo));
+                els.modeButtons.appendChild(demo);
+                const desc = document.createElement('p');
+                desc.className = 'mode-desc';
+                desc.id = 'modeDesc';
+                els.modeButtons.appendChild(desc);
+            }
+
+            function setMode(i) {
+                state.modeIndex = ((i % MODES.length) + MODES.length) % MODES.length;
+                els.modeButtons.querySelectorAll('.mode-btn:not(.demo)').forEach((b, idx) =>
+                    b.setAttribute('aria-pressed', String(idx === state.modeIndex)));
+                $('modeDesc').textContent = MODES[state.modeIndex].desc;
+                buildZoneRows();
+                if (state.modeIndex === 2) setAlarm(false, 0);
+            }
+
+            function setDemo(on) {
+                state.demo = on;
+                state.demoDir = -1;
+                state.demoHold = 0;
+                if (on) state.dist = Math.max(state.dist, 92);
+                $('demoBtn').setAttribute('aria-pressed', String(on));
+            }
+
+            function pressModeButton() {
+                const now = performance.now();
+                els.svg.classList.add('bb-pressed');
+                els.d2State.textContent = 'LOW';
+                window.setTimeout(() => {
+                    els.svg.classList.remove('bb-pressed');
+                    els.d2State.textContent = 'HIGH';
+                }, 140);
+                if (now - state.lastPressAt < 50) return;
+                state.lastPressAt = now;
+                state.pressCount += 1;
+                els.pressCount.textContent = String(state.pressCount);
+                setMode(state.modeIndex + 1);
+                showToast(`Mode: ${MODES[state.modeIndex].name}`);
+            }
+
+            function buildZoneRows() {
+                const T = thresholds().map((v) => Math.round(v));
+                const rows = [
+                    ['Stop', `under ${T[3]} cm`, 'all 4, flashing', 'continuous tone'],
+                    ['Close', `${T[3]} to ${T[2]} cm`, '3 (green, yellow, orange)', 'every 180 ms'],
+                    ['Near', `${T[2]} to ${T[1]} cm`, '2 (green, yellow)', 'every 360 ms'],
+                    ['Detected', `${T[1]} to ${T[0]} cm`, '1 (green)', 'every 700 ms'],
+                    ['Clear', `over ${T[0]} cm`, 'none', 'silent']
+                ];
+                els.zoneRows.innerHTML = rows.map((r) =>
+                    `<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+            }
+
+            function updateLabels() {
+                els.tempLabel.textContent = `${state.temp} °C`;
+                els.brightLabel.textContent = `${state.brightness}%`;
+                els.volumeLabel.textContent = `${Math.round(state.volume * 100)}%`;
+                els.noiseToggle.setAttribute('aria-checked', String(state.noise));
+                els.soundToggle.setAttribute('aria-checked', String(state.soundOn));
+                els.soundSwitchHint.textContent = state.soundOn ? 'On. The piezo plays through your speakers.' : 'Off. Turn on to hear the piezo.';
+                els.soundHint.textContent = state.soundOn ? 'Buzzer sound is on.' : 'Buzzer sound is off. Turn it on in the controls.';
+            }
+
+            function showToast(message) {
+                els.toast.textContent = message;
+                els.toast.classList.add('show');
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(() => els.toast.classList.remove('show'), 2400);
+            }
+
+            const ARDUINO_SKETCH = `// Arduino home parking sensor (HC-SR04 + 4 LEDs + piezo + mode button)
+// Wiring:
+//   HC-SR04: VCC -> 5V, GND -> GND, TRIG -> D9, ECHO -> D10
+//   LEDs (green, yellow, orange, red) -> D4, D5, D6, D7, each through a 220 ohm resistor to GND
+//   Piezo buzzer -> D8 (other leg to GND)
+//   Mode button -> D2 (INPUT_PULLUP, other leg to GND)
+
+const int TRIG_PIN   = 9;
+const int ECHO_PIN   = 10;
+const int LED_PINS[4] = {4, 5, 6, 7};
+const int BUZZER_PIN = 8;
+const int BUTTON_PIN = 2;
+
+// Thresholds in cm: first LED, second, third, stop. The mode scales them.
+const float BASE[4] = {75.0, 50.0, 30.0, 15.0};
+
+enum Mode { NORMAL, TIGHT, VISUAL_ONLY };
+Mode mode = NORMAL;
+const float SCALE[3] = {1.0, 0.6, 1.0};
+const char *MODE_NAME[3] = {"Normal", "Tight garage", "Visual only"};
+
+float smoothCm = 100.0;       // smoothed distance
+int lastBtnReading = HIGH;
+int stableBtnState = HIGH;
+unsigned long lastDebounceTime = 0;
+unsigned long lastBeepTime = 0;
+
+void setup() {
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  for (int i = 0; i < 4; i++) pinMode(LED_PINS[i], OUTPUT);
+  Serial.begin(9600);
+}
+
+// One ping. Returns 999 when no echo came back.
+float measureCm() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);          // 10 microsecond trigger pulse
+  digitalWrite(TRIG_PIN, LOW);
+
+  long echoUs = pulseIn(ECHO_PIN, HIGH, 25000);   // 25 ms timeout, about 4 m
+  if (echoUs == 0) return 999.0;
+  return (echoUs * 0.0343) / 2.0;                 // sound: 0.0343 cm per microsecond, there and back
+}
+
+void checkModeButton() {
+  int reading = digitalRead(BUTTON_PIN);
+  if (reading != lastBtnReading) lastDebounceTime = millis();
+  if ((millis() - lastDebounceTime) > 50 && reading != stableBtnState) {
+    stableBtnState = reading;
+    if (stableBtnState == LOW) {
+      mode = (Mode)((mode + 1) % 3);
+      Serial.print("Mode: ");
+      Serial.println(MODE_NAME[mode]);
+    }
+  }
+  lastBtnReading = reading;
+}
+
+void loop() {
+  checkModeButton();
+
+  float cm = measureCm();
+  if (cm < 400.0) smoothCm = smoothCm * 0.6 + cm * 0.4;   // ignore missed echoes
+  float s = SCALE[mode];
+
+  // LED bar: one more LED lights at each threshold
+  bool stopZone = smoothCm < BASE[3] * s;
+  bool blinkOn = (millis() / 120) % 2 == 0;
+  for (int i = 0; i < 4; i++) {
+    bool on = smoothCm < BASE[i] * s;
+    if (stopZone) on = blinkOn;                  // all four flash in the stop zone
+    digitalWrite(LED_PINS[i], on ? HIGH : LOW);
+  }
+
+  // Piezo: faster beeps as you get closer, continuous tone when you must stop
+  if (mode == VISUAL_ONLY || smoothCm >= BASE[0] * s) {
+    noTone(BUZZER_PIN);
+  } else if (stopZone) {
+    tone(BUZZER_PIN, 2750);
+  } else {
+    unsigned long interval = 700;
+    int freq = 1850;
+    if (smoothCm < BASE[2] * s)      { interval = 180; freq = 2400; }
+    else if (smoothCm < BASE[1] * s) { interval = 360; freq = 2100; }
+    if (millis() - lastBeepTime >= interval) {
+      lastBeepTime = millis();
+      tone(BUZZER_PIN, freq, 50);
+    }
+  }
+
+  Serial.println(smoothCm);
+  delay(60);                                     // gap between pings so echoes never overlap
+}`;
+
+            function copySketch() {
+                const done = () => showToast('Sketch copied to clipboard');
+                const fallback = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = ARDUINO_SKETCH;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'absolute';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); done(); }
+                    catch (e) { showToast('Copy failed. Select the sketch and copy it manually.'); }
+                    document.body.removeChild(ta);
+                };
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(ARDUINO_SKETCH).then(done, fallback);
+                } else {
+                    fallback();
+                }
+            }
+
+            function init() {
+                buildBreadboard();
+                buildModeButtons();
+                setMode(0);
+                els.code.textContent = ARDUINO_SKETCH;
+                updateLabels();
+                bindCanvas();
+
+                els.distSlider.addEventListener('input', (e) => {
+                    if (state.demo) setDemo(false);
+                    setDist(parseFloat(e.target.value) || 65);
+                });
+                els.presets.addEventListener('click', (e) => {
+                    const b = e.target.closest('.preset');
+                    if (!b) return;
+                    if (state.demo) setDemo(false);
+                    setDist(Number(b.dataset.cm));
+                });
+                els.tempSlider.addEventListener('input', (e) => {
+                    state.temp = parseInt(e.target.value, 10);
+                    updateLabels();
+                });
+                els.bright.addEventListener('input', (e) => {
+                    state.brightness = parseInt(e.target.value, 10) || 20;
+                    updateLabels();
+                });
+                els.noiseToggle.addEventListener('click', () => {
+                    state.noise = !state.noise;
+                    updateLabels();
+                });
+                els.soundToggle.addEventListener('click', () => {
+                    state.soundOn = !state.soundOn;
+                    if (state.soundOn) { ensureAudio(); chirp(2000, 0.06); } else setAlarm(false, 0);
+                    updateLabels();
+                });
+                els.volume.addEventListener('input', (e) => {
+                    state.volume = (parseInt(e.target.value, 10) || 0) / 100;
+                    updateLabels();
+                });
+                els.reset.addEventListener('click', () => {
+                    state.temp = 20; state.brightness = 100; state.volume = 0.4; state.noise = false;
+                    els.tempSlider.value = '20'; els.bright.value = '100'; els.volume.value = '40';
+                    setDemo(false);
+                    setDist(65);
+                    updateLabels();
+                    showToast('Controls reset');
+                });
+                els.bbButton.addEventListener('click', pressModeButton);
+                els.copy.addEventListener('click', copySketch);
+
+                window.addEventListener('resize', () => { garage.fit(); scope.fit(); });
+                if (window.ResizeObserver) {
+                    new ResizeObserver(() => { garage.fit(); scope.fit(); }).observe(els.garage);
+                }
+
+                window.addEventListener('keydown', (e) => {
+                    if (e.code !== 'Space') return;
+                    const tag = e.target && e.target.tagName;
+                    if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'A' || tag === 'SELECT' || tag === 'PRE') return;
+                    e.preventDefault();
+                    pressModeButton();
+                });
+
+                window.requestAnimationFrame(loop);
+            }
+
+            /*__DEBUG__*/
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+            else init();
+        })();
+    </script>
+</body>
+
+</html>
