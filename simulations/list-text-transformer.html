@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-METZ5B5FQX');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
+        crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <title>List &amp; Text Transformer — Ranjan Nagarkoti | Shopify Developer Tool</title>
+    <meta name="description"
+        content="Free in-browser list transformer. Paste lines on the left, chain steps like quote, dedupe, sort, filter, extract, JSON, SQL IN list and batch splitting, and copy the result on the right. Nothing is uploaded.">
+
+    <!-- SEO Enhancements -->
+    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/list-transformer.html">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="List &amp; Text Transformer — Ranjan Nagarkoti">
+    <meta property="og:description"
+        content="Paste a list, chain steps (quotes, dedupe, sort, filter, extract, JSON, SQL, batches) and copy the result. Runs in your browser; nothing is uploaded.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/list-transformer.html">
+    <meta property="og:site_name" content="Ranjan Nagarkoti Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="List &amp; Text Transformer — Ranjan Nagarkoti">
+    <meta name="twitter:description"
+        content="Paste a list, chain steps (quotes, dedupe, sort, filter, extract, JSON, SQL, batches) and copy the result. Runs in your browser; nothing is uploaded.">
+
+    <!-- Schema.org Structured Data for WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "List & Text Transformer",
+      "description": "Browser tool that transforms a list of lines with chainable steps: wrap in quotes, remove duplicates, sort, filter, extract emails and URLs, format as JSON or SQL, split into batches and compare two lists",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web-based",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ranjan Nagarkoti",
+        "url": "https://www.ranjannagarkoti.com.np/"
+      },
+      "datePublished": "2026-12-13",
+      "keywords": "list transformer, text tools, dedupe, sort lines, sql in clause, json array, batch split, compare lists"
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ranjannagarkoti.com.np/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.ranjannagarkoti.com.np/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "List & Text Transformer",
+          "item": "https://www.ranjannagarkoti.com.np/list-transformer.html"
+        }
+      ]
+    }
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Same design tokens as index.html, tools.html and futsal-calculator.html */
+        :root {
+            --ink: #0f1720;
+            --panel: #161f2b;
+            --panel-line: #26313f;
+            --paper: #eeeae1;
+            --paper-dim: #a9b0ab;
+            --amber: #e8a33d;
+            --amber-light: #f0ae4c;
+            --teal: #5aa89a;
+            --red: #d97066;
+            --blue: #7fb0e0;
+            --radius: 10px;
+            --maxw: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            margin: 0 0 .3em;
+            letter-spacing: -0.01em;
+        }
+
+        .mono {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        a {
+            color: var(--amber);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--paper-dim);
+            font-size: .85rem;
+            text-decoration: none;
+            margin-bottom: 18px;
+        }
+
+        .back:hover {
+            color: var(--paper);
+        }
+
+        header.top {
+            margin-bottom: 24px;
+        }
+
+        header.top p {
+            color: var(--paper-dim);
+            max-width: 78ch;
+            margin: 6px 0 0;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--panel-line);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            min-width: 0;
+        }
+
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .card .card-sub {
+            color: var(--paper-dim);
+            font-size: .85rem;
+            margin: 0 0 14px;
+            max-width: 90ch;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .grid-2>.card {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- Buttons and fields ---------- */
+        .btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: .84rem;
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: transparent;
+            color: var(--paper);
+            cursor: pointer;
+            transition: .2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover:not(:disabled) {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .btn:disabled {
+            opacity: .45;
+            cursor: default;
+        }
+
+        .btn.primary {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #1a1206;
+        }
+
+        .btn.primary:hover:not(:disabled) {
+            background: var(--amber-light);
+            color: #1a1206;
+        }
+
+        .btn.small {
+            padding: 4px 9px;
+            font-size: .76rem;
+        }
+
+        .field,
+        select.field {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .8rem;
+            min-width: 0;
+        }
+
+        select.field {
+            font-family: 'Inter', sans-serif;
+            font-size: .82rem;
+        }
+
+        .chk {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .8rem;
+            color: var(--paper-dim);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .chk input {
+            accent-color: var(--amber);
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ---------- Pipeline ---------- */
+        .pl-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .presets .lbl,
+        .palette .lbl {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--paper-dim);
+        }
+
+        .palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-bottom: 14px;
+        }
+
+        .pgroup {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 12px;
+        }
+
+        .step {
+            border: 1px solid var(--panel-line);
+            border-radius: 10px;
+            background: var(--ink);
+            padding: 10px 12px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .step.off {
+            opacity: .55;
+        }
+
+        .step-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step-head strong {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .92rem;
+            color: #fff;
+        }
+
+        .step-head .num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--amber);
+            color: #1a1206;
+            font-weight: 700;
+            font-size: .75rem;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .step-head .grow {
+            flex: 1;
+        }
+
+        .ico {
+            min-width: 26px;
+            height: 26px;
+            padding: 0 6px;
+            border-radius: 6px;
+            border: 1px solid var(--panel-line);
+            background: transparent;
+            color: var(--paper-dim);
+            cursor: pointer;
+            font-size: .78rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .ico:hover:not(:disabled) {
+            color: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .ico:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+        .step-body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .step-body .field {
+            flex: 1 1 110px;
+        }
+
+        .step-body .field.sm {
+            flex: 0 0 82px;
+        }
+
+        .step-body select.field {
+            flex: 1 1 100%;
+        }
+
+        .step-foot {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            color: var(--paper-dim);
+            min-height: 1em;
+        }
+
+        .step-foot .warn {
+            color: #fcd34d;
+        }
+
+        .empty {
+            margin: 0;
+            color: var(--paper-dim);
+            font-size: .85rem;
+        }
+
+        /* ---------- Panes ---------- */
+        .panes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .panes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pane {
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pane-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pane-head h2 {
+            margin: 0;
+        }
+
+        .counts {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .74rem;
+            color: var(--paper-dim);
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 440px;
+            resize: vertical;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: #0b121a;
+            color: var(--paper);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .8rem;
+            line-height: 1.55;
+            white-space: pre;
+            overflow: auto;
+            tab-size: 4;
+        }
+
+        textarea.wrapOn {
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        textarea.dragover {
+            border-color: var(--amber);
+            background: #121b26;
+        }
+
+        textarea.short {
+            height: 160px;
+        }
+
+        .opts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            align-items: center;
+        }
+
+        .fname {
+            color: var(--teal);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+        }
+
+        /* ---------- Batch manager ---------- */
+        .batchbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress {
+            flex: 1;
+            min-width: 140px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+            overflow: hidden;
+        }
+
+        .progress div {
+            height: 100%;
+            width: 0;
+            background: var(--teal);
+            transition: width .2s ease;
+        }
+
+        .batches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .bchip {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-line);
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .76rem;
+            cursor: pointer;
+            transition: .15s ease;
+        }
+
+        .bchip:hover {
+            border-color: var(--amber);
+        }
+
+        .bchip[data-done="1"] {
+            border-color: #166534;
+            background: rgba(34, 197, 94, .14);
+            color: #bbf7d0;
+        }
+
+        .bchip[data-done="1"]::before {
+            content: "✓ ";
+        }
+
+        /* ---------- Stats and compare ---------- */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .stat-grid div {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--ink);
+            border: 1px solid var(--panel-line);
+            font-size: .72rem;
+            color: var(--paper-dim);
+        }
+
+        .stat-grid strong {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .common {
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .76rem;
+            color: var(--paper-dim);
+            display: grid;
+            gap: 4px;
+        }
+
+        .common b {
+            color: var(--amber);
+            font-weight: 500;
+        }
+
+        .cmp-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .cmp-results {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cmp-col h3 {
+            font-size: .85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .cmp-col textarea {
+            height: 190px;
+            font-size: .74rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--amber);
+            color: #1a1206;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-size: .88rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .15s ease;
+            z-index: 10;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .privacy {
+            color: var(--paper-dim);
+            font-size: .8rem;
+            margin: 0 0 20px;
+        }
+
+        footer {
+            padding: 12px 0 0;
+            text-align: center;
+            color: var(--paper-dim);
+            font-size: .85rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <a class="back" href="../tools.html">← Back to tools</a>
+        <header class="top">
+            <h1>List &amp; Text Transformer</h1>
+            <p>Paste or load a list on the left, add steps, and copy the result from the right. Steps run top to bottom,
+                so you can wrap in quotes, remove duplicates, sort, filter, join into one line, turn it into a SQL list
+                or
+                JSON array, or split it into batches. Everything runs in your browser and nothing is uploaded.</p>
+        </header>
+
+        <!-- Steps -->
+        <div class="card">
+            <div class="pl-head">
+                <div>
+                    <h2>Steps</h2>
+                    <p class="card-sub" style="margin-bottom:12px">Add as many as you like. Move them, switch them off
+                        to compare, or remove them.</p>
+                </div>
+                <div class="presets" id="presets"><span class="lbl">Presets</span></div>
+            </div>
+            <div class="palette" id="palette"></div>
+            <div class="steps" id="steps"></div>
+        </div>
+
+        <!-- Input and output -->
+        <div class="panes">
+            <section class="card pane" aria-label="Input">
+                <div class="pane-head">
+                    <h2>Input</h2>
+                    <span class="counts" id="inCounts">0 lines</span>
+                </div>
+                <div class="tools">
+                    <button class="btn" id="loadBtn" type="button">Load file</button>
+                    <button class="btn" id="pasteBtn" type="button">Paste</button>
+                    <button class="btn" id="sampleBtn" type="button">Sample</button>
+                    <button class="btn" id="clearBtn" type="button">Clear</button>
+                    <span class="fname" id="fileName"></span>
+                    <input id="fileInput" type="file" accept=".txt,.csv,.tsv,.log,.json,.sql,text/*" hidden>
+                </div>
+                <textarea id="input" spellcheck="false" aria-label="Input lines, one per line"
+                    placeholder="One item per line. Paste here, drop a file onto this box, or press Sample."></textarea>
+                <div class="opts">
+                    <label class="chk"><input type="checkbox" id="optTrim" checked> Trim each line</label>
+                    <label class="chk"><input type="checkbox" id="optSkip" checked> Skip empty lines</label>
+                    <label class="chk"><input type="checkbox" id="optWrap"> Wrap long lines</label>
+                </div>
+            </section>
+
+            <section class="card pane" aria-label="Output">
+                <div class="pane-head">
+                    <h2>Output</h2>
+                    <span class="counts" id="outCounts">0 lines</span>
+                </div>
+                <div class="tools">
+                    <button class="btn primary" id="copyBtn" type="button">Copy</button>
+                    <button class="btn" id="txtBtn" type="button">Download .txt</button>
+                    <button class="btn" id="csvBtn" type="button">Download .csv</button>
+                    <button class="btn" id="useBtn" type="button"
+                        title="Put the output into the input box and clear the steps">Use as input</button>
+                </div>
+                <textarea id="output" readonly spellcheck="false" aria-label="Transformed output"
+                    placeholder="The result appears here as you type."></textarea>
+                <div class="opts">
+                    <span class="counts" id="outInfo">No steps: the output is your cleaned input.</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- Batch copy manager -->
+        <div class="card" id="batchCard" hidden>
+            <h2>Batch copy</h2>
+            <p class="card-sub">Copy one batch at a time and paste it where you need it. Copied batches are ticked so
+                you
+                never lose your place.</p>
+            <div class="batchbar">
+                <button class="btn primary" id="nextBatchBtn" type="button">Copy next batch</button>
+                <button class="btn" id="resetBatchBtn" type="button">Reset ticks</button>
+                <div class="progress" aria-hidden="true">
+                    <div id="batchProg"></div>
+                </div>
+                <span class="counts" id="batchCounts"></span>
+            </div>
+            <div class="batches" id="batches"></div>
+        </div>
+
+        <div class="grid-2">
+            <!-- Statistics -->
+            <div class="card">
+                <div class="pane-head">
+                    <h2>Statistics</h2>
+                    <label class="chk">Of
+                        <select class="field" id="statsSrc">
+                            <option value="output">Output</option>
+                            <option value="input">Input</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="stat-grid" id="statGrid"></div>
+                <ul class="common" id="statCommon"></ul>
+            </div>
+
+            <!-- Compare -->
+            <div class="card">
+                <div class="pane-head">
+                    <h2>Compare with another list</h2>
+                    <label class="chk">List A is
+                        <select class="field" id="cmpSrc">
+                            <option value="input">Input</option>
+                            <option value="output">Output</option>
+                        </select>
+                    </label>
+                </div>
+                <p class="card-sub" style="margin-bottom:8px">Paste list B below. Lines are trimmed and compared as
+                    sets.</p>
+                <textarea class="short" id="listB" spellcheck="false" aria-label="List B, one item per line"
+                    placeholder="Paste list B here"></textarea>
+                <div class="stat-grid" id="cmpGrid"></div>
+                <div class="cmp-results" id="cmpResults" hidden>
+                    <div class="cmp-col">
+                        <h3>Common <button class="btn small" data-copy="common" type="button">Copy</button></h3>
+                        <textarea readonly id="cmpCommon" aria-label="Common lines"></textarea>
+                    </div>
+                    <div class="cmp-col">
+                        <h3>Only in A <button class="btn small" data-copy="onlyA" type="button">Copy</button></h3>
+                        <textarea readonly id="cmpOnlyA" aria-label="Lines only in A"></textarea>
+                    </div>
+                    <div class="cmp-col">
+                        <h3>Only in B <button class="btn small" data-copy="onlyB" type="button">Copy</button></h3>
+                        <textarea readonly id="cmpOnlyB" aria-label="Lines only in B"></textarea>
+                    </div>
+                </div>
+                <div class="tools" style="margin-top:12px">
+                    <button class="btn" id="cmpSaveBtn" type="button" disabled>Download report</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="privacy" style="margin-top:20px">Your text never leaves this page. The last input and steps are
+            remembered in this browser only, so you can pick up where you left off.
+            <button class="btn small" id="forgetBtn" type="button">Forget saved data</button>
+        </p>
+    </div>
+
+    <div id="statusBanner" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html"
+            style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        (function () {
+            'use strict';
+
+            const $ = (id) => document.getElementById(id);
+            const LS_KEY = 'listTransformer.v1';
+            const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const fmt = (n) => Number(n).toLocaleString('en-US');
+
+            // =====================================================================
+            // Helpers
+            // =====================================================================
+            const CANON_NUM = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/;
+            const LOOSE_NUM = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+
+            function cpLen(s) {
+                return /[\ud800-\udfff]/.test(s) ? Array.from(s).length : s.length;
+            }
+
+            function rng(seed) {
+                let a = seed >>> 0;
+                return () => {
+                    a |= 0; a = (a + 0x6D2B79F5) | 0;
+                    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                };
+            }
+
+            function shuffled(arr, seed) {
+                const a = arr.slice(), r = rng(seed);
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(r() * (i + 1));
+                    const t = a[i]; a[i] = a[j]; a[j] = t;
+                }
+                return a;
+            }
+
+            // Same idea as the Python version: whole numbers lose leading zeros, decimals are tidied.
+            function normNumber(s) {
+                if (/^[+-]?\d+$/.test(s)) return BigInt(s).toString();
+                if (LOOSE_NUM.test(s)) {
+                    const n = Number(s);
+                    if (!isFinite(n)) return s;
+                    let out = String(n);
+                    if (Number.isInteger(n) && !/[eE]/.test(out)) out += '.0';
+                    return out;
+                }
+                return s;
+            }
+
+            function sqlQuote(s) { return "'" + String(s).replace(/'/g, "''") + "'"; }
+
+            function cmpStr(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+
+            // =====================================================================
+            // Step definitions: ui() draws the controls, run() transforms the lines
+            // =====================================================================
+            const sel = (k, v, opts, rr) => `<select class="field" data-k="${k}"${rr ? ' data-rr="1"' : ''}>${opts.map(([val, label]) => `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select>`;
+            const txt = (k, v, ph, cls) => `<input class="field ${cls || ''}" type="text" data-k="${k}" value="${esc(v)}" placeholder="${esc(ph || '')}" spellcheck="false" aria-label="${esc(ph || k)}">`;
+            const num = (k, v, ph, cls) => `<input class="field ${cls || ''}" type="number" data-k="${k}" value="${esc(v)}" placeholder="${esc(ph || '')}" min="0" aria-label="${esc(ph || k)}">`;
+            const chk = (k, v, label) => `<label class="chk"><input type="checkbox" data-k="${k}"${v ? ' checked' : ''}> ${esc(label)}</label>`;
+
+            const STEPS = {
+                wrap: {
+                    title: 'Wrap in quotes', group: 'Format', def: { q: '"' },
+                    ui: (p) => sel('q', p.q, [['"', 'Double quotes: "text"'], ["'", "Single quotes: 'text'"], ['"""', 'Triple quotes: """text"""'], ['`', 'Backticks: `text`']]),
+                    run: (L, p) => ({ lines: L.map((l) => p.q + l + p.q) })
+                },
+                unquote: {
+                    title: 'Remove quotes', group: 'Format', def: { ticks: false },
+                    ui: (p) => chk('ticks', p.ticks, 'Also remove backticks'),
+                    run: (L, p) => ({ lines: L.map((l) => l.replace(p.ticks ? /["'`]/g : /["']/g, '')) })
+                },
+                numbers: {
+                    title: 'Tidy numbers', group: 'Format', def: {},
+                    ui: () => '<span class="counts">007 becomes 7, 3.50 becomes 3.5. Text is left alone.</span>',
+                    run: (L) => ({ lines: L.map(normNumber) })
+                },
+                join: {
+                    title: 'Join into one line', group: 'Format', def: { sep: ',', space: false },
+                    ui: (p) => txt('sep', p.sep, 'Separator', 'sm') + chk('space', p.space, 'Space after separator'),
+                    run: (L, p) => ({ lines: [L.join(p.sep + (p.space ? ' ' : ''))] })
+                },
+                affix: {
+                    title: 'Prefix / suffix', group: 'Format', def: { pre: '', suf: '' },
+                    ui: (p) => txt('pre', p.pre, 'Prefix') + txt('suf', p.suf, 'Suffix'),
+                    run: (L, p) => ({ lines: L.map((l) => p.pre + l + p.suf) })
+                },
+                json: {
+                    title: 'JSON array', group: 'Format', def: { nums: false },
+                    ui: (p) => chk('nums', p.nums, 'Write numbers without quotes'),
+                    run: (L, p) => {
+                        if (!L.length) return { lines: ['[]'] };
+                        const items = L.map((l) => (p.nums && CANON_NUM.test(l)) ? l : JSON.stringify(l));
+                        return { lines: ('[\n' + items.map((x) => '  ' + x).join(',\n') + '\n]').split('\n') };
+                    }
+                },
+                sql: {
+                    title: 'SQL list', group: 'Format', def: { mode: 'in', nums: false, multi: false },
+                    ui: (p) => sel('mode', p.mode, [['in', 'WHERE IN (...) list'], ['values', 'VALUES rows']], true) + chk('nums', p.nums, 'Numbers unquoted') + (p.mode === 'in' ? chk('multi', p.multi, 'One value per line') : ''),
+                    run: (L, p) => {
+                        const q = (l) => (p.nums && CANON_NUM.test(l)) ? l : sqlQuote(l);
+                        if (p.mode === 'values') {
+                            if (!L.length) return { lines: ['VALUES'] };
+                            return { lines: ['VALUES'].concat(L.map((l, i) => `(${q(l)})${i < L.length - 1 ? ',' : ''}`)) };
+                        }
+                        if (p.multi) return { lines: ['('].concat(L.map((l, i) => `  ${q(l)}${i < L.length - 1 ? ',' : ''}`), [')']) };
+                        return { lines: ['(' + L.map(q).join(', ') + ')'] };
+                    }
+                },
+                dedupe: {
+                    title: 'Remove duplicates', group: 'Clean', def: { ci: false },
+                    ui: (p) => chk('ci', p.ci, 'Ignore upper/lower case'),
+                    run: (L, p) => {
+                        const seen = new Set(), out = [];
+                        for (const l of L) {
+                            const k = p.ci ? l.toLowerCase() : l;
+                            if (!seen.has(k)) { seen.add(k); out.push(l); }
+                        }
+                        return { lines: out };
+                    }
+                },
+                filter: {
+                    title: 'Filter lines', group: 'Clean', def: { mode: 'contains', text: '', matchCase: true, min: '', max: '' },
+                    ui: (p) => sel('mode', p.mode, [['contains', 'Keep lines containing'], ['not', 'Drop lines containing'], ['regex', 'Keep lines matching regex'], ['length', 'Keep by line length']], true) +
+                        (p.mode === 'length' ? num('min', p.min, 'Min length', 'sm') + num('max', p.max, 'Max length', 'sm') :
+                            txt('text', p.text, p.mode === 'regex' ? 'Regex, e.g. ^ABC\\d+$' : 'Text') + chk('matchCase', p.matchCase, 'Match case')),
+                    run: (L, p) => {
+                        if (p.mode === 'length') {
+                            const mn = parseInt(p.min, 10), mx = parseInt(p.max, 10);
+                            return { lines: L.filter((l) => { const n = cpLen(l); return (isNaN(mn) || n >= mn) && (isNaN(mx) || n <= mx); }) };
+                        }
+                        if (p.text === '') return { lines: L, warn: 'Type something to filter by' };
+                        if (p.mode === 'regex') {
+                            let re;
+                            try { re = new RegExp(p.text, p.matchCase ? '' : 'i'); } catch (e) { return { lines: L, warn: 'Invalid regex: ' + e.message }; }
+                            return { lines: L.filter((l) => re.test(l)) };
+                        }
+                        const needle = p.matchCase ? p.text : p.text.toLowerCase();
+                        const has = (l) => (p.matchCase ? l : l.toLowerCase()).includes(needle);
+                        return { lines: L.filter((l) => (p.mode === 'contains' ? has(l) : !has(l))) };
+                    }
+                },
+                sort: {
+                    title: 'Sort', group: 'Clean', def: { mode: 'az', ci: false },
+                    ui: (p) => sel('mode', p.mode, [['az', 'A to Z'], ['za', 'Z to A'], ['lenAsc', 'Length, shortest first'], ['lenDesc', 'Length, longest first'], ['numeric', 'Numeric (text goes last)']], true) +
+                        ((p.mode === 'az' || p.mode === 'za') ? chk('ci', p.ci, 'Ignore upper/lower case') : ''),
+                    run: (L, p) => {
+                        const key = (l) => (p.ci ? l.toLowerCase() : l);
+                        const a = L.slice();
+                        if (p.mode === 'az') a.sort((x, y) => cmpStr(key(x), key(y)));
+                        else if (p.mode === 'za') a.sort((x, y) => cmpStr(key(y), key(x)));
+                        else if (p.mode === 'lenAsc') a.sort((x, y) => cpLen(x) - cpLen(y));
+                        else if (p.mode === 'lenDesc') a.sort((x, y) => cpLen(y) - cpLen(x));
+                        else {
+                            const nk = (l) => (LOOSE_NUM.test(l) ? Number(l) : Infinity);
+                            a.sort((x, y) => { const X = nk(x), Y = nk(y); return X === Y ? 0 : X < Y ? -1 : 1; });
+                        }
+                        return { lines: a };
+                    }
+                },
+                extract: {
+                    title: 'Extract patterns', group: 'Clean', def: { type: 'email', custom: '', matchCase: true },
+                    ui: (p) => sel('type', p.type, [['email', 'Email addresses'], ['url', 'URLs'], ['number', 'Numbers'], ['custom', 'Custom regex']], true) +
+                        (p.type === 'custom' ? txt('custom', p.custom, 'Regex. A capture group keeps only the group') + chk('matchCase', p.matchCase, 'Match case') : ''),
+                    run: (L, p) => {
+                        let re;
+                        if (p.type === 'email') re = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
+                        else if (p.type === 'url') re = /https?:\/\/[^\s]+/g;
+                        else if (p.type === 'number') re = /\b\d+(?:\.\d+)?\b/g;
+                        else {
+                            if (p.custom === '') return { lines: L, warn: 'Type a regex' };
+                            try { re = new RegExp(p.custom, 'g' + (p.matchCase ? '' : 'i')); } catch (e) { return { lines: L, warn: 'Invalid regex: ' + e.message }; }
+                        }
+                        const out = [];
+                        for (const l of L) {
+                            for (const m of l.matchAll(re)) {
+                                if (m[0] === '' && m.index >= l.length) break;
+                                if (m.length === 1) out.push(m[0]);
+                                else if (m.length === 2) out.push(m[1] === undefined ? '' : m[1]);
+                                else out.push(m.slice(1).map((g) => (g === undefined ? '' : g)).join('\t'));
+                            }
+                        }
+                        return { lines: out, warn: out.length ? '' : 'No matches found' };
+                    }
+                },
+                batch: {
+                    title: 'Split into batches', group: 'Reshape', def: { size: 100 },
+                    ui: (p) => num('size', p.size, 'Items per batch'),
+                    run: (L, p) => {
+                        const n = parseInt(p.size, 10);
+                        if (!(n > 0)) return { lines: L, warn: 'Batch size must be 1 or more' };
+                        const total = Math.ceil(L.length / n), out = [];
+                        for (let i = 0; i < total; i++) {
+                            const end = Math.min(L.length, (i + 1) * n);
+                            if (i > 0) out.push('');
+                            out.push(`--- Batch ${i + 1}/${total} (${end - i * n} items) ---`);
+                            for (let j = i * n; j < end; j++) out.push(L[j]);
+                        }
+                        return { lines: out };
+                    }
+                },
+                shuffle: {
+                    title: 'Shuffle', group: 'Reshape', def: { seed: 1 },
+                    ui: (p) => `<button class="btn small" type="button" data-act="reroll">Shuffle again</button><span class="counts">Order stays put until you press it.</span>`,
+                    run: (L, p) => ({ lines: shuffled(L, p.seed) })
+                },
+                sample: {
+                    title: 'Random sample', group: 'Reshape', def: { n: 10, seed: 1 },
+                    ui: (p) => num('n', p.n, 'How many lines', 'sm') + `<button class="btn small" type="button" data-act="reroll">Pick again</button>`,
+                    run: (L, p) => {
+                        const n = parseInt(p.n, 10);
+                        if (!(n > 0)) return { lines: L, warn: 'Enter how many lines to pick' };
+                        if (n > L.length) return { lines: L, warn: `Only ${L.length} lines available` };
+                        return { lines: shuffled(L, p.seed).slice(0, n) };
+                    }
+                }
+            };
+
+            const GROUPS = ['Format', 'Clean', 'Reshape'];
+
+            const PRESETS = [
+                ['SQL IN list', [['dedupe', {}], ['sql', { mode: 'in' }]]],
+                ['Quoted, comma separated', [['wrap', { q: '"' }], ['join', { sep: ',' }]]],
+                ['JSON array', [['json', {}]]],
+                ['Unique and sorted', [['dedupe', {}], ['sort', { mode: 'az' }]]],
+                ['Batches of 100', [['batch', { size: 100 }]]]
+            ];
+
+            const SAMPLE = [
+                'apple', 'banana', 'Apple', '42', '007', '3.50', 'banana', 'alice@example.com', 'bob@example.org',
+                'https://example.com/page?id=1', '  spaced line  ', "O'Brien", 'said "hello"', '1000', 'cherry', '42'
+            ].join('\n');
+
+            // =====================================================================
+            // State
+            // =====================================================================
+            const state = {
+                steps: [], uid: 0, trim: true, skip: true,
+                inLines: [], outLines: [], copied: new Set(), batchSig: '', cmp: null
+            };
+
+            const els = {
+                input: $('input'), output: $('output'), steps: $('steps'),
+                inCounts: $('inCounts'), outCounts: $('outCounts'), outInfo: $('outInfo'), fileName: $('fileName')
+            };
+
+            let toastTimer = null, runTimer = null, saveTimer = null;
+
+            function toast(msg) {
+                const t = $('statusBanner');
+                t.textContent = msg;
+                t.classList.add('show');
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(() => t.classList.remove('show'), 2400);
+            }
+
+            function parseLines(text) {
+                if (text === '') return [];
+                let lines = text.split(/\r\n|\r|\n/);
+                if (state.trim) lines = lines.map((l) => l.trim());
+                if (state.skip) lines = lines.filter((l) => l.trim() !== '');
+                else if (lines.length && lines[lines.length - 1] === '') lines.pop();
+                return lines;
+            }
+
+            // =====================================================================
+            // Steps UI
+            // =====================================================================
+            function addStep(type, params) {
+                const d = STEPS[type];
+                state.steps.push({ uid: ++state.uid, type, on: true, params: Object.assign({}, d.def, params || {}) });
+                renderSteps();
+                scheduleRun();
+            }
+
+            function stepHtml(s, i) {
+                const d = STEPS[s.type];
+                return `<div class="step${s.on ? '' : ' off'}" data-i="${i}">
+                    <div class="step-head">
+                        <span class="num">${i + 1}</span><strong>${d.title}</strong><span class="grow"></span>
+                        <button class="ico" type="button" data-act="up" aria-label="Move step up"${i === 0 ? ' disabled' : ''}>↑</button>
+                        <button class="ico" type="button" data-act="down" aria-label="Move step down"${i === state.steps.length - 1 ? ' disabled' : ''}>↓</button>
+                        <button class="ico" type="button" data-act="toggle" aria-pressed="${s.on}" aria-label="Turn this step on or off">${s.on ? 'on' : 'off'}</button>
+                        <button class="ico" type="button" data-act="del" aria-label="Remove this step">✕</button>
+                    </div>
+                    <div class="step-body">${d.ui(s.params)}</div>
+                    <div class="step-foot" id="foot${s.uid}"></div>
+                </div>`;
+            }
+
+            function renderSteps() {
+                if (!state.steps.length) {
+                    els.steps.innerHTML = '<p class="empty">No steps yet. Pick one above or start from a preset. With no steps the output is just your cleaned input.</p>';
+                    return;
+                }
+                els.steps.innerHTML = state.steps.map(stepHtml).join('');
+            }
+
+            function buildPalette() {
+                const box = $('palette');
+                GROUPS.forEach((g) => {
+                    const grp = document.createElement('div');
+                    grp.className = 'pgroup';
+                    grp.innerHTML = `<span class="lbl">${g}</span>`;
+                    Object.keys(STEPS).filter((k) => STEPS[k].group === g).forEach((k) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'btn small';
+                        b.textContent = STEPS[k].title;
+                        b.addEventListener('click', () => addStep(k));
+                        grp.appendChild(b);
+                    });
+                    box.appendChild(grp);
+                });
+                const pbox = $('presets');
+                PRESETS.forEach(([name, steps]) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'btn small';
+                    b.textContent = name;
+                    b.addEventListener('click', () => {
+                        state.steps = [];
+                        steps.forEach(([t, p]) => state.steps.push({ uid: ++state.uid, type: t, on: true, params: Object.assign({}, STEPS[t].def, p) }));
+                        renderSteps();
+                        scheduleRun();
+                    });
+                    pbox.appendChild(b);
+                });
+            }
+
+            function stepIndex(el) {
+                const s = el.closest('.step');
+                return s ? Number(s.dataset.i) : -1;
+            }
+
+            function bindSteps() {
+                els.steps.addEventListener('click', (e) => {
+                    const b = e.target.closest('[data-act]');
+                    if (!b) return;
+                    const i = stepIndex(b);
+                    if (i < 0) return;
+                    const act = b.dataset.act, steps = state.steps;
+                    if (act === 'del') steps.splice(i, 1);
+                    else if (act === 'up' && i > 0) [steps[i - 1], steps[i]] = [steps[i], steps[i - 1]];
+                    else if (act === 'down' && i < steps.length - 1) [steps[i + 1], steps[i]] = [steps[i], steps[i + 1]];
+                    else if (act === 'toggle') steps[i].on = !steps[i].on;
+                    else if (act === 'reroll') steps[i].params.seed = (steps[i].params.seed || 1) + 1;
+                    renderSteps();
+                    run();
+                });
+                const onField = (e) => {
+                    const el = e.target.closest('[data-k]');
+                    if (!el) return;
+                    const i = stepIndex(el);
+                    if (i < 0) return;
+                    state.steps[i].params[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+                    if (e.type === 'change' && el.dataset.rr) renderSteps();
+                    scheduleRun();
+                };
+                els.steps.addEventListener('input', onField);
+                els.steps.addEventListener('change', onField);
+            }
+
+            // =====================================================================
+            // Run the pipeline
+            // =====================================================================
+            function scheduleRun() {
+                window.clearTimeout(runTimer);
+                const n = els.input.value.length;
+                runTimer = window.setTimeout(run, n > 400000 ? 350 : n > 80000 ? 160 : 40);
+            }
+
+            function execute(lines, steps) {
+                const infos = [];
+                let cur = lines;
+                steps.forEach((s) => {
+                    if (!s.on) { infos.push({ skip: true }); return; }
+                    const before = cur.length;
+                    const r = STEPS[s.type].run(cur, s.params);
+                    cur = r.lines;
+                    infos.push({ before, after: cur.length, warn: r.warn || '' });
+                });
+                return { lines: cur, infos };
+            }
+
+            function run() {
+                const inLines = parseLines(els.input.value);
+                const res = execute(inLines, state.steps);
+                state.inLines = inLines;
+                state.outLines = res.lines;
+                els.output.value = res.lines.join('\n');
+                els.inCounts.textContent = `${fmt(inLines.length)} line${inLines.length === 1 ? '' : 's'}`;
+                els.outCounts.textContent = `${fmt(res.lines.length)} line${res.lines.length === 1 ? '' : 's'}`;
+                state.steps.forEach((s, i) => {
+                    const foot = $('foot' + s.uid);
+                    const info = res.infos[i];
+                    if (!foot || !info) return;
+                    foot.innerHTML = info.skip ? 'skipped' : `${fmt(info.before)} → ${fmt(info.after)} lines${info.warn ? ` · <span class="warn">${esc(info.warn)}</span>` : ''}`;
+                });
+                const active = state.steps.filter((s) => s.on).length;
+                els.outInfo.textContent = active ? `${active} step${active === 1 ? '' : 's'} applied.` : 'No steps: the output is your cleaned input.';
+                renderBatches();
+                renderStats();
+                renderCompare();
+                scheduleSave();
+            }
+
+            // =====================================================================
+            // Batch copy manager (reads the batch headers from the output)
+            // =====================================================================
+            const BATCH_RE = /--- Batch (\d+)\/(\d+) \(\d+ items\) ---/;
+
+            function parseBatches(lines) {
+                const batches = [];
+                let cur = null;
+                for (const l of lines) {
+                    if (BATCH_RE.test(l)) { cur = []; batches.push(cur); continue; }
+                    if (cur) cur.push(l);
+                }
+                batches.forEach((b, i) => { if (i < batches.length - 1 && b.length && b[b.length - 1] === '') b.pop(); });
+                return batches;
+            }
+
+            function renderBatches() {
+                const batches = parseBatches(state.outLines);
+                const card = $('batchCard');
+                card.hidden = batches.length === 0;
+                if (!batches.length) { state.copied = new Set(); state.batchSig = ''; return; }
+                const sig = batches.length + ':' + batches.map((b) => b.length).join(',') + ':' + (batches[0][0] || '') + (batches[batches.length - 1][0] || '');
+                if (sig !== state.batchSig) { state.batchSig = sig; state.copied = new Set(); }
+                $('batches').innerHTML = batches.map((b, i) =>
+                    `<button type="button" class="bchip" data-b="${i}" data-done="${state.copied.has(i) ? 1 : 0}">Batch ${i + 1} · ${fmt(b.length)}</button>`).join('');
+                $('batchProg').style.width = `${Math.round(state.copied.size / batches.length * 100)}%`;
+                $('batchCounts').textContent = `${state.copied.size} of ${batches.length} copied`;
+                $('nextBatchBtn').disabled = state.copied.size >= batches.length;
+            }
+
+            function copyBatch(i) {
+                const batches = parseBatches(state.outLines);
+                if (!batches[i]) return;
+                copyText(batches[i].join('\n'), `Batch ${i + 1} of ${batches.length} copied (${fmt(batches[i].length)} lines)`, () => {
+                    state.copied.add(i);
+                    renderBatches();
+                });
+            }
+
+            // =====================================================================
+            // Statistics
+            // =====================================================================
+            function computeStats(lines) {
+                const counts = new Map();
+                let minL = Infinity, maxL = 0, sumL = 0, numeric = 0;
+                for (const l of lines) {
+                    counts.set(l, (counts.get(l) || 0) + 1);
+                    const n = cpLen(l);
+                    if (n < minL) minL = n;
+                    if (n > maxL) maxL = n;
+                    sumL += n;
+                    if (LOOSE_NUM.test(l)) numeric++;
+                }
+                let dupes = 0;
+                counts.forEach((v) => { if (v > 1) dupes++; });
+                const top = Array.from(counts.entries()).filter((e) => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
+                return { total: lines.length, unique: counts.size, dupes, minL: lines.length ? minL : 0, maxL, avgL: lines.length ? sumL / lines.length : 0, numeric, text: lines.length - numeric, top };
+            }
+
+            function renderStats() {
+                const src = $('statsSrc').value === 'input' ? state.inLines : state.outLines;
+                const s = computeStats(src);
+                const box = (label, value) => `<div>${label}<strong>${value}</strong></div>`;
+                $('statGrid').innerHTML =
+                    box('Total lines', fmt(s.total)) + box('Unique lines', fmt(s.unique)) + box('Repeated values', fmt(s.dupes)) +
+                    box('Shortest', `${s.minL} chars`) + box('Longest', `${s.maxL} chars`) + box('Average', `${s.avgL.toFixed(1)} chars`) +
+                    box('Numeric', fmt(s.numeric)) + box('Text', fmt(s.text));
+                $('statCommon').innerHTML = s.top.length
+                    ? '<li>Most common values</li>' + s.top.map(([v, c]) => `<li><b>${esc(v.length > 60 ? v.slice(0, 60) + '…' : v)}</b> appears ${fmt(c)} times</li>`).join('')
+                    : '';
+            }
+
+            // =====================================================================
+            // Compare
+            // =====================================================================
+            function uniqueTrimmed(text) {
+                const set = new Set();
+                text.split(/\r\n|\r|\n/).forEach((l) => { const t = l.trim(); if (t) set.add(t); });
+                return set;
+            }
+
+            function renderCompare() {
+                const bText = $('listB').value;
+                const results = $('cmpResults');
+                if (!bText.trim()) {
+                    results.hidden = true;
+                    $('cmpGrid').innerHTML = '';
+                    $('cmpSaveBtn').disabled = true;
+                    state.cmp = null;
+                    return;
+                }
+                const aLines = $('cmpSrc').value === 'output' ? state.outLines : state.inLines;
+                const A = new Set(aLines.map((l) => String(l).trim()).filter(Boolean));
+                const B = uniqueTrimmed(bText);
+                const common = [], onlyA = [], onlyB = [];
+                A.forEach((l) => (B.has(l) ? common : onlyA).push(l));
+                B.forEach((l) => { if (!A.has(l)) onlyB.push(l); });
+                common.sort(cmpStr); onlyA.sort(cmpStr); onlyB.sort(cmpStr);
+                state.cmp = { A, B, common, onlyA, onlyB };
+                const box = (label, value) => `<div>${label}<strong>${fmt(value)}</strong></div>`;
+                $('cmpGrid').innerHTML = box('List A (unique)', A.size) + box('List B (unique)', B.size) + box('Common', common.length) + box('Only in A', onlyA.length) + box('Only in B', onlyB.length);
+                $('cmpCommon').value = common.join('\n');
+                $('cmpOnlyA').value = onlyA.join('\n');
+                $('cmpOnlyB').value = onlyB.join('\n');
+                results.hidden = false;
+                $('cmpSaveBtn').disabled = false;
+            }
+
+            function compareReport() {
+                const c = state.cmp;
+                if (!c) return '';
+                const srcName = $('cmpSrc').value === 'output' ? 'Output' : 'Input';
+                return [
+                    `Comparison: ${srcName} (A) vs list B`,
+                    `Date: ${new Date().toString()}`, '',
+                    `List A: ${c.A.size} lines`, `List B: ${c.B.size} lines`, `Common: ${c.common.length} lines`,
+                    `Only in A: ${c.onlyA.length} lines`, `Only in B: ${c.onlyB.length} lines`, '',
+                    'COMMON LINES:', c.common.join('\n'), '',
+                    'ONLY IN LIST A:', c.onlyA.join('\n'), '',
+                    'ONLY IN LIST B:', c.onlyB.join('\n')
+                ].join('\n');
+            }
+
+            // =====================================================================
+            // Clipboard, download, files
+            // =====================================================================
+            function copyText(text, msg, ok) {
+                const done = () => { toast(msg || 'Copied'); if (ok) ok(); };
+                const fallback = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    let success = false;
+                    try { success = document.execCommand('copy'); } catch (e) { success = false; }
+                    document.body.removeChild(ta);
+                    if (success) done(); else toast('Copy failed. Select the text and copy it by hand.');
+                };
+                if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+                else fallback();
+            }
+
+            function download(name, text, type) {
+                const blob = new Blob([text], { type: type || 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = name;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+
+            function stamp() {
+                const d = new Date(), p = (n) => String(n).padStart(2, '0');
+                return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+            }
+
+            function csvField(l) {
+                return /[",\r\n]/.test(l) ? '"' + l.replace(/"/g, '""') + '"' : l;
+            }
+
+            function loadFile(file) {
+                if (!file) return;
+                const r = new FileReader();
+                r.onload = () => {
+                    els.input.value = String(r.result);
+                    els.fileName.textContent = file.name;
+                    run();
+                    toast(`Loaded ${file.name}`);
+                };
+                r.onerror = () => toast('Could not read that file.');
+                r.readAsText(file);
+            }
+
+            // =====================================================================
+            // Remember last session in this browser
+            // =====================================================================
+            function scheduleSave() {
+                window.clearTimeout(saveTimer);
+                saveTimer = window.setTimeout(save, 500);
+            }
+
+            function save() {
+                try {
+                    const data = {
+                        input: els.input.value.length < 1500000 ? els.input.value : '',
+                        listB: $('listB').value.length < 500000 ? $('listB').value : '',
+                        steps: state.steps.map((s) => ({ type: s.type, on: s.on, params: s.params })),
+                        trim: state.trim, skip: state.skip, wrap: $('optWrap').checked
+                    };
+                    localStorage.setItem(LS_KEY, JSON.stringify(data));
+                } catch (e) { /* storage full or blocked: ignore */ }
+            }
+
+            function restore() {
+                try {
+                    const raw = localStorage.getItem(LS_KEY);
+                    if (!raw) return;
+                    const d = JSON.parse(raw);
+                    els.input.value = d.input || '';
+                    $('listB').value = d.listB || '';
+                    state.trim = d.trim !== false;
+                    state.skip = d.skip !== false;
+                    $('optTrim').checked = state.trim;
+                    $('optSkip').checked = state.skip;
+                    $('optWrap').checked = !!d.wrap;
+                    (d.steps || []).forEach((s) => {
+                        if (STEPS[s.type]) state.steps.push({ uid: ++state.uid, type: s.type, on: s.on !== false, params: Object.assign({}, STEPS[s.type].def, s.params) });
+                    });
+                } catch (e) { /* ignore a broken save */ }
+            }
+
+            function applyWrap() {
+                const on = $('optWrap').checked;
+                els.input.classList.toggle('wrapOn', on);
+                els.output.classList.toggle('wrapOn', on);
+            }
+
+            // =====================================================================
+            // Wire up
+            // =====================================================================
+            function init() {
+                buildPalette();
+                bindSteps();
+                restore();
+                renderSteps();
+                applyWrap();
+
+                els.input.addEventListener('input', scheduleRun);
+                $('optTrim').addEventListener('change', (e) => { state.trim = e.target.checked; run(); });
+                $('optSkip').addEventListener('change', (e) => { state.skip = e.target.checked; run(); });
+                $('optWrap').addEventListener('change', () => { applyWrap(); scheduleSave(); });
+
+                $('loadBtn').addEventListener('click', () => $('fileInput').click());
+                $('fileInput').addEventListener('change', (e) => { loadFile(e.target.files[0]); e.target.value = ''; });
+                $('pasteBtn').addEventListener('click', () => {
+                    if (!navigator.clipboard || !navigator.clipboard.readText) { toast('Your browser blocks clipboard reading. Press Ctrl+V in the box instead.'); els.input.focus(); return; }
+                    navigator.clipboard.readText().then((t) => { els.input.value = t; els.fileName.textContent = ''; run(); toast('Pasted from clipboard'); },
+                        () => { toast('Clipboard permission was denied. Press Ctrl+V in the box instead.'); els.input.focus(); });
+                });
+                $('sampleBtn').addEventListener('click', () => { els.input.value = SAMPLE; els.fileName.textContent = ''; run(); });
+                $('clearBtn').addEventListener('click', () => { els.input.value = ''; els.fileName.textContent = ''; run(); els.input.focus(); });
+
+                ['dragenter', 'dragover'].forEach((ev) => els.input.addEventListener(ev, (e) => { e.preventDefault(); els.input.classList.add('dragover'); }));
+                ['dragleave', 'drop'].forEach((ev) => els.input.addEventListener(ev, (e) => { e.preventDefault(); els.input.classList.remove('dragover'); }));
+                els.input.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) loadFile(f); });
+
+                $('copyBtn').addEventListener('click', () => {
+                    if (!els.output.value) { toast('Nothing to copy yet'); return; }
+                    copyText(els.output.value, `Copied ${fmt(state.outLines.length)} line${state.outLines.length === 1 ? '' : 's'}`);
+                });
+                $('txtBtn').addEventListener('click', () => {
+                    if (!state.outLines.length) { toast('Nothing to download yet'); return; }
+                    download(`output_${stamp()}.txt`, state.outLines.map(String).join('\n') + '\n');
+                });
+                $('csvBtn').addEventListener('click', () => {
+                    if (!state.outLines.length) { toast('Nothing to download yet'); return; }
+                    download(`output_${stamp()}.csv`, state.outLines.map((l) => csvField(String(l))).join('\r\n') + '\r\n', 'text/csv');
+                });
+                $('useBtn').addEventListener('click', () => {
+                    if (!els.output.value) return;
+                    els.input.value = els.output.value;
+                    state.steps = [];
+                    renderSteps();
+                    run();
+                    toast('Output moved to the input and the steps were cleared.');
+                });
+
+                $('batches').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) copyBatch(Number(b.dataset.b)); });
+                $('nextBatchBtn').addEventListener('click', () => {
+                    const total = parseBatches(state.outLines).length;
+                    for (let i = 0; i < total; i++) if (!state.copied.has(i)) { copyBatch(i); return; }
+                });
+                $('resetBatchBtn').addEventListener('click', () => { state.copied = new Set(); renderBatches(); });
+
+                $('statsSrc').addEventListener('change', renderStats);
+                $('cmpSrc').addEventListener('change', renderCompare);
+                $('listB').addEventListener('input', () => { renderCompare(); scheduleSave(); });
+                document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+                    const key = b.dataset.copy;
+                    const list = state.cmp ? state.cmp[key] : [];
+                    if (!list.length) { toast('Nothing to copy'); return; }
+                    copyText(list.join('\n'), `Copied ${fmt(list.length)} lines`);
+                }));
+                $('cmpSaveBtn').addEventListener('click', () => { if (state.cmp) download(`comparison_${stamp()}.txt`, compareReport()); });
+
+                $('forgetBtn').addEventListener('click', () => {
+                    try { localStorage.removeItem(LS_KEY); } catch (e) { /* ignore */ }
+                    toast('Saved data removed from this browser.');
+                });
+
+                run();
+            }
+
+            /*__DEBUG__*/
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+            else init();
+        })();
+    </script>
+</body>
+
+</html>
