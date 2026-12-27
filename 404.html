@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>404 — Page not found | Ranjan Nagarkoti</title>
+  <meta name="description" content="The page you're looking for doesn't exist.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f1720;
+      --panel: #161f2b;
+      --panel-line: #26313f;
+      --paper: #eeeae1;
+      --paper-dim: #a9b0ab;
+      --amber: #e8a33d;
+      --teal: #5aa89a;
+      --amber-light: #f0ae4c;
+      --teal-light: #7ec8b8;
+      --radius: 10px;
+      --radius-lg: 16px;
+      --maxw: 920px;
+      --transition: 0.3s ease;
+      --transition-hover: 0.2s ease;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: #fff;
+      margin: 0 0 .4em;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    a {
+      color: var(--amber);
+      text-decoration: none;
+      transition: var(--transition-hover);
+    }
+
+    a:hover { color: var(--amber-light); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 32, .95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--panel-line);
+      transition: var(--transition);
+    }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      position: relative;
+    }
+
+    nav .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-hover);
+    }
+
+    nav .brand:hover { transform: translateY(-2px); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--paper-dim);
+      font-size: .92rem;
+      font-weight: 500;
+      position: relative;
+      transition: var(--transition-hover);
+      padding: 4px 0;
+    }
+
+    nav a:hover { color: var(--paper); text-decoration: none; }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--amber);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      padding: 8px;
+      margin: 0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-toggle:hover { transform: rotate(90deg); }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--paper);
+      margin: 5px 0;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    @media (max-width:760px) {
+      .nav-toggle { display: block; }
+      nav ul {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--ink);
+        border-bottom: 1px solid var(--panel-line);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .3s ease;
+      }
+      nav.open ul { max-height: 340px; }
+      nav ul li { border-top: 1px solid var(--panel-line); }
+      nav ul a { display: block; padding: 14px 24px; }
+    }
+
+    .hero::after {
+      content: '';
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, var(--amber), var(--teal));
+      opacity: 0.8;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 0;
+    }
+
+    .not-found {
+      text-align: center;
+      max-width: 560px;
+    }
+
+    .not-found .code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--amber), var(--teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .not-found h1 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .not-found p {
+      color: var(--paper-dim);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-family: 'Space Grotesk';
+      font-weight: 600;
+      font-size: .95rem;
+      transition: var(--transition-hover);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #1a1206;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--panel-line);
+      color: var(--paper);
+      background: transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: rgba(232, 163, 61, 0.1);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--paper-dim);
+      font-size: .85rem;
+      border-top: 1px solid var(--panel-line);
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--teal));
+    }
+
+    @media (max-width:480px) {
+      .not-found .code { font-size: 5rem; }
+      .not-found h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="siteNav">
+    <div class="wrap">
+      <span class="brand">R<span class="mono">▲</span>NJAN</span>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+        <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+        <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+        <li><a href="index.html#education" class="nav-link">Education</a></li>
+        <li><a href="tools.html" class="nav-link">Tools</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="not-found">
+      <div class="code">404</div>
+      <h1>Page not found</h1>
+      <p>The page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="index.html">Go home</a>
+        <a class="btn btn-ghost" href="tools.html">Browse tools</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html"
+      style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const siteNav = document.getElementById('siteNav');
+    const navToggle = document.getElementById('navToggle');
+    navToggle.addEventListener('click', () => {
+      const isOpen = siteNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    document.getElementById('navLinks').addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+
+</html>

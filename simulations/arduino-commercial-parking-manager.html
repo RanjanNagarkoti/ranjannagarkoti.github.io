@@ -1,40 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 
-        gtag('config', 'G-METZ5B5FQX');
-    </script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
-        crossorigin="anonymous"></script>
+  gtag('config', 'G-METZ5B5FQX');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
+     crossorigin="anonymous"></script>
     <meta charset="UTF-8">
-    <title>Arduino Commercial Parking Manager — Ranjan Nagarkoti</title>
+    <title>Arduino Commercial Parking Manager</title>
     <meta name="description"
-        content="Interactive multi-level commercial parking simulator. 144 bays with Arduino ultrasonic sensor nodes, entry and exit gates, live occupancy, billing and alerts, all managed by one supervisor on one laptop. Includes node and gateway sketches.">
+        content="Interactive 3-level, 144-bay commercial parking simulator with ultrasonic sensors, gates, billing and Arduino sketches.">
 
     <!-- SEO Enhancements -->
-    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/arduino-commercial-parking-manager.html">
+    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/simulations/arduino-commercial-parking-manager.html">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph / Social -->
     <meta property="og:title" content="Arduino Commercial Parking Manager — Ranjan Nagarkoti">
-    <meta property="og:description"
-        content="Run a 3-level, 144-bay car park from one supervisor dashboard: ultrasonic bay sensors, barrier gates, billing, alerts and Arduino sketches.">
+    <meta property="og:description" content="Run a 3-level, 144-bay car park from one supervisor dashboard: ultrasonic bay sensors, barrier gates, billing, alerts and Arduino sketches.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/arduino-commercial-parking-manager.html">
+    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/simulations/arduino-commercial-parking-manager.html">
+  <meta property="og:image" content="https://www.ranjannagarkoti.com.np/images/og-image.svg">
+  <meta name="twitter:image" content="https://www.ranjannagarkoti.com.np/images/og-image.svg">
     <meta property="og:site_name" content="Ranjan Nagarkoti Portfolio">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Arduino Commercial Parking Manager — Ranjan Nagarkoti">
-    <meta name="twitter:description"
-        content="Run a 3-level, 144-bay car park from one supervisor dashboard: ultrasonic bay sensors, barrier gates, billing, alerts and Arduino sketches.">
+    <meta name="twitter:description" content="Run a 3-level, 144-bay car park from one supervisor dashboard: ultrasonic bay sensors, barrier gates, billing, alerts and Arduino sketches.">
 
     <!-- Schema.org Structured Data for WebApplication -->
     <script type="application/ld+json">
@@ -83,7 +82,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "Arduino Commercial Parking Manager",
-          "item": "https://www.ranjannagarkoti.com.np/arduino-commercial-parking-manager.html"
+          "item": "https://www.ranjannagarkoti.com.np/simulations/arduino-commercial-parking-manager.html"
         }
       ]
     }
@@ -1078,26 +1077,18 @@
         <header class="top">
             <h1>Arduino Commercial Parking Manager</h1>
             <p>A three-level, 144-bay car park run by one supervisor on one laptop. Every bay has an overhead HC-SR04
-                sensor and a red and green light. Small Arduino Nano nodes read four bays each and report over RS-485 to
-                a
-                gateway, which feeds this dashboard. Watch cars arrive, get a bay, park and pay, then click any bay,
-                close
+                sensor and a red and green light. Small Arduino Nano nodes read four bays each and report over RS-485 to a
+                gateway, which feeds this dashboard. Watch cars arrive, get a bay, park and pay, then click any bay, close
                 a level, set prices or run an evacuation drill.</p>
         </header>
 
         <section class="kpis" aria-label="Key figures">
-            <div class="kpi" id="kOcc"><span>Occupied</span><strong id="kpiOcc">0 / 144</strong><em
-                    id="kpiOccSub">0%</em></div>
-            <div class="kpi" id="kFree"><span>Free spaces</span><strong id="kpiFree">0</strong><em
-                    id="kpiFreeSub">standard, EV, accessible</em></div>
-            <div class="kpi"><span>Revenue (session)</span><strong id="kpiRev">Rs 0</strong><em id="kpiRevSub">0
-                    exits</em></div>
-            <div class="kpi"><span>Average stay</span><strong id="kpiStay">—</strong><em id="kpiStaySub">no exits
-                    yet</em></div>
-            <div class="kpi" id="kAlerts"><span>Active alerts</span><strong id="kpiAlerts">0</strong><em
-                    id="kpiAlertsSub">all clear</em></div>
-            <div class="kpi"><span>Building clock</span><strong id="kpiClock">Mon 08:30</strong><em id="kpiClockSub">30×
-                    real time</em></div>
+            <div class="kpi" id="kOcc"><span>Occupied</span><strong id="kpiOcc">0 / 144</strong><em id="kpiOccSub">0%</em></div>
+            <div class="kpi" id="kFree"><span>Free spaces</span><strong id="kpiFree">0</strong><em id="kpiFreeSub">standard, EV, accessible</em></div>
+            <div class="kpi"><span>Revenue (session)</span><strong id="kpiRev">Rs 0</strong><em id="kpiRevSub">0 exits</em></div>
+            <div class="kpi"><span>Average stay</span><strong id="kpiStay">—</strong><em id="kpiStaySub">no exits yet</em></div>
+            <div class="kpi" id="kAlerts"><span>Active alerts</span><strong id="kpiAlerts">0</strong><em id="kpiAlertsSub">all clear</em></div>
+            <div class="kpi"><span>Building clock</span><strong id="kpiClock">Mon 08:30</strong><em id="kpiClockSub">30× real time</em></div>
         </section>
 
         <div class="main-grid">
@@ -1106,11 +1097,9 @@
                 <div class="floor-head">
                     <div class="tabs" id="levelTabs" role="tablist" aria-label="Parking level"></div>
                     <div class="floor-tools">
-                        <input class="field" id="plateSearch" type="text" placeholder="Find plate, e.g. 5821"
-                            aria-label="Find a vehicle by plate number">
+                        <input class="field" id="plateSearch" type="text" placeholder="Find plate, e.g. 5821" aria-label="Find a vehicle by plate number">
                         <button class="btn" id="plateGo" type="button">Find</button>
-                        <button class="btn" id="levelCloseBtn" type="button" aria-pressed="false">Close this
-                            level</button>
+                        <button class="btn" id="levelCloseBtn" type="button" aria-pressed="false">Close this level</button>
                     </div>
                 </div>
 
@@ -1134,12 +1123,10 @@
                 <div class="sim-controls">
                     <span class="lbl">Clock</span>
                     <button class="btn" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
-                    <span id="speedBtns" role="group" aria-label="Simulation speed"
-                        style="display:inline-flex;gap:6px"></span>
+                    <span id="speedBtns" role="group" aria-label="Simulation speed" style="display:inline-flex;gap:6px"></span>
                     <div class="grow">
                         <span class="lbl">Demand</span>
-                        <input id="demandSlider" type="range" min="0.2" max="2" step="0.1" value="0.8"
-                            aria-label="Arrival demand">
+                        <input id="demandSlider" type="range" min="0.2" max="2" step="0.1" value="0.8" aria-label="Arrival demand">
                         <output id="demandOut">0.8×</output>
                     </div>
                     <button class="btn" id="fillBtn" type="button">Fill lot to 90%</button>
@@ -1151,10 +1138,7 @@
             <aside class="side">
                 <div class="card">
                     <h2>Selected bay</h2>
-                    <div id="inspector">
-                        <p class="empty">Click a bay on the floor plan, or search a plate, to see its sensor reading,
-                            vehicle and controls.</p>
-                    </div>
+                    <div id="inspector"><p class="empty">Click a bay on the floor plan, or search a plate, to see its sensor reading, vehicle and controls.</p></div>
                 </div>
 
                 <div class="card">
@@ -1170,9 +1154,7 @@
                             <button class="btn small" id="ackAllBtn" type="button">Acknowledge all</button>
                         </span>
                     </div>
-                    <ul class="alerts" id="alerts">
-                        <li><span>No alerts yet.</span></li>
-                    </ul>
+                    <ul class="alerts" id="alerts"><li><span>No alerts yet.</span></li></ul>
                     <div class="switch-row">
                         <div>
                             <p id="alertSoundLabel">Alert tone</p>
@@ -1195,12 +1177,10 @@
         <div class="grid-2">
             <div class="card">
                 <h2>Occupancy</h2>
-                <p class="card-sub">What the supervisor sees, based on the sensors. The chart shows the last 24 hours at
-                    5 minute steps.</p>
+                <p class="card-sub">What the supervisor sees, based on the sensors. The chart shows the last 24 hours at 5 minute steps.</p>
                 <div class="lvl-bars" id="lvlBars"></div>
                 <div class="canvas-wrap">
-                    <canvas id="histCanvas" width="640" height="190"
-                        aria-label="Occupancy over the last 24 hours"></canvas>
+                    <canvas id="histCanvas" width="640" height="190" aria-label="Occupancy over the last 24 hours"></canvas>
                 </div>
             </div>
 
@@ -1208,23 +1188,19 @@
                 <h2>Pricing and revenue</h2>
                 <p class="card-sub">Fees are worked out at the exit barrier from the entry time on the ticket.</p>
                 <div class="control" style="margin-top:0">
-                    <div class="control-row"><label for="rateSlider">Rate per hour</label><span class="control-value"
-                            id="rateOut"></span></div>
+                    <div class="control-row"><label for="rateSlider">Rate per hour</label><span class="control-value" id="rateOut"></span></div>
                     <input id="rateSlider" type="range" min="10" max="150" step="5" value="40">
                 </div>
                 <div class="control">
-                    <div class="control-row"><label for="graceSlider">Free grace period</label><span
-                            class="control-value" id="graceOut"></span></div>
+                    <div class="control-row"><label for="graceSlider">Free grace period</label><span class="control-value" id="graceOut"></span></div>
                     <input id="graceSlider" type="range" min="0" max="60" step="5" value="15">
                 </div>
                 <div class="control">
-                    <div class="control-row"><label for="maxSlider">Daily maximum</label><span class="control-value"
-                            id="maxOut"></span></div>
+                    <div class="control-row"><label for="maxSlider">Daily maximum</label><span class="control-value" id="maxOut"></span></div>
                     <input id="maxSlider" type="range" min="100" max="1000" step="50" value="400">
                 </div>
                 <div class="control">
-                    <div class="control-row"><label for="overSlider">Overstay alert after</label><span
-                            class="control-value" id="overOut"></span></div>
+                    <div class="control-row"><label for="overSlider">Overstay alert after</label><span class="control-value" id="overOut"></span></div>
                     <input id="overSlider" type="range" min="2" max="12" step="1" value="6">
                 </div>
                 <div class="split" id="revSplit"></div>
@@ -1238,11 +1214,9 @@
                     <p class="card-sub" style="margin:2px 0 0" id="logSub">Most recent exits.</p>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                    <label class="switch-row"
-                        style="margin:0;padding:0;border:0;gap:8px;font-size:.8rem;color:var(--paper-dim)">
+                    <label class="switch-row" style="margin:0;padding:0;border:0;gap:8px;font-size:.8rem;color:var(--paper-dim)">
                         Random faults
-                        <button id="faultsBtn" class="switch" type="button" role="switch" aria-checked="true"
-                            aria-label="Random faults"></button>
+                        <button id="faultsBtn" class="switch" type="button" role="switch" aria-checked="true" aria-label="Random faults"></button>
                     </label>
                     <button class="btn" id="csvBtn" type="button">Export CSV</button>
                 </div>
@@ -1250,16 +1224,7 @@
             <div class="table-scroll">
                 <table class="wiring">
                     <thead>
-                        <tr>
-                            <th>Plate</th>
-                            <th>Type</th>
-                            <th>Bay</th>
-                            <th>In</th>
-                            <th>Out</th>
-                            <th>Stay</th>
-                            <th>Fee</th>
-                            <th>Paid by</th>
-                        </tr>
+                        <tr><th>Plate</th><th>Type</th><th>Bay</th><th>In</th><th>Out</th><th>Stay</th><th>Fee</th><th>Paid by</th></tr>
                     </thead>
                     <tbody id="logRows"></tbody>
                 </table>
@@ -1275,8 +1240,7 @@
             </div>
             <div class="card">
                 <h2>Bay nodes</h2>
-                <p class="card-sub">36 Arduino Nano nodes, 12 per level. Click a node to jump to its first bay. Red
-                    means
+                <p class="card-sub">36 Arduino Nano nodes, 12 per level. Click a node to jump to its first bay. Red means
                     the gateway has stopped hearing it.</p>
                 <div class="nodes" id="nodeGrid"></div>
             </div>
@@ -1290,8 +1254,7 @@
                 <svg viewBox="0 0 900 270" role="img"
                     aria-label="Block diagram: ultrasonic sensors feed Arduino Nano bay nodes, which connect over three RS-485 trunks to an Arduino Mega gateway, which connects over USB to the supervisor laptop. The gateway also drives the barrier relays and the guidance sign.">
                     <defs>
-                        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
-                            orient="auto-start-reverse">
+                        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                             <path d="M0 0 L10 5 L0 10 z" fill="#e8a33d" />
                         </marker>
                     </defs>
@@ -1336,26 +1299,18 @@
                         <text x="672" y="96">USB</text>
                         <text x="672" y="110">115200</text>
                     </g>
-                    <text x="14" y="186" font-size="11" fill="#a9b0ab">RS-485: one twisted pair per level, 9600 baud,
-                        120 Ω at both ends</text>
-                    <text x="14" y="204" font-size="11" fill="#a9b0ab">Each trunk carries up to 32 nodes. This car park
-                        uses 12 per level.</text>
+                    <text x="14" y="186" font-size="11" fill="#a9b0ab">RS-485: one twisted pair per level, 9600 baud, 120 Ω at both ends</text>
+                    <text x="14" y="204" font-size="11" fill="#a9b0ab">Each trunk carries up to 32 nodes. This car park uses 12 per level.</text>
                 </svg>
             </div>
 
             <ul class="bom">
-                <li><strong>Per level (48 bays):</strong> 48 HC-SR04, 12 Arduino Nano, 12 × 74HC595, 12 MAX485 modules.
-                </li>
-                <li><strong>Lights:</strong> 48 red and 48 green LEDs with 96 resistors of 220 Ω (red and green together
-                    look amber for reserved).</li>
-                <li><strong>Cabling:</strong> CAT6 per level, one pair for A and B, one pair for 12 V, a 5 V regulator
-                    at every node.</li>
-                <li><strong>Control room:</strong> 1 Arduino Mega 2560, 3 MAX485 modules, a relay board and a USB cable
-                    to the laptop.</li>
-                <li><strong>Node polling:</strong> 36 nodes, one poll about every 45 ms, so the dashboard refreshes
-                    every bay roughly every 1.6 seconds.</li>
-                <li><strong>Sensor logic:</strong> a bay counts as occupied when 3 readings in a row are under 180 cm
-                    (ceiling 250 cm, car roof about 100 cm).</li>
+                <li><strong>Per level (48 bays):</strong> 48 HC-SR04, 12 Arduino Nano, 12 × 74HC595, 12 MAX485 modules.</li>
+                <li><strong>Lights:</strong> 48 red and 48 green LEDs with 96 resistors of 220 Ω (red and green together look amber for reserved).</li>
+                <li><strong>Cabling:</strong> CAT6 per level, one pair for A and B, one pair for 12 V, a 5 V regulator at every node.</li>
+                <li><strong>Control room:</strong> 1 Arduino Mega 2560, 3 MAX485 modules, a relay board and a USB cable to the laptop.</li>
+                <li><strong>Node polling:</strong> 36 nodes, one poll about every 45 ms, so the dashboard refreshes every bay roughly every 1.6 seconds.</li>
+                <li><strong>Sensor logic:</strong> a bay counts as occupied when 3 readings in a row are under 180 cm (ceiling 250 cm, car roof about 100 cm).</li>
             </ul>
             <p class="note"><strong>On a real laptop</strong> the browser reads the gateway with the Web Serial API
                 (<code>navigator.serial</code>), splits the stream on new lines and parses each JSON object. This page
@@ -1372,8 +1327,7 @@
 
     <div id="statusBanner" class="toast" role="status" aria-live="polite"></div>
 
-    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html"
-            style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
+    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html" style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
@@ -1890,7 +1844,7 @@
             }
 
             function stepGate(name, g, dt) {
-                g.arm = clamp(g.arm + clamp(g.target - g.arm, -dt * 1.3, dt * 1.3), 0, 1);
+                g.arm = clamp(g.arm + clamp(g.target - g.arm, -dt * 2.2, dt * 2.2), 0, 1);
                 g.flash = Math.max(0, g.flash - dt);
                 const forcedOpen = g.mode === 'open' || (name === 'exit' && state.emergency);
                 if (!g.serving) {
@@ -1901,7 +1855,7 @@
                     if (best) {
                         g.serving = best;
                         g.phase = 'read';
-                        g.timer = name === 'entry' ? 1.3 : (state.emergency ? 0.3 : 2.0);
+                        g.timer = name === 'entry' ? 0.9 : (state.emergency ? 0.2 : 1.4);
                         g.flash = 0.5;
                         g.msg = name === 'entry' ? `Reading plate ${best.plate}` : `Reading ticket ${best.plate}`;
                         if (name === 'exit') {
@@ -1910,7 +1864,8 @@
                         }
                         uiDirty.gates = true;
                     } else {
-                        g.target = (!g.fault && forcedOpen) ? 1 : 0;
+                        g.closeT = Math.max(0, (g.closeT || 0) - dt);
+                        g.target = (!g.fault && (forcedOpen || g.closeT > 0)) ? 1 : 0;
                         if (g.msg !== 'Idle' && g.mode === 'auto') { g.msg = 'Idle'; uiDirty.gates = true; }
                         return;
                     }
@@ -1930,13 +1885,13 @@
                         c.path.push(...pathFromEntry(bay));
                         g.msg = `Ticket printed. Go to ${bay.id}`;
                         busPush(`# ${c.plate} -> ${bay.id}`, 'cmd');
-                        if (!g.fault && g.mode !== 'open' && state.autoFaults && Math.random() < 0.012) {
+                        if (!g.fault && g.mode !== 'open' && state.autoFaults && Math.random() < 0.004) {
                             g.fault = true;
                             raise('gate:entry', 'crit', 'Entry barrier is jammed. Clear the fault or lift it by hand.');
                         }
                     } else {
                         g.msg = g.bill.method === 'EVAC' ? 'Evacuation: fee waived' : `Rs ${g.bill.total} paid by ${g.bill.method}`;
-                        if (!g.fault && state.autoFaults && Math.random() < 0.012) {
+                        if (!g.fault && state.autoFaults && Math.random() < 0.004) {
                             g.fault = true;
                             raise('gate:exit', 'crit', 'Exit barrier is jammed. Cars are queuing. Clear the fault.');
                         }
@@ -1961,7 +1916,8 @@
                     return;
                 }
                 if (g.phase === 'passing') {
-                    if (c.x > g.x + 44) { g.phase = 'closing'; g.timer = 0.5; }
+                    // free the gate for the next car as soon as this one is through; the arm drops after a short delay
+                    if (c.x > g.x + 36) { g.serving = null; g.phase = 'idle'; g.closeT = 0.7; uiDirty.gates = true; }
                     return;
                 }
                 if (g.phase === 'closing') {

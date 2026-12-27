@@ -1,40 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-METZ5B5FQX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 
-        gtag('config', 'G-METZ5B5FQX');
-    </script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
-        crossorigin="anonymous"></script>
+  gtag('config', 'G-METZ5B5FQX');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3077505177072104"
+     crossorigin="anonymous"></script>
     <meta charset="UTF-8">
-    <title>Arduino Home Parking Sensor Simulator — Ranjan Nagarkoti</title>
+    <title>Arduino Home Parking Sensor Simulator</title>
     <meta name="description"
-        content="Interactive Arduino home garage parking sensor with an HC-SR04 ultrasonic sensor, a 4-LED proximity bar and a piezo buzzer. Drag the car, watch the echo timing, see the breadboard wiring and copy the sketch.">
+        content="Interactive Arduino home garage parking sensor with HC-SR04, 4-LED bar and piezo buzzer. Includes wiring and copyable sketch.">
 
     <!-- SEO Enhancements -->
-    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/arduino-parking-sensor-simulator.html">
+    <link rel="canonical" href="https://www.ranjannagarkoti.com.np/simulations/arduino-home-parking-sensor.html">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph / Social -->
     <meta property="og:title" content="Arduino Home Parking Sensor Simulator — Ranjan Nagarkoti">
-    <meta property="og:description"
-        content="Drag a car toward the garage wall and watch an HC-SR04 ultrasonic sensor, LED bar and piezo react. Includes breadboard wiring and a copyable Arduino sketch.">
+    <meta property="og:description" content="Drag a car toward the garage wall and watch an HC-SR04 ultrasonic sensor, LED bar and piezo react. Includes breadboard wiring and a copyable Arduino sketch.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/arduino-parking-sensor-simulator.html">
+    <meta property="og:url" content="https://www.ranjannagarkoti.com.np/simulations/arduino-home-parking-sensor.html">
+  <meta property="og:image" content="https://www.ranjannagarkoti.com.np/images/og-image.svg">
+  <meta name="twitter:image" content="https://www.ranjannagarkoti.com.np/images/og-image.svg">
     <meta property="og:site_name" content="Ranjan Nagarkoti Portfolio">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Arduino Home Parking Sensor Simulator — Ranjan Nagarkoti">
-    <meta name="twitter:description"
-        content="Drag a car toward the garage wall and watch an HC-SR04 ultrasonic sensor, LED bar and piezo react. Includes breadboard wiring and a copyable Arduino sketch.">
+    <meta name="twitter:description" content="Drag a car toward the garage wall and watch an HC-SR04 ultrasonic sensor, LED bar and piezo react. Includes breadboard wiring and a copyable Arduino sketch.">
 
     <!-- Schema.org Structured Data for WebApplication -->
     <script type="application/ld+json">
@@ -83,7 +82,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "Arduino Home Parking Sensor Simulator",
-          "item": "https://www.ranjannagarkoti.com.np/arduino-parking-sensor-simulator.html"
+          "item": "https://www.ranjannagarkoti.com.np/simulations/arduino-home-parking-sensor.html"
         }
       ]
     }
@@ -609,17 +608,9 @@
         }
 
         @keyframes buzz {
-            0% {
-                transform: translate(0, 0);
-            }
-
-            50% {
-                transform: translate(.8px, 0);
-            }
-
-            100% {
-                transform: translate(-.8px, 0);
-            }
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(.8px, 0); }
+            100% { transform: translate(-.8px, 0); }
         }
 
         /* ---------- Controls ---------- */
@@ -995,12 +986,10 @@
             <h2>Echo timing</h2>
             <p class="card-sub">What the Arduino actually sees on its two sensor pins. TRIG gets a 10 µs pulse, the
                 sensor sends ultrasound, and ECHO stays high until the reflection returns. <code
-                    style="font-family:'IBM Plex Mono',monospace;color:var(--amber)">pulseIn()</code> measures that
-                width.</p>
+                    style="font-family:'IBM Plex Mono',monospace;color:var(--amber)">pulseIn()</code> measures that width.</p>
             <div class="scope-grid">
                 <div class="canvas-wrap">
-                    <canvas id="scopeCanvas" width="640" height="190"
-                        aria-label="Oscilloscope view of the TRIG and ECHO pins"></canvas>
+                    <canvas id="scopeCanvas" width="640" height="190" aria-label="Oscilloscope view of the TRIG and ECHO pins"></canvas>
                 </div>
                 <div class="formula">
                     <span>// speed of sound in the code</span>
@@ -1014,8 +1003,7 @@
         <!-- Breadboard -->
         <div class="card">
             <h2>Breadboard wiring</h2>
-            <p class="card-sub">The HC-SR04 gets 5 V and GND and talks on D9 (TRIG) and D10 (ECHO). Four LEDs on D4 to
-                D7
+            <p class="card-sub">The HC-SR04 gets 5 V and GND and talks on D9 (TRIG) and D10 (ECHO). Four LEDs on D4 to D7
                 each have a 220 Ω resistor, the piezo sits on D8 and the mode button on D2 uses the internal pull-up.
                 Everything reacts live to the garage above.</p>
 
@@ -1083,12 +1071,9 @@
                             <circle cx="600" cy="31" r="4" fill="#0a0e13" />
                             <rect x="552" y="12" width="22" height="9" rx="2" fill="url(#silver)" stroke="#6b7384" />
                             <rect x="556" y="26" width="14" height="6" rx="1" fill="#10151c" />
-                            <text x="563" y="43" text-anchor="middle" fill="#cfe1ff"
-                                style="font:600 5.6px 'IBM Plex Mono',monospace">HC-SR04</text>
-                            <text x="526" y="8" text-anchor="middle" fill="#cfe1ff"
-                                style="font:500 6px 'IBM Plex Mono',monospace">T</text>
-                            <text x="600" y="8" text-anchor="middle" fill="#cfe1ff"
-                                style="font:500 6px 'IBM Plex Mono',monospace">R</text>
+                            <text x="563" y="43" text-anchor="middle" fill="#cfe1ff" style="font:600 5.6px 'IBM Plex Mono',monospace">HC-SR04</text>
+                            <text x="526" y="8" text-anchor="middle" fill="#cfe1ff" style="font:500 6px 'IBM Plex Mono',monospace">T</text>
+                            <text x="600" y="8" text-anchor="middle" fill="#cfe1ff" style="font:500 6px 'IBM Plex Mono',monospace">R</text>
                             <g fill="#e8d28a" id="modulePins">
                                 <rect x="540" y="62" width="4" height="9" />
                                 <rect x="554" y="62" width="4" height="9" />
@@ -1138,8 +1123,7 @@
 
                         <!-- Labels -->
                         <text class="bb-text" x="100" y="314">Mode button: D2 → GND</text>
-                        <text class="bb-text" x="100" y="340" style="font-size:9.5px">Long LED leg (+) faces the
-                            resistor. Every cathode (−) goes to the GND rail.</text>
+                        <text class="bb-text" x="100" y="340" style="font-size:9.5px">Long LED leg (+) faces the resistor. Every cathode (−) goes to the GND rail.</text>
                     </g>
                 </svg>
             </div>
@@ -1305,8 +1289,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="note"><strong>Why 220 Ω:</strong> each LED draws roughly 8 to 14 mA from a 5 V pin, under the
-                Uno's
+            <p class="note"><strong>Why 220 Ω:</strong> each LED draws roughly 8 to 14 mA from a 5 V pin, under the Uno's
                 20 mA per-pin limit. The HC-SR04 runs from 5 V and draws about 15 mA, so the Uno's USB supply is plenty.
                 Keep the sensor aimed straight at the flat part of the bumper for the best echo.</p>
 
@@ -1320,8 +1303,7 @@
 
     <div id="statusBanner" class="toast" role="status" aria-live="polite"></div>
 
-    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html"
-            style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
+    <footer>© <span id="year"></span> Ranjan Nagarkoti. Built with HTML &amp; CSS. | <a href="/privacy.html" style="color: var(--paper-dim); text-decoration: underline;">Privacy Policy</a></footer>
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
