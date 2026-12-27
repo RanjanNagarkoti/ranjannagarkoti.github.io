@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f1720"/>
-      <stop offset="1" stop-color="#161f2b"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <text x="80" y="260" font-family="sans-serif" font-size="72" font-weight="700" fill="#f5f5f5">Ranjan Nagarkoti</text>
-  <text x="80" y="340" font-family="sans-serif" font-size="36" fill="#9ca3af">Shopify Developer &amp; Full-Stack Engineer</text>
-  <text x="80" y="400" font-family="sans-serif" font-size="30" fill="#60a5fa">ranjannagarkoti.com.np</text>
+  <rect width="1200" height="630" fill="#0f1720"/>
+  <circle cx="1060" cy="85" r="230" fill="#172630" opacity="0.62"/>
+  <circle cx="1060" cy="85" r="165" fill="none" stroke="#5aa89a" stroke-width="2" opacity="0.22"/>
+  <path d="M0 530 L1200 530" stroke="#31404a" stroke-width="1"/>
+  <rect x="78" y="78" width="7" height="470" rx="3.5" fill="#e8a33d"/>
+  <g transform="translate(112 105)">
+    <text x="0" y="34" fill="#5aa89a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="5">PERSONAL PORTFOLIO</text>
+    <text x="0" y="155" fill="#eeeae1" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">RANJAN</text>
+    <text x="0" y="225" fill="#eeeae1" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="700">NAGARKOTI</text>
+    <rect x="0" y="260" width="86" height="5" rx="2.5" fill="#e8a33d"/>
+    <text x="0" y="315" fill="#eeeae1" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600">Shopify Developer</text>
+    <circle cx="270" cy="306" r="5" fill="#5aa89a"/>
+    <text x="292" y="315" fill="#eeeae1" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600">&amp; Full-Stack Engineer</text>
+    <text x="0" y="375" fill="#aeb8bd" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="1.5">BUILDING DIGITAL EXPERIENCES &amp; PRACTICAL TOOLS</text>
+  </g>
+  <g transform="translate(890 220)">
+    <rect x="0" y="0" width="210" height="210" rx="34" fill="#172630" stroke="#34444c" stroke-width="2"/>
+    <path d="M47 48 H123 C156 48 174 69 174 99 C174 126 158 143 132 147 L178 185 H128 L84 139 H77 L77 185 H47 Z M77 77 V113 H121 C137 113 146 107 146 95 C146 83 137 77 121 77 Z" fill="#eeeae1"/>
+  </g>
+  <text x="112" y="578" fill="#5aa89a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" letter-spacing="1">ranjannagarkoti.com.np</text>
+  <text x="1085" y="578" text-anchor="end" fill="#aeb8bd" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="2">KATHMANDU, NEPAL</text>
 </svg>
